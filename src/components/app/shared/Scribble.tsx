@@ -16,6 +16,8 @@ interface ScribbleProps {
   colour?: ScribbleColour
   /** Draw the hand-written squiggle on top of the pill (as on the live hero) */
   squiggle?: boolean
+  /** Seconds before the pill sweeps in (e.g. to wait for words that rise in first) */
+  delay?: number
 }
 
 /**
@@ -24,7 +26,7 @@ interface ScribbleProps {
  * when it scrolls into view and is skipped for prefers-reduced-motion. Purely decorative:
  * the heading text is unchanged for screen readers. Text contrast on all pill colours is ≥5:1.
  */
-export function Scribble({ children, colour = 'mint', squiggle = false }: ScribbleProps) {
+export function Scribble({ children, colour = 'mint', squiggle = false, delay = 0.15 }: ScribbleProps) {
   return (
     <span className={cn('relative isolate inline-block whitespace-nowrap', squiggle && 'lg:mr-[1.5em]')}>
       <m.span
@@ -38,7 +40,7 @@ export function Scribble({ children, colour = 'mint', squiggle = false }: Scribb
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: tokens.motion.scribble, ease: tokens.motion.ease, delay: 0.15 }}
+        transition={{ duration: tokens.motion.scribble, ease: tokens.motion.ease, delay }}
       />
       {children}
       {squiggle && (

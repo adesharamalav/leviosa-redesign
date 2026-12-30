@@ -5,7 +5,7 @@ import { IntegrationsSection } from '@/components/app/HomePage/IntegrationsSecti
 import { KeyFeatures } from '@/components/app/HomePage/KeyFeatures'
 import { MandateSection } from '@/components/app/HomePage/MandateSection'
 import { MediaPublications } from '@/components/app/HomePage/MediaPublications'
-import { PatientFlow } from '@/components/app/HomePage/PatientFlow'
+import { WorkflowJourney } from '@/components/app/HomePage/journey/WorkflowJourney'
 import { ReadyToImprove } from '@/components/app/shared/ReadyToImprove'
 import { RoleTabs } from '@/components/app/HomePage/RoleTabs'
 import { useLanguage } from '@/context/language/useLanguage'
@@ -19,6 +19,8 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle'
  *  + MandateSection    the Dec 2026 mandatory-records opportunity (Business)
  *  + RoleTabs          calendar, invoicing and claims first, for managers and secretaries (Sales)
  *  + Integrations      national systems, factual trust instead of unverified badges
+ * and replaces one:
+ *  ~ WorkflowJourney   the live six-step patient flow becomes all nine workflows, booking to follow-up
  */
 export default function HomePage() {
   const { t } = useLanguage()
@@ -31,7 +33,7 @@ export default function HomePage() {
       <KeyFeatures />
       <MandateSection />
       <RoleTabs />
-      <PatientFlow />
+      <WorkflowJourney />
       <IntegrationsSection />
       <HistoryFounders />
       <MediaPublications />

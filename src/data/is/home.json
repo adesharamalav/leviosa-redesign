@@ -168,42 +168,210 @@
       }
     ]
   },
-  "flow": {
-    "titleStart": "Leið sjúklingsins í gegnum ",
-    "titleHighlight": "stofuna",
-    "description": "Leviosa fylgir sjúklingnum frá bókun til reiknings, í einu kerfi.",
+  "journey": {
+    "titleStart": "Ein heimsókn, frá bókun til ",
+    "titleHighlight": "eftirfylgni",
+    "description": "Níu verkþættir í einu kerfi, í þeirri röð sem sjúklingurinn upplifir þá.",
+    "filter": {
+      "label": "Skoða sem",
+      "all": "Öll skref",
+      "summary": "{role}: {count} af {total} skrefum"
+    },
+    "roles": {
+      "clinician": "Meðferðaraðilar",
+      "reception": "Móttaka",
+      "manager": "Stjórnendur",
+      "patient": "Sjúklingar"
+    },
+    "rolesLabel": "Fyrir",
+    "railLabel": "Skref heimsóknar",
+    "loop": {
+      "text": "Og næsta heimsókn hefst aftur á bókun.",
+      "link": "Aftur í skref 1"
+    },
     "steps": [
       {
-        "title": "Tímabókanir",
-        "description": "Settu upp lausa tíma og leyfðu sjúklingum að bóka sjálfir á Mínum síðum stofunnar.",
-        "image": "/brand/patient-tree/first-interaction.svg"
+        "id": "booking",
+        "workflow": "Tímabókanir á netinu",
+        "hookStart": "Sjúklingar ",
+        "hookHighlight": "bóka",
+        "hookEnd": " sjálfir",
+        "description": "Stofan opnar lausa tíma og sjúklingar bóka á netinu þegar þeim hentar, án þess að hringja.",
+        "roles": ["patient", "reception", "manager"]
       },
       {
-        "title": "Undirbúningur heimsóknar",
-        "description": "Sjúklingar svara spurningalistum svo heilbrigðisstarfsfólk geti undirbúið heimsóknina.",
-        "image": "/brand/patient-tree/scheduling.svg"
+        "id": "questionnaire",
+        "workflow": "Spurningalistar fyrir komu",
+        "hookStart": "Þekktu ",
+        "hookHighlight": "söguna",
+        "hookEnd": " áður en sjúklingurinn mætir",
+        "description": "Sjúklingar svara spurningum fyrir tímann svo meðferðaraðilinn getur undirbúið sig í stað þess að byrja frá grunni.",
+        "roles": ["patient", "clinician"]
       },
       {
-        "title": "Klínísk skráning",
-        "description": "Sniðmát og snjallar aðgerðir stytta skráningu og gefa meiri tíma með sjúklingnum.",
-        "image": "/brand/patient-tree/clinical-docs.svg"
+        "id": "kiosk",
+        "workflow": "Komuskráning í móttöku",
+        "hookStart": "Komuskráning við ",
+        "hookHighlight": "dyrnar",
+        "hookEnd": ", ekki í afgreiðslunni",
+        "description": "Sjúklingar skrá komu sína sjálfir á skjá í móttökunni og starfsfólkið getur sinnt þeim sem þurfa aðstoð.",
+        "roles": ["patient", "reception"]
       },
       {
-        "title": "Verkefni og sjálfvirkni",
-        "description": "Sjálfvirkar áminningar, lyfjaendurnýjanir, eftirfylgni og fleira.",
-        "image": "/brand/patient-tree/auto-workflow.svg"
+        "id": "documentation",
+        "workflow": "Klínísk skráning",
+        "hookStart": "Byrjaðu á ",
+        "hookHighlight": "sniðmáti",
+        "hookEnd": ", ekki auðri síðu",
+        "description": "Sniðmát og snjallir eiginleikar stytta skráninguna og gefa tímann aftur til sjúklingsins.",
+        "roles": ["clinician"]
       },
       {
-        "title": "Mínar síður sjúklinga",
-        "description": "Tímar, skilaboð, reikningar, skjöl og rafrænar undirskriftir á einum stað.",
-        "image": "/brand/patient-tree/patient-portal.svg"
+        "id": "orders",
+        "workflow": "Lyfseðlar, rannsóknar- og myndgreiningarbeiðnir",
+        "hookStart": "Lyfseðlar og beiðnir ",
+        "hookHighlight": "án pappírs",
+        "hookEnd": "",
+        "description": "Rafrænir lyfseðlar og beiðnir um rannsóknir og myndgreiningu eru send úr Leviosa.",
+        "roles": ["clinician"]
       },
       {
-        "title": "Útskrift og reikningagerð",
-        "description": "Reikningar byggðir á sniðmátum og rafræn samskipti við Sjúkratryggingar.",
-        "image": "/brand/patient-tree/discharged.svg"
+        "id": "communication",
+        "workflow": "Samskipti við annað heilbrigðisstarfsfólk",
+        "hookStart": "Náðu í ",
+        "hookHighlight": "samstarfsfólk",
+        "hookEnd": " án þess að taka upp símann",
+        "description": "Samskipti við annað heilbrigðisstarfsfólk eru hluti af sama vinnuflæði.",
+        "roles": ["clinician"]
+      },
+      {
+        "id": "invoicing",
+        "workflow": "Reikningagerð og kröfur til Sjúkratrygginga",
+        "hookStart": "Reikningar og kröfur á ",
+        "hookHighlight": "einum stað",
+        "hookEnd": "",
+        "description": "Gerðu reikninga fyrir sjúklinga og sendu kröfur til Sjúkratrygginga Íslands.",
+        "roles": ["reception", "manager"]
+      },
+      {
+        "id": "portal",
+        "workflow": "Mínar síður fyrir sjúklinga",
+        "hookStart": "Allt sem sjúklingurinn þarf, á ",
+        "hookHighlight": "Mínum síðum",
+        "hookEnd": "",
+        "description": "Tímar, skilaboð, reikningar, skjöl og rafrænar undirskriftir, allt saman á Mínum síðum.",
+        "roles": ["patient"]
+      },
+      {
+        "id": "followup",
+        "workflow": "Áminningar og eftirfylgni",
+        "hookStart": "Eftirfylgni sem treystir ekki á ",
+        "hookHighlight": "minnið",
+        "hookEnd": "",
+        "description": "Sjálfvirkar áminningar, beiðnir um lyfjaendurnýjun og eftirfylgni halda sambandi við sjúklinga milli heimsókna.",
+        "roles": ["patient", "clinician", "reception"]
       }
-    ]
+    ],
+    "scenes": {
+      "booking": {
+        "title": "Bóka tíma",
+        "days": ["Mán", "Þri", "Mið", "Fim", "Fös"],
+        "slots": ["08:30", "09:15", "10:30", "13:00", "14:45", "15:30"],
+        "booked": "Bókað",
+        "confirmation": "Staðfest: þriðjudagur kl. 10:30"
+      },
+      "questionnaire": {
+        "title": "Spurningalisti fyrir komu",
+        "items": ["Ástæða komu", "Lyf sem þú tekur", "Ofnæmi", "Samþykki"],
+        "done": "Sent til stofunnar"
+      },
+      "kiosk": {
+        "welcome": "Velkomin",
+        "button": "Skrá komu",
+        "listTitle": "Biðstofa",
+        "status": "Komuskráð",
+        "patients": [
+          {
+            "name": "Sigrún",
+            "time": "09:40"
+          },
+          {
+            "name": "Jón",
+            "time": "09:52"
+          },
+          {
+            "name": "Anna",
+            "time": "10:01"
+          }
+        ]
+      },
+      "documentation": {
+        "template": "Sniðmát: Endurkoma",
+        "fields": [
+          {
+            "label": "Saga",
+            "text": "Kemur í endurkomu. Líðan betri síðustu vikur."
+          },
+          {
+            "label": "Áætlun",
+            "text": "Endurmat eftir þrjá mánuði."
+          }
+        ]
+      },
+      "orders": {
+        "from": "Læknir",
+        "items": ["Lyfseðill", "Blóðprufa", "Röntgen"],
+        "targets": ["Apótek", "Rannsóknarstofa", "Myndgreining"]
+      },
+      "communication": {
+        "title": "Samskipti",
+        "colleague": "Helga · hjartalæknir",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Gætirðu litið á niðurstöðurnar áður en ég hringi í sjúklinginn?",
+            "attachment": ""
+          },
+          {
+            "from": "me",
+            "text": "Já, ég skoða þær eftir hádegi.",
+            "attachment": ""
+          },
+          {
+            "from": "them",
+            "text": "Takk, gögnin eru hér.",
+            "attachment": "Niðurstöður.pdf"
+          }
+        ]
+      },
+      "invoicing": {
+        "title": "Reikningur",
+        "lines": ["Viðtal", "Hlutur sjúklings", "Hlutur Sjúkratrygginga"],
+        "status": "Krafa send til Sjúkratrygginga"
+      },
+      "portal": {
+        "tabs": ["Tímar", "Skilaboð", "Reikningar", "Skjöl"],
+        "document": "Samþykki fyrir meðferð",
+        "signLabel": "Undirskrift",
+        "signed": "Undirritað rafrænt"
+      },
+      "followup": {
+        "notifications": [
+          {
+            "title": "Áminning",
+            "text": "Þú átt tíma á morgun kl. 10:30"
+          },
+          {
+            "title": "Lyfjaendurnýjun",
+            "text": "Beiðnin þín hefur borist stofunni"
+          },
+          {
+            "title": "Eftirfylgni",
+            "text": "Hvernig hefur þér liðið síðan í síðustu viku?"
+          }
+        ]
+      }
+    }
   },
   "integrations": {
     "eyebrow": "Tengingar",

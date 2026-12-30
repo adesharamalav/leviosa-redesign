@@ -168,42 +168,210 @@
       }
     ]
   },
-  "flow": {
-    "titleStart": "Patient flow through the ",
-    "titleHighlight": "clinic",
-    "description": "Leviosa follows the patient from booking to invoice, in one system.",
+  "journey": {
+    "titleStart": "One visit, from booking to ",
+    "titleHighlight": "follow-up",
+    "description": "Nine workflows in one system, in the order the patient experiences them.",
+    "filter": {
+      "label": "Show me as",
+      "all": "All steps",
+      "summary": "{role}: {count} of {total} steps"
+    },
+    "roles": {
+      "clinician": "Clinicians",
+      "reception": "Reception",
+      "manager": "Managers",
+      "patient": "Patients"
+    },
+    "rolesLabel": "For",
+    "railLabel": "Steps of the visit",
+    "loop": {
+      "text": "And the next visit starts with booking again.",
+      "link": "Back to step 1"
+    },
     "steps": [
       {
-        "title": "Appointments & scheduling",
-        "description": "Set up available time slots and let patients book through the clinic's patient portal.",
-        "image": "/brand/patient-tree/first-interaction.svg"
+        "id": "booking",
+        "workflow": "Online appointment booking",
+        "hookStart": "Patients ",
+        "hookHighlight": "book",
+        "hookEnd": " their own time",
+        "description": "Open your available slots and patients book online when it suits them, without calling the clinic.",
+        "roles": ["patient", "reception", "manager"]
       },
       {
-        "title": "Pre-visit questionnaires",
-        "description": "Patients answer questionnaires so healthcare providers can prepare for the appointment.",
-        "image": "/brand/patient-tree/scheduling.svg"
+        "id": "questionnaire",
+        "workflow": "Pre-visit questionnaires",
+        "hookStart": "Know the ",
+        "hookHighlight": "story",
+        "hookEnd": " before they walk in",
+        "description": "Patients answer questions before the appointment, so clinicians can prepare instead of starting from scratch.",
+        "roles": ["patient", "clinician"]
       },
       {
-        "title": "Clinical documentation",
-        "description": "Templates and smart features shorten documentation and free up time for the patient.",
-        "image": "/brand/patient-tree/clinical-docs.svg"
+        "id": "kiosk",
+        "workflow": "Patient check-in kiosk",
+        "hookStart": "Check-in at the ",
+        "hookHighlight": "door",
+        "hookEnd": ", not the desk",
+        "description": "Patients check themselves in on a screen at reception, so the reception team can help the people who need it.",
+        "roles": ["patient", "reception"]
       },
       {
-        "title": "Tasks & automation",
-        "description": "Automatic reminders, prescription requests, follow-ups and more.",
-        "image": "/brand/patient-tree/auto-workflow.svg"
+        "id": "documentation",
+        "workflow": "Clinical documentation",
+        "hookStart": "Start from a ",
+        "hookHighlight": "template",
+        "hookEnd": ", not a blank page",
+        "description": "Templates and smart features shorten documentation and give the time back to the patient.",
+        "roles": ["clinician"]
       },
       {
-        "title": "Patient portal",
-        "description": "Appointments, messages, invoices, documents and e-signatures in one place.",
-        "image": "/brand/patient-tree/patient-portal.svg"
+        "id": "orders",
+        "workflow": "Prescriptions, laboratory and radiology requests",
+        "hookStart": "Prescriptions and requests, ",
+        "hookHighlight": "without paper",
+        "hookEnd": "",
+        "description": "Electronic prescriptions, laboratory and radiology requests are sent from Leviosa.",
+        "roles": ["clinician"]
       },
       {
-        "title": "Discharge & invoicing",
-        "description": "Template-based invoicing and electronic claims to the health insurer.",
-        "image": "/brand/patient-tree/discharged.svg"
+        "id": "communication",
+        "workflow": "Communication with other professionals",
+        "hookStart": "Reach a ",
+        "hookHighlight": "colleague",
+        "hookEnd": " without picking up the phone",
+        "description": "Communication with other healthcare professionals is part of the same workflow.",
+        "roles": ["clinician"]
+      },
+      {
+        "id": "invoicing",
+        "workflow": "Invoicing and insurance claims",
+        "hookStart": "Invoices and claims in ",
+        "hookHighlight": "one place",
+        "hookEnd": "",
+        "description": "Invoice patients and send claims to Sjúkratryggingar Íslands, the national health insurer.",
+        "roles": ["reception", "manager"]
+      },
+      {
+        "id": "portal",
+        "workflow": "Patient portal",
+        "hookStart": "Everything the patient needs, in their ",
+        "hookHighlight": "own portal",
+        "hookEnd": "",
+        "description": "Appointments, messages, invoices, documents and electronic signatures, gathered in the patient portal.",
+        "roles": ["patient"]
+      },
+      {
+        "id": "followup",
+        "workflow": "Reminders and follow-ups",
+        "hookStart": "Follow-ups that don't rely on ",
+        "hookHighlight": "memory",
+        "hookEnd": "",
+        "description": "Automated reminders, prescription requests and follow-ups keep in touch with patients between visits.",
+        "roles": ["patient", "clinician", "reception"]
       }
-    ]
+    ],
+    "scenes": {
+      "booking": {
+        "title": "Book a time",
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        "slots": ["08:30", "09:15", "10:30", "13:00", "14:45", "15:30"],
+        "booked": "Booked",
+        "confirmation": "Confirmed: Tuesday at 10:30"
+      },
+      "questionnaire": {
+        "title": "Pre-visit questionnaire",
+        "items": ["Reason for visit", "Current medication", "Allergies", "Consent"],
+        "done": "Sent to the clinic"
+      },
+      "kiosk": {
+        "welcome": "Welcome",
+        "button": "Check in",
+        "listTitle": "Waiting room",
+        "status": "Checked in",
+        "patients": [
+          {
+            "name": "Sigrún",
+            "time": "09:40"
+          },
+          {
+            "name": "Jón",
+            "time": "09:52"
+          },
+          {
+            "name": "Anna",
+            "time": "10:01"
+          }
+        ]
+      },
+      "documentation": {
+        "template": "Template: Follow-up visit",
+        "fields": [
+          {
+            "label": "History",
+            "text": "Returns for follow-up. Feeling better over recent weeks."
+          },
+          {
+            "label": "Plan",
+            "text": "Reassess in three months."
+          }
+        ]
+      },
+      "orders": {
+        "from": "Clinician",
+        "items": ["Prescription", "Blood test", "X-ray"],
+        "targets": ["Pharmacy", "Laboratory", "Radiology"]
+      },
+      "communication": {
+        "title": "Messages",
+        "colleague": "Helga · cardiologist",
+        "messages": [
+          {
+            "from": "them",
+            "text": "Could you look at the results before I call the patient?",
+            "attachment": ""
+          },
+          {
+            "from": "me",
+            "text": "Yes, I'll look at them after lunch.",
+            "attachment": ""
+          },
+          {
+            "from": "them",
+            "text": "Thanks, the files are here.",
+            "attachment": "Results.pdf"
+          }
+        ]
+      },
+      "invoicing": {
+        "title": "Invoice",
+        "lines": ["Consultation", "Patient share", "Sjúkratryggingar share"],
+        "status": "Claim sent to Sjúkratryggingar"
+      },
+      "portal": {
+        "tabs": ["Bookings", "Messages", "Invoices", "Documents"],
+        "document": "Treatment consent",
+        "signLabel": "Signature",
+        "signed": "Signed electronically"
+      },
+      "followup": {
+        "notifications": [
+          {
+            "title": "Reminder",
+            "text": "You have an appointment tomorrow at 10:30"
+          },
+          {
+            "title": "Prescription renewal",
+            "text": "Your request has reached the clinic"
+          },
+          {
+            "title": "Follow-up",
+            "text": "How have you been feeling since last week?"
+          }
+        ]
+      }
+    }
   },
   "integrations": {
     "eyebrow": "Integrations",

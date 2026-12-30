@@ -15,7 +15,7 @@
 
 The page order follows the order of a buyer's questions:
 
-1. **Does it fit our daily work?** Calendar, invoicing, Sjúkratryggingar claims, check-in kiosk.
+1. **Does it fit our daily work?** Calendar, invoicing, Sjúkratryggingar claims, check-in kiosk. On the home page `#solution` (Lausnin) walks through all nine workflows as one patient visit, from booking to follow-up. Its "Skoða sem" (Show me as) filter lets each role see its own steps (reception: booking, check-in, invoicing, reminders; clinicians: questionnaires, documentation, prescriptions and requests, colleague messages, follow-ups).
 2. **Does it connect to the national systems?** Sjúkratryggingar Íslands, Þjóðskrá, rafræn skilríki, national health services.
 3. **How risky is switching?** Migration, training and support. Durations are shown as placeholders until confirmed.
 4. **Who is behind it?** Founded by an emergency physician, plus press coverage, with the full story at `/our-story` and the people at `/team`.
@@ -39,9 +39,11 @@ The page order follows the order of a buyer's questions:
 
 ```
 /                                  ✅ Forsíða (home)
-├── /solution                      ◻ Product overview      (home #solution for now)
+├── /solution                      ◻ Product overview      (home #solution for now: the nine-workflow journey)
 │   ├── /solution/calendar         ◻ Calendar & online booking
-│   ├── /solution/records          ◻ Clinical documentation, prescriptions, requests
+│   ├── /solution/questionnaires   ◻ Pre-visit questionnaires
+│   ├── /solution/records          ◻ Clinical documentation, prescriptions, requests, colleague communication
+│   ├── /solution/automation       ◻ Reminders, prescription requests, follow-ups
 │   ├── /solution/invoicing        ◻ Invoicing & Sjúkratryggingar claims
 │   ├── /solution/patient-portal   ◻ Patient portal
 │   ├── /solution/check-in         ◻ Check-in kiosk
@@ -62,6 +64,8 @@ The page order follows the order of a buyer's questions:
 ├── /design-system                 ✅ Design system (internal)
 └── /en/…                          ◻ English version of every route (today: language toggle, same URL)
 ```
+
+Each journey step on the home page (`#journey-booking` … `#journey-followup`) is the seed of one `/solution/*` page and would link to it once that page exists.
 
 Route slugs, anchors and other internal identifiers are English. Only the visible content is translated (Icelandic first, English second). Routes that aren't built show a "not part of the prototype" page instead of a blank 404 (`src/pages/NotFoundPage.tsx`).
 
