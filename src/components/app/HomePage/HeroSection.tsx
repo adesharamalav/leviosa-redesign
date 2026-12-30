@@ -49,6 +49,9 @@ export function HeroSection() {
             </Link>
             <a
               href={hero.videoUrl}
+              // A new tab, so the site stays open behind the video; the hidden note says so
+              target="_blank"
+              rel="noopener noreferrer"
               className={buttonVariants({ variant: 'outline', size: 'lg', className: 'grow sm:grow-0' })}
             >
               <Play aria-hidden="true" />
