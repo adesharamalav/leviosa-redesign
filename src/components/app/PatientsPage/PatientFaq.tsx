@@ -40,7 +40,7 @@ export function PatientFaq() {
             <div className="border-b border-ink/15">
               {faq.items.map((item, index) => (
                 <Accordion
-                  key={item.q}
+                  key={index}
                   disableGutters
                   square
                   elevation={0}

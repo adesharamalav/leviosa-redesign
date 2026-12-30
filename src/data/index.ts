@@ -5,6 +5,8 @@ import isDemo from './is/demo.json'
 import isChat from './is/chat.json'
 import isStory from './is/story.json'
 import isTeam from './is/team.json'
+// The one English file shipped with the page: header and footer copy, see `commonCopy`
+import enCommon from './en/common.json'
 
 /** Icelandic is the primary language (brief §5); English is secondary. */
 export const locales = ['is', 'en'] as const
@@ -42,3 +44,11 @@ export async function loadLocale(locale: Locale): Promise<Content> {
   content[locale] = module
   return module
 }
+
+/**
+ * Header, footer and shared labels in every language, from the first render. The header lays
+ * out each label at the width of its longest language (shared/Stable.tsx), so switching
+ * language never moves the toggle or the links next to it, even before English has loaded.
+ * About 1.7 KB gzipped; the English chunk shares this file instead of shipping it twice.
+ */
+export const commonCopy = { is: isCommon, en: enCommon } satisfies Record<Locale, Content['common']>

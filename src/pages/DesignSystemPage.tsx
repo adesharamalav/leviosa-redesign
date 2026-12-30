@@ -71,8 +71,8 @@ export default function DesignSystemPage() {
             (shadcn/ui conventions). Site-specific components are in <code>components/app/shared</code>.
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-            {principles.map(([title, body]) => (
-              <li key={title} className="rounded-md bg-surface-alt p-4">
+            {principles.map(([title, body], index) => (
+              <li key={index} className="rounded-md bg-surface-alt p-4">
                 <p className="font-semibold">{title}</p>
                 <p className="text-sm text-ink-muted">{body}</p>
               </li>

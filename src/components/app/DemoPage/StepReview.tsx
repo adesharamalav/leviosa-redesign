@@ -74,8 +74,8 @@ export function StepReview() {
             </Button>
           </div>
           <dl className="grid gap-x-4 gap-y-2 text-[0.9375rem] sm:grid-cols-[minmax(0,220px)_1fr]">
-            {section.rows.map(([label, value]) => (
-              <div key={label} className="contents">
+            {section.rows.map(([label, value], index) => (
+              <div key={index} className="contents">
                 <dt className="text-ink-muted">{label}</dt>
                 <dd className="m-0 font-medium break-words">{value || empty}</dd>
               </div>

@@ -47,8 +47,8 @@ export function PatientWhere() {
               who={portal.who}
             />
             <ul className="mt-8 border-t border-border">
-              {portal.items.map((item) => (
-                <li key={item.title} className="flex items-center gap-4 border-b border-border py-4">
+              {portal.items.map((item, index) => (
+                <li key={index} className="flex items-center gap-4 border-b border-border py-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
                     <Icon name={item.icon} className="size-[18px]" strokeWidth={1.9} />
                   </span>
@@ -79,8 +79,8 @@ export function PatientWhere() {
               who={clinic.who}
             />
             <ul className="mt-8 border-t border-ink/15">
-              {clinic.items.map((item) => (
-                <li key={item.title} className="flex gap-4 border-b border-ink/15 py-4">
+              {clinic.items.map((item, index) => (
+                <li key={index} className="flex gap-4 border-b border-ink/15 py-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink ring-1 ring-ink/15">
                     <Icon name={item.icon} className="size-[18px]" strokeWidth={1.9} />
                   </span>

@@ -32,6 +32,7 @@ export function StepClinic() {
         name="clinicType"
         legend={f.clinicType.label}
         options={f.clinicType.options}
+        optionsFor={(copy) => copy.demo.fields.clinicType.options}
         value={state.data.clinicType}
         onChange={(value) => updateField('clinicType', value)}
         onBlur={() => touchField('clinicType')}
@@ -44,6 +45,7 @@ export function StepClinic() {
         name="practitioners"
         legend={f.practitioners.label}
         options={f.practitioners.options}
+        optionsFor={(copy) => copy.demo.fields.practitioners.options}
         value={state.data.practitioners}
         onChange={(value) => updateField('practitioners', value)}
         onBlur={() => touchField('practitioners')}

@@ -11,7 +11,7 @@ export default function OurStoryPage() {
 
   return (
     <>
-      <PageHero id="story-title" {...t.story.hero} />
+      <PageHero id="story-title" copy={(content) => content.story.hero} />
       <StoryJourney />
       <ReadyToImprove />
     </>

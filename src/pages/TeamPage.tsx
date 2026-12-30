@@ -11,7 +11,7 @@ export default function TeamPage() {
 
   return (
     <>
-      <PageHero id="team-title" {...t.team.hero} />
+      <PageHero id="team-title" copy={(content) => content.team.hero} />
       <TeamMembers />
       <ReadyToImprove />
     </>

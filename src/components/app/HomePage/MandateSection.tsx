@@ -31,7 +31,7 @@ export function MandateSection() {
           </div>
           <ol aria-label={mandate.stepsLabel} className="grid gap-4">
             {mandate.steps.map((step, index) => (
-              <li key={step.text} className="flex items-start gap-4 text-white/90">
+              <li key={index} className="flex items-start gap-4 text-white/90">
                 <span
                   className="grid size-9 shrink-0 place-items-center rounded-full border-[1.5px] border-mint font-serif text-lg text-mint"
                   aria-hidden="true"

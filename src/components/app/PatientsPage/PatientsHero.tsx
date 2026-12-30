@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { m } from 'framer-motion'
 import { ArrowDown, ArrowRight } from 'lucide-react'
+import { Stable } from '@/components/app/shared/Stable'
 import { buttonVariants } from '@/components/ui/button'
 import { useLanguage } from '@/context/language/useLanguage'
 import { fadeUp, staggerChildren } from '@/lib/motion'
@@ -33,10 +34,11 @@ export function PatientsHero() {
             id="patients-title"
             className="text-[clamp(2.5rem,1.4rem+3.2vw,4.5rem)] leading-[1.05] tracking-[-0.01em]"
           >
-            {hero.title}
+            {/* Each text keeps its longest language's size (<Stable>), so a language switch moves nothing */}
+            <Stable render={(copy) => copy.patients.hero.title} />
           </m.h1>
           <m.p variants={fadeUp} className="mt-6 max-w-[42ch] text-lg leading-[1.5] text-pretty sm:text-xl lg:mt-7">
-            {hero.lede}
+            <Stable render={(copy) => copy.patients.hero.lede} />
           </m.p>
           {/* Phones: button, its note, then the booking link. Wider: button and link in a row, note under both */}
           <m.div
@@ -48,20 +50,20 @@ export function PatientsHero() {
               aria-describedby="portal-note"
               className={buttonVariants({ size: 'lg', className: 'w-full sm:w-auto' })}
             >
-              {hero.cta}
+              <Stable center render={(copy) => copy.patients.hero.cta} />
               <ArrowRight aria-hidden="true" />
             </a>
             <p
               id="portal-note"
               className="max-w-[46ch] text-[15px] leading-relaxed text-ink-muted sm:order-last sm:col-span-2 sm:mt-1"
             >
-              {hero.ctaNote}
+              <Stable render={(copy) => copy.patients.hero.ctaNote} />
             </p>
             <a
               href="#book"
               className="inline-flex min-h-11 items-center gap-2 font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
             >
-              {hero.secondary}
+              <Stable render={(copy) => copy.patients.hero.secondary} />
               <ArrowDown className="size-4" aria-hidden="true" />
             </a>
           </m.div>

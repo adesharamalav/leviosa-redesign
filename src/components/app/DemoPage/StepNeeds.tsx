@@ -21,6 +21,7 @@ export function StepNeeds() {
         legend={f.priorities.label}
         hint={f.priorities.hint}
         options={f.priorities.options}
+        optionsFor={(copy) => copy.demo.fields.priorities.options}
         value={state.data.priorities}
         onChange={(value) => updateField('priorities', value)}
         onBlur={() => touchField('priorities')}
@@ -43,6 +44,7 @@ export function StepNeeds() {
         name="timeline"
         legend={f.timeline.label}
         options={f.timeline.options}
+        optionsFor={(copy) => copy.demo.fields.timeline.options}
         value={state.data.timeline}
         onChange={(value) => updateField('timeline', value)}
         onBlur={() => touchField('timeline')}

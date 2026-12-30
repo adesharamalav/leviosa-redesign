@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
@@ -8,12 +8,13 @@ import { cn } from '@/lib/utils'
 import { tokens } from '@/theme/tokens'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
+import { StableCommon } from './Stable'
 
 const linkClass =
   'block whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium text-ink no-underline transition-colors hover:bg-primary-soft hover:text-primary 2xl:text-base'
 
 /** Hash links (/#section) use <Link>; real pages use <NavLink> so aria-current="page" is set. */
-function NavItem({ to, label, onClick }: { to: string; label: string; onClick?: () => void }) {
+function NavItem({ to, label, onClick }: { to: string; label: ReactNode; onClick?: () => void }) {
   if (to.includes('#')) {
     return (
       <Link to={to} className={linkClass} onClick={onClick}>
@@ -80,9 +81,14 @@ export function SiteHeader() {
 
           <nav aria-label={nav.label} className="ml-auto hidden xl:block">
             <ul className="flex gap-1">
-              {nav.items.map((item) => (
+              {/* Header labels keep the width of their longest language (<StableCommon>), so switching
+                  language never slides the toggle out from under the pointer */}
+              {nav.items.map((item, index) => (
                 <li key={item.to}>
-                  <NavItem {...item} />
+                  <NavItem
+                    to={item.to}
+                    label={<StableCommon center render={(copy) => copy.nav.items[index].label} />}
+                  />
                 </li>
               ))}
             </ul>
@@ -93,7 +99,7 @@ export function SiteHeader() {
             <span className="hidden h-5 w-px bg-border xl:block" aria-hidden="true" />
             <LanguageSwitcher className="hidden sm:flex" />
             <Link to="/book-demo" className={buttonVariants({ size: 'md' })}>
-              {nav.bookDemo}
+              <StableCommon center render={(copy) => copy.nav.bookDemo} />
               <ArrowRight aria-hidden="true" className="hidden sm:block" />
             </Link>
             <button
@@ -104,7 +110,14 @@ export function SiteHeader() {
               onClick={() => setMenuOpen((open) => !open)}
             >
               {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-              <span className="sr-only sm:not-sr-only">{menuOpen ? nav.closeMenu : nav.menu}</span>
+              {/* Room for both labels too, so opening the menu doesn't move the bar either */}
+              <span className="sr-only sm:not-sr-only">
+                <StableCommon
+                  center
+                  render={(copy) => (menuOpen ? copy.nav.closeMenu : copy.nav.menu)}
+                  reserve={(copy) => [copy.nav.menu, copy.nav.closeMenu]}
+                />
+              </span>
             </button>
           </div>
         </div>

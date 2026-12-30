@@ -20,7 +20,7 @@ export function KeyFeatures() {
         />
         <ul className="mx-auto grid max-w-[960px] gap-x-16 gap-y-12 md:grid-cols-2">
           {kf.items.map((item, index) => (
-            <Reveal as="li" key={item.title} delay={(index % 2) * 0.08}>
+            <Reveal as="li" key={index} delay={(index % 2) * 0.08}>
               <FeatureCard variant="plain" imageSrc={item.icon} title={item.title} description={item.description} />
             </Reveal>
           ))}

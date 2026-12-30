@@ -259,7 +259,7 @@ function FrontDesk() {
           <div className="grid grid-cols-[32px_repeat(3,minmax(0,1fr))] gap-1.5 pb-1.5">
             <span />
             {[ari, soley, kari].map((name, index) => (
-              <span key={name} className="flex items-center gap-1.5 text-[11px] font-medium">
+              <span key={index} className="flex items-center gap-1.5 text-[11px] font-medium">
                 <span
                   className={cn(
                     'grid size-5 place-items-center rounded-full text-[10px]',
@@ -325,7 +325,7 @@ function FrontDesk() {
           </p>
           <ul className="grid gap-1.5">
             {scenes.invoicing.lines.map((line, index) => (
-              <li key={line} className="flex items-center justify-between gap-2 text-[11px]">
+              <li key={index} className="flex items-center justify-between gap-2 text-[11px]">
                 <span className="min-w-0 truncate">{line}</span>
                 <span className={cn('h-1.5 shrink-0 rounded-full bg-border', ['w-6', 'w-4', 'w-5'][index])} />
               </li>
@@ -397,7 +397,7 @@ function Consultation() {
             const OrderIcon = orderIcons[index]
             return (
               <span
-                key={item}
+                key={index}
                 className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-[11px] font-medium"
               >
                 <OrderIcon className="size-3.5 text-primary" strokeWidth={2} />
@@ -412,8 +412,8 @@ function Consultation() {
         <Region id="questionnaires" className="bg-white p-2.5 ring-1 ring-border">
           <p className="mb-2 font-medium">{scenes.questionnaire.title}</p>
           <ul className="grid gap-1.5">
-            {scenes.questionnaire.items.map((item) => (
-              <li key={item} className="flex items-center gap-1.5 text-[11px]">
+            {scenes.questionnaire.items.map((item, index) => (
+              <li key={index} className="flex items-center gap-1.5 text-[11px]">
                 <span className="grid size-4 place-items-center rounded-full bg-mint/50">
                   <Check className="size-2.5" strokeWidth={3} />
                 </span>

@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { ArrowUp, Undo2 } from 'lucide-react'
 import { Scribble, type ScribbleColour, type ScribbleLine } from '@/components/app/shared/Scribble'
 import { SectionHeading } from '@/components/app/shared/SectionHeading'
+import { Stable } from '@/components/app/shared/Stable'
 import { SplitText, Words } from '@/components/ui/split-text'
 import { useLanguage } from '@/context/language/useLanguage'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
@@ -103,7 +104,7 @@ export function WorkflowJourney() {
               className="flex flex-wrap items-center justify-center gap-2"
             >
               <span id={filterLabelId} className="mr-1 w-full text-center text-[15px] font-medium sm:w-auto">
-                {journey.filter.label}
+                <Stable center render={(copy) => copy.home.journey.filter.label} />
               </span>
               {(['all', ...roleKeys] as const).map((key) => (
                 <button
@@ -120,7 +121,11 @@ export function WorkflowJourney() {
                       : 'border-border-strong bg-white text-ink hover:border-primary hover:text-primary',
                   )}
                 >
-                  {key === 'all' ? journey.filter.all : journey.roles[key]}
+                  {/* Each keeps its longest language's width, so the row doesn't reshuffle */}
+                  <Stable
+                    center
+                    render={(copy) => (key === 'all' ? copy.home.journey.filter.all : copy.home.journey.roles[key])}
+                  />
                 </button>
               ))}
             </div>
@@ -175,11 +180,11 @@ export function WorkflowJourney() {
                         {stepNumber(index)}
                       </p>
                       <h3 className="mt-3 font-sans text-[15px] font-medium text-primary">{step.workflow}</h3>
-                      <SplitText
-                        key={locale}
-                        className="mt-2 font-serif text-[30px] leading-[1.15] text-balance text-ink sm:text-[38px]"
-                      >
-                        <Words text={step.hookStart} />
+                      {/* Only the words are keyed by language: new words replace the old ones
+                          as they are (a language switch doesn't replay the rise), while the
+                          Scribble stays mounted, so its pill and line don't draw in again */}
+                      <SplitText className="mt-2 font-serif text-[30px] leading-[1.15] text-balance text-ink sm:text-[38px]">
+                        <Words key={locale} text={step.hookStart} />
                         {/* Punctuation right after the highlight goes inside it, so the pill
                             comes after the comma instead of stranding it */}
                         <Scribble
@@ -187,7 +192,7 @@ export function WorkflowJourney() {
                           line={highlightLines[index % highlightLines.length]}
                           delay={0.7}
                         >
-                          <Words text={step.hookHighlight + leadingPunctuation(step.hookEnd)} />
+                          <Words key={locale} text={step.hookHighlight + leadingPunctuation(step.hookEnd)} />
                         </Scribble>
                         {/* The rest of the hook starts a new line, so the pill always ends a
                             line, as on the live headings, and hangs into the break instead of
@@ -196,7 +201,7 @@ export function WorkflowJourney() {
                           <>
                             {' '}
                             <span className="block">
-                              <Words text={hookRest(step.hookEnd)} />
+                              <Words key={locale} text={hookRest(step.hookEnd)} />
                             </span>
                           </>
                         )}
@@ -213,7 +218,7 @@ export function WorkflowJourney() {
                                 : 'border-border bg-white text-ink-muted',
                             )}
                           >
-                            {journey.roles[role]}
+                            <Stable center render={(copy) => copy.home.journey.roles[role]} />
                           </li>
                         ))}
                       </ul>

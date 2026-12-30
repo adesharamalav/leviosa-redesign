@@ -55,7 +55,7 @@ src/
 │   ├── ui/                 shadcn-style primitives: button, input, select, textarea, label, badge, card, alert, dot-pattern,
 │   │                       plus adapted animation components: animated-beam, animated-list, typing-animation, split-text
 │   └── app/
-│       ├── shared/         used on several pages: Layout, SiteHeader, LanguageSwitcher, SiteFooter, LoginDialog, Scribble,
+│       ├── shared/         used on several pages: Layout, SiteHeader, LanguageSwitcher, SiteFooter, LoginDialog, Scribble, Stable,
 │       │                   SectionHeading, FormField, ChoiceGroup, FeatureCard, Reveal, Placeholder, MuiScope, SectionErrorBoundary,
 │       │                   PageHero (story/team hero), ReadyToImprove (closing CTA on home/story/team),
 │       │                   Logo + logoPaths (animated header logo) …
@@ -137,6 +137,11 @@ public/brand/               everything taken from leviosa.is: logo, hero illustr
 **4. Content in JSON, state in Context.**
 - **Code in English, content in two languages:** routes (`/patients`, `/book-demo`, `/our-story`, `/team`, `/design-system`), section anchors (`#solution`, `#roles`, `#switching` …), JSON keys and identifiers are English. Only the text users see is translated.
 - **Content:** all copy lives in `src/data/{is,en}/*.json`. The English set is type-checked against the Icelandic one (`const en: Content = …` in `src/data/index.ts`), so a missing translation fails the build. `LanguageProvider` defaults to Icelandic (not the browser language), persists the choice and sets `<html lang>`.
+- **Switching language changes the words, not the layout.** Icelandic and English texts differ in length, so a switch used to rewrap the headline, slide the IS/EN toggle sideways under the pointer (the "Book a demo" and "Menu" labels next to it changed width) and jump the hero's buttons by up to 110 px. Now:
+  - **Copy that sets the layout keeps the size of its longest language** (`shared/Stable.tsx`): the header labels, every page's hero (headline, intro, buttons), the journey's role filter and tags, and the demo form's intro, choices and buttons. Each language's version is laid out in the same grid cell and only the current one is visible; the others are `visibility: hidden` and aria-hidden, so they aren't read out or found by find-in-page. The menu button also reserves room for "Close menu", so opening the menu doesn't move the bar either.
+  - **The block being read stays where it is.** Lower down, paragraphs still rewrap; before the new text is painted, the page scrolls by however far the first block below the header moved (`LanguageProvider`), so the reader keeps their place in every browser, not only those with native scroll anchoring.
+  - **Nothing replays.** Lists that were keyed by their text (the FAQ, key features, story steps, scene rows) were rebuilt on a switch, which replayed their entrance animation and closed an open FAQ answer. They're keyed by position now, and the journey hooks swap only their words, so their scribble isn't drawn in again.
+  - *Trade-off:* the shorter language gets a little extra space where the longer one needs it, for example under a hero intro that is a line shorter in English.
 - **Demo flow state:** a reducer in `context/demo-request/`, scoped to that page and saved as a draft in `sessionStorage`. Validation is pure and language-agnostic (`lib/validation/demoRequest.ts` returns error codes, and the UI translates them).
 - *Trade-off:* language is held in app state, not in the URL (`/en/…`). That's simpler, but worse for SEO and hreflang. See Limitations.
 

@@ -149,7 +149,7 @@ function QuestionnaireScene(props: SceneProps) {
       </div>
       <ul className="grid gap-2.5">
         {scene.items.map((item, index) => (
-          <li key={item} data-row className="flex items-center gap-3">
+          <li key={index} data-row className="flex items-center gap-3">
             <span
               data-tick
               className="grid size-5 shrink-0 place-items-center rounded-full border border-primary bg-primary text-white"
@@ -287,7 +287,7 @@ function OrdersScene(props: SceneProps) {
           {scene.items.map((item, index) => {
             const ItemIcon = itemIcons[index] ?? Pill
             return (
-              <li key={item}>
+              <li key={index}>
                 <span
                   ref={fromRefs[index]}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-lavender px-2.5 py-1.5 text-[12px]"
@@ -320,9 +320,9 @@ function OrdersScene(props: SceneProps) {
             </li>
           ))}
         </ul>
-        {scene.items.map((item, index) => (
+        {scene.items.map((_, index) => (
           <AnimatedBeam
-            key={item}
+            key={index}
             containerRef={containerRef}
             fromRef={fromRefs[index]}
             toRef={toRefs[index]}
@@ -399,7 +399,7 @@ function InvoicingScene(props: SceneProps) {
           </p>
           <ul className="grid gap-2">
             {scene.lines.map((line, index) => (
-              <li key={line} className="flex items-center justify-between gap-3 text-[12px]">
+              <li key={index} className="flex items-center justify-between gap-3 text-[12px]">
                 <span>{line}</span>
                 <span data-amount className={cn('h-2 origin-right rounded-full bg-cyan', widths[index])} />
               </li>

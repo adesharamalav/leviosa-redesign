@@ -28,8 +28,8 @@ export function HistoryFounders() {
             </Scribble>
           </h2>
           <p className="mb-6 text-xl leading-snug sm:text-[23px]">{h.lead}</p>
-          {h.paragraphs.map((paragraph) => (
-            <p key={paragraph} className="mb-4 max-w-[480px] leading-relaxed">
+          {h.paragraphs.map((paragraph, index) => (
+            <p key={index} className="mb-4 max-w-[480px] leading-relaxed">
               {paragraph}
             </p>
           ))}

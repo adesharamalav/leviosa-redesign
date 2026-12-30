@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { trackScribbleLine } from '@/lib/scrollDraw'
 import { cn } from '@/lib/utils'
 import { tokens } from '@/theme/tokens'
+import { useIsGhost } from './ghostCopy'
 
 const colours = {
   mint: 'bg-mint',
@@ -58,15 +59,20 @@ interface ScribbleProps {
 export function Scribble({ children, colour = 'mint', line, delay = 0.15 }: ScribbleProps) {
   const lineRef = useRef<HTMLImageElement>(null)
   const art = lines[line ?? defaultLines[colour]]
+  const ghost = useIsGhost()
 
   useLayoutEffect(() => {
     const element = lineRef.current
     if (!element) return
     return trackScribbleLine(element)
-  }, [art])
+  }, [art, ghost])
+
+  const box = 'relative isolate mr-[0.55em] mb-[0.55em] inline-block whitespace-nowrap'
+  // In <Stable>'s hidden copy only the room it takes matters
+  if (ghost) return <span className={box}>{children}</span>
 
   return (
-    <span className="relative isolate mr-[0.55em] mb-[0.55em] inline-block whitespace-nowrap">
+    <span className={box}>
       {children}
       <span
         aria-hidden="true"

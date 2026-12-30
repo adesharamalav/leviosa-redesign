@@ -3,6 +3,7 @@ import { AnimatePresence, m, type Variants } from 'framer-motion'
 import { ArrowLeft, ArrowRight, RefreshCw } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { Stable } from '@/components/app/shared/Stable'
 import { useLanguage } from '@/context/language/useLanguage'
 import { TOTAL_STEPS } from '@/context/demo-request/demoRequestReducer'
 import { useDemoRequest } from '@/context/demo-request/useDemoRequest'
@@ -118,13 +119,20 @@ export function DemoForm() {
         {step > 0 ? (
           <Button variant="secondary" onClick={goBack} disabled={isSubmitting}>
             <ArrowLeft aria-hidden="true" />
-            {d.nav.back}
+            <Stable center render={(copy) => copy.demo.nav.back} />
           </Button>
         ) : (
           <span />
         )}
         <Button type="submit" loading={isSubmitting} className="grow sm:grow-0">
-          {isReview ? (isSubmitting ? d.nav.submitting : d.nav.submit) : d.nav.next}
+          {/* Room for every label in every language: switching language or step keeps it still */}
+          <Stable
+            center
+            render={(copy) =>
+              isReview ? (isSubmitting ? copy.demo.nav.submitting : copy.demo.nav.submit) : copy.demo.nav.next
+            }
+            reserve={(copy) => [copy.demo.nav.next, copy.demo.nav.submit]}
+          />
           {!isReview && <ArrowRight aria-hidden="true" />}
         </Button>
       </div>

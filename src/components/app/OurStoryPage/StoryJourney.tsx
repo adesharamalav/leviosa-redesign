@@ -25,7 +25,7 @@ export function StoryJourney() {
         />
         <ol className="mx-auto grid max-w-[1000px] gap-x-16 gap-y-12 md:grid-flow-col md:grid-rows-2">
           {journey.items.map((item, index) => (
-            <Reveal as="li" key={item.title} delay={index * 0.08} className="border-l-2 border-mint pl-6">
+            <Reveal as="li" key={index} delay={index * 0.08} className="border-l-2 border-mint pl-6">
               <p aria-hidden="true" className="mb-2 font-serif text-lg text-primary">
                 {String(index + 1).padStart(2, '0')}
               </p>

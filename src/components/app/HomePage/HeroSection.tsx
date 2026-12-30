@@ -3,6 +3,7 @@ import { m } from 'framer-motion'
 import { ArrowRight, Check, Play } from 'lucide-react'
 import { buttonVariants } from '@/components/ui/button'
 import { Scribble } from '@/components/app/shared/Scribble'
+import { Stable } from '@/components/app/shared/Stable'
 import { useLanguage } from '@/context/language/useLanguage'
 import { fadeUp, staggerChildren } from '@/lib/motion'
 import { HeroIllustration } from './HeroIllustration'
@@ -31,20 +32,28 @@ export function HeroSection() {
             id="hero-title"
             className="text-[clamp(2.75rem,1.4rem+3.6vw,5rem)] leading-[1.04] tracking-[-0.01em]"
           >
-            {hero.titleStart}
-            <Scribble colour="mint" line="cross">
-              {hero.titleHighlight}
-            </Scribble>
+            {/* Every text in the hero keeps the size of its longest language (<Stable>), so
+                switching language changes the words but moves nothing */}
+            <Stable
+              render={(copy) => (
+                <>
+                  {copy.home.hero.titleStart}
+                  <Scribble colour="mint" line="cross">
+                    {copy.home.hero.titleHighlight}
+                  </Scribble>
+                </>
+              )}
+            />
           </m.h1>
           <m.p
             variants={fadeUp}
             className="mt-7 max-w-[40ch] text-lg leading-[1.5] text-pretty sm:text-xl lg:mt-8 xl:text-[22px]"
           >
-            {hero.lede}
+            <Stable render={(copy) => copy.home.hero.lede} />
           </m.p>
           <m.div variants={fadeUp} className="mt-10 flex flex-wrap gap-3">
             <Link to="/book-demo" className={buttonVariants({ size: 'lg', className: 'grow sm:grow-0' })}>
-              {hero.primaryCta}
+              <Stable center render={(copy) => copy.home.hero.primaryCta} />
               <ArrowRight aria-hidden="true" />
             </Link>
             <a
@@ -55,7 +64,7 @@ export function HeroSection() {
               className={buttonVariants({ variant: 'outline', size: 'lg', className: 'grow sm:grow-0' })}
             >
               <Play aria-hidden="true" />
-              {hero.videoCta}
+              <Stable center render={(copy) => copy.home.hero.videoCta} />
               <span className="sr-only">({hero.videoNote})</span>
             </a>
           </m.div>
@@ -64,12 +73,12 @@ export function HeroSection() {
             variants={fadeUp}
             className="mt-10 grid max-w-[560px] gap-3 border-t border-border pt-7 text-[15px] lg:mt-12"
           >
-            {hero.ticks.map((tick) => (
-              <li key={tick} className="flex items-start gap-2.5">
+            {hero.ticks.map((_, index) => (
+              <li key={index} className="flex items-start gap-2.5">
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint">
                   <Check className="size-3.5 text-ink" strokeWidth={3} aria-hidden="true" />
                 </span>
-                {tick}
+                <Stable render={(copy) => copy.home.hero.ticks[index]} />
               </li>
             ))}
           </m.ul>

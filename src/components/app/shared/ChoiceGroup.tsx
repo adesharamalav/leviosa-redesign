@@ -1,6 +1,8 @@
 import { Check } from 'lucide-react'
+import type { Content } from '@/data'
 import { cn } from '@/lib/utils'
 import { FieldError } from './FormField'
+import { Stable } from './Stable'
 
 interface Option {
   value: string
@@ -15,6 +17,9 @@ type ChoiceGroupProps = {
   hint?: string
   error?: string
   options: Option[]
+  /** The same options from any language's copy: each label then keeps its longest language's
+      size, so switching language doesn't reflow the choices */
+  optionsFor?: (copy: Content) => Option[]
   appearance?: 'chip' | 'card'
   onBlur?: () => void
   className?: string
@@ -29,7 +34,7 @@ type ChoiceGroupProps = {
  * screen-reader semantics for free, which custom aria-pressed buttons do not.
  */
 export function ChoiceGroup(props: ChoiceGroupProps) {
-  const { id, name, legend, hint, error, options, appearance = 'chip', onBlur, className } = props
+  const { id, name, legend, hint, error, options, optionsFor, appearance = 'chip', onBlur, className } = props
   const hintId = hint ? `${id}-hint` : undefined
   const errorId = error ? `${id}-error` : undefined
   const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined
@@ -75,7 +80,11 @@ export function ChoiceGroup(props: ChoiceGroupProps) {
                 className="sr-only"
               />
               {props.type === 'checkbox' && checked && <Check className="size-4" aria-hidden="true" />}
-              {option.label}
+              {optionsFor ? (
+                <Stable center={appearance === 'card'} render={(copy) => optionsFor(copy)[index]?.label} />
+              ) : (
+                option.label
+              )}
             </label>
           )
         })}
