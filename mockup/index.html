@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Leviosa — Sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur (mockup)</title>
+<meta name="description" content="Redesign mockup for leviosa.is. Illustrative content only." />
+<style>
+/* ============ TOKENS (mirror src/theme/tokens.ts) ============ */
+:root{
+  --ink:#0F1B2D; --ink-muted:#475467; --surface:#FFFFFF; --surface-alt:#F4F7F6;
+  --border:#D0D5DD; --primary:#0B6E5F; --primary-hover:#095A4E; --primary-soft:#E3F2EF;
+  --accent:#C2410C; --danger:#B42318; --success:#067647; --focus:#1D4ED8;
+  --r-sm:6px; --r-md:10px; --r-lg:16px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px; --s24:96px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --shadow:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.08);
+  --max:1200px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--surface);line-height:1.6;font-size:1rem;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--primary)}
+a:hover{color:var(--primary-hover)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+h1,h2,h3{line-height:1.15;margin:0 0 var(--s4);letter-spacing:-.015em}
+h1{font-size:clamp(2rem,3.2vw + 1rem,3.25rem);font-weight:750}
+h2{font-size:clamp(1.6rem,1.6vw + 1rem,2.25rem);font-weight:700}
+h3{font-size:1.125rem;font-weight:650}
+p{margin:0 0 var(--s4)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--s6)}
+.muted{color:var(--ink-muted)}
+.eyebrow{font-size:.8125rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);margin-bottom:var(--s3)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ============ COMPONENTS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 var(--s6);border-radius:var(--r-md);font:600 1rem/1 var(--font);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-hover);color:#fff}
+.btn-secondary{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--ink);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--primary);padding:0 var(--s3)}
+.btn-ghost:hover{background:var(--primary-soft)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-sm{min-height:36px;padding:0 var(--s4);font-size:.9375rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary)}
+.placeholder{display:inline-block;font-size:.6875rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:#FFF4E5;color:#8A3B00;border:1px dashed #C2410C;vertical-align:middle}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s6)}
+.icon{width:40px;height:40px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;margin-bottom:var(--s4)}
+.icon svg{width:22px;height:22px}
+kbd{font:600 .75rem/1 ui-monospace,monospace;background:#fff;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:3px 6px;color:var(--ink)}
+
+/* ============ ANNOTATIONS (mockup-only) ============ */
+.note{display:none;position:relative;margin:var(--s4) 0;padding:var(--s3) var(--s4);font-size:.8125rem;line-height:1.5;background:#EEF2FF;border-left:4px solid var(--focus);color:#1E2A5A;border-radius:0 var(--r-sm) var(--r-sm) 0}
+body.show-notes .note{display:block}
+.mock-toolbar{position:relative;z-index:100;background:#111827;color:#E5E7EB;font-size:.8125rem;display:flex;gap:var(--s4);align-items:center;justify-content:center;padding:6px var(--s4);flex-wrap:wrap}
+.mock-toolbar a{color:#93C5FD}
+.mock-toolbar button{font:inherit;background:#374151;color:#fff;border:0;border-radius:4px;padding:4px 10px;cursor:pointer}
+
+/* ============ UTILITY BAR — existing users & patients ============ */
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:var(--s3) var(--s4);z-index:200}
+.skip:focus{left:var(--s4);top:var(--s4)}
+.utility{background:var(--ink);color:#E4E7EC;font-size:.875rem}
+.utility .wrap{display:flex;justify-content:flex-end;align-items:center;gap:var(--s1);min-height:40px;flex-wrap:wrap}
+.utility a,.utility button{color:#E4E7EC;text-decoration:none;padding:var(--s2) var(--s3);border-radius:var(--r-sm);background:none;border:0;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.utility a:hover,.utility button:hover{background:rgba(255,255,255,.1);color:#fff}
+.utility .sep{width:1px;height:18px;background:rgba(255,255,255,.25);margin:0 var(--s2)}
+.lang [aria-current="true"]{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* ============ HEADER ============ */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);backdrop-filter:saturate(1.2) blur(6px)}
+header.site .wrap{display:flex;align-items:center;gap:var(--s8);min-height:72px}
+.logo{display:flex;align-items:center;gap:var(--s2);font-weight:750;font-size:1.25rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--primary);display:grid;place-items:center;color:#fff}
+nav.primary ul{display:flex;gap:var(--s1);list-style:none;margin:0;padding:0}
+nav.primary a{display:block;padding:var(--s2) var(--s3);border-radius:var(--r-sm);color:var(--ink);text-decoration:none;font-weight:550;font-size:.9688rem}
+nav.primary a:hover{background:var(--surface-alt)}
+nav.primary a[aria-current="page"]{color:var(--primary)}
+.header-cta{margin-left:auto;display:flex;gap:var(--s2);align-items:center}
+.menu-btn{display:none}
+
+/* ============ HERO ============ */
+.hero{padding:var(--s16) 0 var(--s12);background:linear-gradient(180deg,var(--surface-alt) 0%,#fff 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:var(--s12);align-items:center}
+.hero .lede{font-size:1.1875rem;color:var(--ink-muted);max-width:34ch}
+.hero-ctas{display:flex;gap:var(--s3);flex-wrap:wrap;margin:var(--s6) 0 var(--s8)}
+.hero-ticks{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2);font-size:.9375rem}
+.hero-ticks li{display:flex;gap:var(--s2);align-items:flex-start}
+.hero-ticks svg{flex:none;width:20px;height:20px;color:var(--success);margin-top:2px}
+
+/* Product UI (built in HTML so it's crisp & light — no video, no stock photo) */
+.app{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden;font-size:.75rem}
+.app-top{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-bottom:1px solid var(--border);background:#FBFCFC}
+.app-top .dot{width:10px;height:10px;border-radius:50%;background:#D0D5DD}
+.app-top .url{margin-left:var(--s3);background:#fff;border:1px solid var(--border);border-radius:var(--r-sm);padding:2px 10px;color:var(--ink-muted)}
+.app-body{display:grid;grid-template-columns:132px 1fr}
+.app-side{border-right:1px solid var(--border);padding:var(--s3);display:grid;gap:2px;align-content:start;background:#FBFCFC}
+.app-side span{padding:6px 8px;border-radius:6px;color:var(--ink-muted)}
+.app-side span.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.cal{padding:var(--s3)}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2)}
+.cal-head strong{font-size:.875rem}
+.cal-grid{display:grid;grid-template-columns:36px repeat(3,1fr);gap:4px}
+.cal-grid .t{color:var(--ink-muted);text-align:right;padding-right:4px;height:30px}
+.cal-grid .h{font-weight:600;text-align:center;padding-bottom:4px}
+.slot{border-radius:6px;padding:4px 6px;line-height:1.25;border-left:3px solid}
+.slot b{display:block;font-weight:600}
+.s1{background:#E3F2EF;border-color:#0B6E5F}
+.s2{background:#EEF2FF;border-color:#4F46E5}
+.s3{background:#FFF4E5;border-color:#C2410C}
+.s4{background:#F2F4F7;border-color:#98A2B3}
+.app-caption{font-size:.75rem;color:var(--ink-muted);margin-top:var(--s2);text-align:center}
+
+/* ============ AUDIENCE ROUTER ============ */
+.router{margin-top:calc(var(--s8) * -1);position:relative;z-index:2}
+.router-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.router a.card{text-decoration:none;color:var(--ink);display:flex;gap:var(--s4);align-items:flex-start;transition:border-color .15s,box-shadow .15s}
+.router a.card:hover{border-color:var(--primary);box-shadow:var(--shadow)}
+.router a.card .icon{margin:0;flex:none}
+.router h3{margin-bottom:var(--s1);font-size:1rem}
+.router p{margin:0;font-size:.875rem;color:var(--ink-muted)}
+.router .arrow{margin-left:auto;color:var(--primary);align-self:center}
+
+/* ============ SECTIONS ============ */
+section.block{padding:var(--s24) 0}
+section.alt{background:var(--surface-alt)}
+.section-head{max-width:720px;margin-bottom:var(--s12)}
+.section-head p{font-size:1.0625rem;color:var(--ink-muted)}
+
+/* Regulatory banner */
+.reg{background:var(--ink);color:#fff;border-radius:var(--r-lg);padding:var(--s12);display:grid;grid-template-columns:1.4fr 1fr;gap:var(--s8);align-items:center}
+.reg h2{color:#fff}
+.reg p{color:#CBD5E1}
+.reg .eyebrow{color:#7DD3C0}
+.reg ol{margin:0;padding:0;list-style:none;display:grid;gap:var(--s3);counter-reset:s}
+.reg li{counter-increment:s;display:flex;gap:var(--s3);align-items:flex-start;color:#E2E8F0}
+.reg li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:rgba(125,211,192,.15);color:#7DD3C0;font-weight:700;display:grid;place-items:center;font-size:.875rem}
+
+/* Tabs by role */
+.tabs [role="tablist"]{display:inline-flex;gap:var(--s1);background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s1);margin-bottom:var(--s8);flex-wrap:wrap}
+.tabs [role="tab"]{font:600 .9375rem var(--font);border:0;background:none;padding:var(--s2) var(--s4);border-radius:var(--r-sm);cursor:pointer;color:var(--ink-muted);min-height:40px}
+.tabs [role="tab"][aria-selected="true"]{background:var(--primary);color:#fff}
+.tabs [role="tab"]:not([aria-selected="true"]):hover{background:var(--surface-alt);color:var(--ink)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.feature-grid .card p{font-size:.9375rem;color:var(--ink-muted);margin:0}
+.panel-foot{margin-top:var(--s6);display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+
+/* Patient flow */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s3);list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{counter-increment:f;position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s4)}
+.flow li::before{content:"0" counter(f);display:block;font-size:.75rem;font-weight:700;color:var(--primary);margin-bottom:var(--s2)}
+.flow h3{font-size:.9375rem;margin-bottom:var(--s1)}
+.flow p{font-size:.8125rem;color:var(--ink-muted);margin:0}
+
+/* Integrations */
+.integrations{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4)}
+.integrations .card{text-align:left}
+.integrations h3{font-size:1rem;margin-bottom:var(--s1)}
+.integrations p{font-size:.875rem;color:var(--ink-muted);margin:0}
+
+/* Founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:var(--s8);align-items:center;max-width:900px}
+.avatar{width:120px;height:120px;border-radius:50%;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary);font-weight:700;font-size:2rem;border:2px dashed var(--primary)}
+blockquote{margin:0;font-size:1.375rem;line-height:1.45;font-weight:550;letter-spacing:-.01em}
+
+/* Final CTA */
+.cta-band{background:var(--primary);color:#fff;border-radius:var(--r-lg);padding:var(--s12);display:flex;justify-content:space-between;align-items:center;gap:var(--s8);flex-wrap:wrap}
+.cta-band h2{color:#fff;margin-bottom:var(--s2)}
+.cta-band p{color:#D1FAE5;margin:0}
+.cta-band .btn-primary{background:#fff;color:var(--primary)}
+.cta-band .btn-primary:hover{background:#F0FDF9}
+.cta-band .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+
+/* Footer */
+footer{background:var(--ink);color:#CBD5E1;padding:var(--s16) 0 var(--s8);font-size:.9375rem}
+footer a{color:#E2E8F0;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.foot-grid{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:var(--s8)}
+footer h2{font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;color:#94A3B8;margin-bottom:var(--s4)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.foot-bottom{border-top:1px solid #334155;margin-top:var(--s12);padding-top:var(--s6);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s4);font-size:.875rem;color:#94A3B8}
+
+/* ============ LOGIN DIALOG (clinic address finder) ============ */
+dialog{border:0;border-radius:var(--r-lg);padding:0;max-width:460px;width:calc(100% - 32px);box-shadow:0 24px 64px rgba(15,27,45,.3)}
+dialog::backdrop{background:rgba(15,27,45,.55)}
+.dlg{padding:var(--s8)}
+.dlg h2{font-size:1.375rem}
+.field{display:grid;gap:var(--s1);margin-bottom:var(--s4)}
+.field label{font-weight:600;font-size:.9375rem}
+.field .hint{font-size:.8125rem;color:var(--ink-muted)}
+.input{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:var(--r-md);min-height:44px;background:#fff;overflow:hidden}
+.input:focus-within{border-color:var(--primary);outline:3px solid rgba(29,78,216,.35);outline-offset:1px}
+.input input,.input select,.input textarea{flex:1;border:0;font:inherit;padding:0 var(--s3);min-height:42px;background:transparent;color:var(--ink);outline:none;min-width:0}
+.input .suffix{padding:0 var(--s3);color:var(--ink-muted);background:var(--surface-alt);align-self:stretch;display:flex;align-items:center;border-left:1px solid var(--border)}
+.input.error{border-color:var(--danger)}
+.err{color:var(--danger);font-size:.8125rem;font-weight:600;display:flex;gap:6px;align-items:center}
+.divider{display:flex;align-items:center;gap:var(--s3);color:var(--ink-muted);font-size:.8125rem;margin:var(--s6) 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
+
+/* ============ SHOWCASE (demo flow + design system preview) ============ */
+.showcase-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s8);align-items:start}
+.stepper{display:flex;gap:var(--s2);list-style:none;padding:0;margin:0 0 var(--s6)}
+.stepper li{flex:1;font-size:.8125rem;font-weight:600;color:var(--ink-muted)}
+.stepper li::before{content:"";display:block;height:4px;border-radius:2px;background:var(--border);margin-bottom:var(--s2)}
+.stepper li.done::before,.stepper li.current::before{background:var(--primary)}
+.stepper li.current{color:var(--ink)}
+.chips{display:flex;gap:var(--s2);flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 var(--s4);border:1.5px solid var(--border);border-radius:999px;font-size:.9375rem;cursor:pointer;background:#fff}
+.chip[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:600}
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s6)}
+.state{border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s4);font-size:.8125rem;background:#fff}
+.state strong{display:block;margin-bottom:var(--s1);font-size:.875rem}
+.spinner{width:18px;height:18px;border:2.5px solid var(--primary-soft);border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:-4px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.sw{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;font-size:.75rem}
+.sw div{height:48px}
+.sw span{display:block;padding:6px 8px;line-height:1.3}
+.type-scale>*{margin:0 0 var(--s2)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .hero-grid,.reg,.showcase-grid{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(3,1fr)}
+  .integrations{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  nav.primary,.header-cta .btn-secondary{display:none}
+  .menu-btn{display:inline-flex}
+  .router-grid,.feature-grid{grid-template-columns:1fr}
+  .router{margin-top:var(--s6)}
+  .utility .wrap{justify-content:space-between}
+  .utility .hide-sm{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 var(--s4)}
+  section.block{padding:var(--s16) 0}
+  .flow,.integrations,.swatches,.states{grid-template-columns:1fr 1fr}
+  .reg,.cta-band{padding:var(--s8) var(--s6)}
+  .founder{grid-template-columns:1fr}
+  .app-body{grid-template-columns:1fr}.app-side{display:none}
+  .hero-ctas .btn{flex:1 1 100%}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="show-notes">
+
+<div class="mock-toolbar" role="region" aria-label="Mockup controls">
+  <span><strong>MOCKUP</strong>: leviosa.is redesign. Product UI, people and quotes are illustrative.</span>
+  <button type="button" id="toggleNotes" aria-pressed="true">Hide design notes</button>
+  <a href="#showcase">Jump to demo flow &amp; design system</a>
+</div>
+
+<a class="skip" href="#main">Fara beint í efni</a>
+
+<!-- UTILITY BAR: answers Support's "patients can't find login/booking" -->
+<div class="utility">
+  <div class="wrap">
+    <a href="#" class="hide-sm">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Bóka tíma hjá stofu
+    </a>
+    <a href="#">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      Mínar síður sjúklinga
+    </a>
+    <button type="button" data-open="loginDlg">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+      Innskráning starfsfólks
+    </button>
+    <span class="sep hide-sm" aria-hidden="true"></span>
+    <div class="lang" role="group" aria-label="Tungumál / Language">
+      <a href="#" lang="is" aria-current="true">IS</a>
+      <a href="#" lang="en" hreflang="en">EN</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Leviosa, forsíða">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 4v16h14"/><path d="M9 14l3-3 3 3 4-5"/></svg>
+      </span>
+      Leviosa
+    </a>
+    <nav class="primary" aria-label="Aðalvalmynd">
+      <ul>
+        <li><a href="#lausnin">Lausnin</a></li>
+        <li><a href="#hlutverk">Fyrir hverja</a></li>
+        <li><a href="#tengingar">Tengingar</a></li>
+        <li><a href="#skipti">Skipta um kerfi</a></li>
+        <li><a href="#">Um Leviosa</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <a href="#" class="btn btn-secondary btn-sm">Hafa samband</a>
+      <a href="#showcase" class="btn btn-primary btn-sm">Bóka kynningu</a>
+      <button class="btn btn-ghost btn-sm menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <span>Valmynd</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Byggt af læknum, fyrir læknastofur</p>
+      <h1 id="hero-title">Sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur</h1>
+      <p class="lede">Tímabókanir, sjúkraskrá, reikningagerð og rafræn samskipti við Sjúkratryggingar, í einu kerfi sem keyrir í vafranum.</p>
+      <div class="hero-ctas">
+        <a href="#showcase" class="btn btn-primary">Bóka kynningu</a>
+        <a href="#lausnin" class="btn btn-secondary">Skoða kerfið</a>
+      </div>
+      <ul class="hero-ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Tengt Sjúkratryggingum, Þjóðskrá og rafrænum skilríkjum</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Skýjalausn: engin uppsetning á tölvum stofunnar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Stofnað af starfandi bráðalækni</li>
+      </ul>
+      <p class="note"><strong>Why no hero video (Commercial asked for one):</strong> it conflicts with Operations (old PCs, slow networks) and the Founder ("feel fast"). A lightweight HTML/SVG product view gives the big first impression, weighs a few KB, and shows the real product. Headline uses the approved Icelandic positioning line. None of the unverified claims (#1, ISO 27001, 50+ clinics, AI scribe, 24h go-live) appear anywhere.</p>
+    </div>
+
+    <figure style="margin:0">
+      <div class="app" role="img" aria-label="Illustrative view of the Leviosa calendar showing three practitioners' appointments for one morning">
+        <div class="app-top" aria-hidden="true">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">stofan.leviosa.is/dagatal</span>
+        </div>
+        <div class="app-body" aria-hidden="true">
+          <div class="app-side">
+            <span class="on">Dagatal</span><span>Sjúklingar</span><span>Skráningar</span><span>Lyfseðlar</span><span>Reikningar</span><span>Skilaboð</span><span>Verkefni</span>
+          </div>
+          <div class="cal">
+            <div class="cal-head"><strong>Þriðjudagur 12. jan</strong><span class="muted">Ctrl+K: leita</span></div>
+            <div class="cal-grid">
+              <span></span><span class="h">Læknir A</span><span class="h">Læknir B</span><span class="h">Sálfræðingur</span>
+              <span class="t">08:00</span><div class="slot s1"><b>Sjúklingur 1</b>Endurkoma</div><div class="slot s2"><b>Sjúklingur 4</b>Nýr</div><div class="slot s4"><b>Frátekið</b></div>
+              <span class="t">08:30</span><div class="slot s3"><b>Sjúklingur 2</b>Spurningalisti ✓</div><span></span><div class="slot s1"><b>Sjúklingur 6</b>Viðtal 50 mín</div>
+              <span class="t">09:00</span><div class="slot s1"><b>Sjúklingur 3</b>Mætt/ur</div><div class="slot s2"><b>Sjúklingur 5</b>Fjarviðtal</div><span></span>
+              <span class="t">09:30</span><span></span><div class="slot s3"><b>Sjúklingur 7</b>Rannsókn</div><div class="slot s4"><b>Laust</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="app-caption"><span class="placeholder">Illustrative</span> Simplified product view with fictional data. Replace with real screenshots.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= AUDIENCE ROUTER ================= -->
+<nav class="router" aria-label="Hvert ertu að fara?">
+  <div class="wrap router-grid">
+    <a href="#showcase" class="card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span>
+      <span><h3>Ég rek læknastofu</h3><p>Sjá hvernig Leviosa virkar og bóka kynningu</p></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#" class="card" data-open="loginDlg">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span>
+      <span><h3>Ég vinn á stofu sem notar Leviosa</h3><p>Finna innskráningu stofunnar þinnar</p></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#" class="card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+      <span><h3>Ég er sjúklingur</h3><p>Bóka tíma, skilaboð, reikningar og skjöl</p></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+  <div class="wrap"><p class="note"><strong>Three-way router directly below the hero:</strong> the site has three audiences with very different goals. Existing users and patients get a one-click exit (also always in the top utility bar), so the rest of the page can speak to buyers. The patient link goes to a page that explains booking happens through <em>your clinic</em>, with portal login via rafræn skilríki.</p></div>
+</nav>
+
+<!-- ================= REGULATORY MOMENT ================= -->
+<section class="block" id="skipti" aria-labelledby="reg-title">
+  <div class="wrap">
+    <div class="reg">
+      <div>
+        <p class="eyebrow">Rafræn sjúkraskrá er nú skylda</p>
+        <h2 id="reg-title">Er stofan þín að velja nýtt kerfi?</h2>
+        <p>Frá desember 2026 er rafræn sjúkraskrá skylda fyrir læknastofur á Íslandi. Við aðstoðum stofur við að meta, skipta yfir og koma starfsfólki af stað.</p>
+        <a href="#" class="btn btn-primary" style="background:#7DD3C0;color:var(--ink)">Svona fara skiptin fram</a>
+      </div>
+      <ol aria-label="Ferlið í hnotskurn">
+        <li>Kynning á kerfinu miðað við ykkar starfsemi</li>
+        <li>Áætlun um gagnaflutning og uppsetningu <span class="placeholder">Timeline TBC</span></li>
+        <li>Þjálfun fyrir lækna, móttöku og stjórnendur</li>
+        <li>Stuðningur eftir að kerfið er tekið í notkun</li>
+      </ol>
+    </div>
+    <p class="note"><strong>Business opportunity first:</strong> the mandate is the strongest reason a clinic would visit right now. The onboarding steps describe a process without promising a duration ("go live in 24 hours" is unverified), and the timeline is marked TBC.</p>
+  </div>
+</section>
+
+<!-- ================= ROLE TABS ================= -->
+<section class="block alt" id="hlutverk" aria-labelledby="roles-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Fyrir alla á stofunni</p>
+      <h2 id="roles-title">Eitt kerfi, sniðið að hverju hlutverki</h2>
+      <p>Móttakan, læknarnir og stjórnendur vinna í sama kerfi, en hver með sína sýn.</p>
+    </div>
+
+    <div class="tabs">
+      <div role="tablist" aria-label="Hlutverk">
+        <button role="tab" id="t-mgr" aria-selected="true" aria-controls="p-mgr">Stjórnendur og móttaka</button>
+        <button role="tab" id="t-doc" aria-selected="false" aria-controls="p-doc" tabindex="-1">Læknar og sálfræðingar</button>
+        <button role="tab" id="t-pat" aria-selected="false" aria-controls="p-pat" tabindex="-1">Sjúklingar</button>
+      </div>
+
+      <div role="tabpanel" id="p-mgr" aria-labelledby="t-mgr" tabindex="0">
+        <div class="feature-grid">
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Dagatal og tímabókanir</h3><p>Yfirsýn yfir alla starfsmenn, netbókanir sjúklinga og sjálfvirkar áminningar.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2h16v20l-3-2-3 2-2-2-2 2-3-2-3 2z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><h3>Reikningagerð</h3><p>Reikningar beint úr heimsókn. Sjúklingar sjá og greiða á Mínum síðum.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Rafræn samskipti við Sjúkratryggingar</h3><p>Reikningar til Sjúkratrygginga sendir rafrænt úr kerfinu.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><h3>Komuskráning í móttöku</h3><p>Sjúklingar skrá sig sjálfir inn á skjá í móttökunni.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Sjálfvirkni</h3><p>Áminningar, lyfjaendurnýjanir og eftirfylgni án handavinnu.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Rekstraryfirsýn</h3><p>Aðgangsstýringar og yfirsýn fyrir stjórnendur. <span class="placeholder">Confirm scope</span></p></article>
+        </div>
+        <div class="panel-foot"><a href="#" class="btn btn-secondary">Nánar fyrir stjórnendur →</a></div>
+      </div>
+      <div role="tabpanel" id="p-doc" aria-labelledby="t-doc" tabindex="0" hidden>
+        <div class="feature-grid">
+          <article class="card"><h3>Klínísk skráning með sniðmátum</h3><p>Sniðmát og snjallar aðgerðir sem stytta skráningu.</p></article>
+          <article class="card"><h3>Lyfseðlar og beiðnir</h3><p>Rafrænir lyfseðlar, rannsóknar- og myndgreiningarbeiðnir.</p></article>
+          <article class="card"><h3>Lyklaborðsflýtileiðir</h3><p>Færri smellir. Til dæmis <kbd>Ctrl</kbd> <kbd>K</kbd> til að leita að sjúklingi. <span class="placeholder">Verify shortcuts</span></p></article>
+          <article class="card"><h3>Spurningalistar fyrir heimsókn</h3><p>Svör sjúklings bíða í sjúkraskránni þegar viðtalið hefst.</p></article>
+          <article class="card"><h3>Samskipti við fagfólk</h3><p>Örugg samskipti við annað heilbrigðisstarfsfólk.</p></article>
+          <article class="card"><h3>Hreint viðmót</h3><p>Hannað til að trufla ekki: aðeins það sem þarf í viðtalinu.</p></article>
+        </div>
+      </div>
+      <div role="tabpanel" id="p-pat" aria-labelledby="t-pat" tabindex="0" hidden>
+        <div class="feature-grid">
+          <article class="card"><h3>Bóka tíma á netinu</h3><p>Hjá þeim stofum sem nota Leviosa.</p></article>
+          <article class="card"><h3>Mínar síður</h3><p>Tímar, skilaboð, reikningar, skjöl og rafrænar undirskriftir.</p></article>
+          <article class="card"><h3>Innskráning með rafrænum skilríkjum</h3><p>Engin ný lykilorð.</p></article>
+        </div>
+      </div>
+    </div>
+    <p class="note"><strong>Managers and secretaries come first (Sales):</strong> the default tab leads with calendar, invoicing and SÍ claims. Clinician features (speed, shortcuts, templates) are one click away. "AI" isn't used as a selling point. Accessible tabs pattern: arrow keys move between tabs, Tab moves into the panel.</p>
+  </div>
+</section>
+
+<!-- ================= PATIENT FLOW ================= -->
+<section class="block" id="lausnin" aria-labelledby="flow-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Lausnin</p>
+      <h2 id="flow-title">Frá bókun til reiknings, án þess að skipta um kerfi</h2>
+      <p>Leviosa fylgir sjúklingnum í gegnum alla heimsóknina.</p>
+    </div>
+    <ol class="flow">
+      <li><h3>Bókun</h3><p>Netbókun eða í móttöku</p></li>
+      <li><h3>Undirbúningur</h3><p>Spurningalisti og áminning</p></li>
+      <li><h3>Koma</h3><p>Komuskráning á skjá</p></li>
+      <li><h3>Viðtal</h3><p>Skráning, lyfseðlar, beiðnir</p></li>
+      <li><h3>Uppgjör</h3><p>Reikningur og rafræn sending til SÍ</p></li>
+      <li><h3>Eftirfylgni</h3><p>Skilaboð, skjöl, endurnýjun</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= INTEGRATIONS ================= -->
+<section class="block alt" id="tengingar" aria-labelledby="int-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Tengingar</p>
+      <h2 id="int-title">Tengt við íslenska heilbrigðiskerfið</h2>
+    </div>
+    <div class="integrations">
+      <div class="card"><h3>Sjúkratryggingar Íslands</h3><p>Rafræn reikningsskil</p></div>
+      <div class="card"><h3>Þjóðskrá</h3><p>Upplýsingar um sjúklinga</p></div>
+      <div class="card"><h3>Rafræn skilríki</h3><p>Innskráning starfsfólks og sjúklinga</p></div>
+      <div class="card"><h3>Heilbrigðisþjónusta ríkisins</h3><p>Lyfseðlar og beiðnir <span class="placeholder">Name systems</span></p></div>
+    </div>
+    <p class="note"><strong>Trust from facts, not badges:</strong> integrations are verifiable and matter to buyers. No certification logos or customer logos until they're confirmed. Text labels are used, not partner logos, so no permission is needed.</p>
+  </div>
+</section>
+
+<!-- ================= FOUNDER ================= -->
+<section class="block" aria-labelledby="founder-title">
+  <div class="wrap">
+    <h2 id="founder-title" class="sr-only">Um stofnanda</h2>
+    <div class="founder">
+      <div class="avatar" aria-hidden="true">Mynd</div>
+      <figure style="margin:0">
+        <blockquote><p>„Leviosa varð til vegna þess að ég vildi kerfi sem vinnur með lækninum, ekki á móti honum.“</p></blockquote>
+        <figcaption class="muted">Stofnandi Leviosa, bráðalæknir <span class="placeholder">Placeholder quote — needs approval</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="block" style="padding-top:0" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 id="cta-title">Sjáðu Leviosa á þinni stofu</h2>
+        <p>30 mínútna kynning sniðin að ykkar starfsemi. <span class="placeholder" style="background:#fff">Duration TBC</span></p>
+      </div>
+      <div style="display:flex;gap:var(--s3);flex-wrap:wrap">
+        <a href="#showcase" class="btn btn-primary">Bóka kynningu</a>
+        <a href="mailto:info@leviosa.is" class="btn btn-secondary">info@leviosa.is</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHOWCASE (mockup-only: other deliverables) ================= -->
+<section class="block alt" id="showcase" aria-labelledby="sc-title" style="border-top:4px dashed var(--border)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Mockup: other screens</p>
+      <h2 id="sc-title">Request-a-demo flow &amp; design system preview</h2>
+      <p>These will be separate routes in the React app: <code>/boka-kynningu</code> and <code>/design-system</code>.</p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- Demo flow -->
+      <div class="card" style="padding:var(--s8)">
+        <ol class="stepper" aria-label="Skref 2 af 4">
+          <li class="done">1. Stofan</li><li class="current" aria-current="step">2. Þarfir</li><li>3. Tengiliður</li><li>4. Staðfesta</li>
+        </ol>
+        <h3 style="font-size:1.375rem">Hvað skiptir stofuna mestu máli?</h3>
+        <p class="muted">Veldu allt sem á við. Þá getum við sniðið kynninguna að ykkur.</p>
+        <div class="chips" role="group" aria-label="Áherslur">
+          <button class="chip" aria-pressed="true">✓ Dagatal og bókanir</button>
+          <button class="chip" aria-pressed="true">✓ Reikningar og SÍ</button>
+          <button class="chip" aria-pressed="false">Klínísk skráning</button>
+          <button class="chip" aria-pressed="false">Mínar síður sjúklinga</button>
+          <button class="chip" aria-pressed="false">Komuskráning</button>
+          <button class="chip" aria-pressed="false">Gagnaflutningur úr eldra kerfi</button>
+        </div>
+        <div class="field" style="margin-top:var(--s6)">
+          <label for="sys">Hvaða kerfi notið þið í dag?</label>
+          <div class="input error"><input id="sys" aria-invalid="true" aria-describedby="sys-err" value="" placeholder="T.d. pappír, annað kerfi…" /></div>
+          <span class="err" id="sys-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg>Vinsamlegast fylltu út þennan reit</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:var(--s3);margin-top:var(--s6)">
+          <button class="btn btn-secondary">← Til baka</button>
+          <button class="btn btn-primary">Áfram</button>
+        </div>
+        <div class="states" aria-label="Other states">
+          <div class="state"><strong>Hleður</strong><span class="spinner" aria-hidden="true"></span>Sendi beiðni…</div>
+          <div class="state" style="border-color:var(--danger)"><strong style="color:var(--danger)">Villa</strong>Ekki tókst að senda. Gögnin þín eru vistuð. <a href="#">Reyna aftur</a></div>
+          <div class="state" style="border-color:var(--success)"><strong style="color:var(--success)">Tókst!</strong>Við höfum samband innan [X] virkra daga. <span class="placeholder">SLA TBC</span></div>
+        </div>
+        <p class="note">4 short steps, with the questions that qualify the lead (clinic size and type, priorities, current system) asked before contact details. Validation runs on blur and on "Áfram". Errors are linked with aria-describedby and announced, and focus moves to the first invalid field. On a network error the form keeps the user's input and offers a retry.</p>
+      </div>
+
+      <!-- Design system -->
+      <div class="card" style="padding:var(--s8)">
+        <h3>Litir</h3>
+        <div class="swatches">
+          <div class="sw"><div style="background:#0B6E5F"></div><span><b>primary</b><br>#0B6E5F · 6.0:1</span></div>
+          <div class="sw"><div style="background:#0F1B2D"></div><span><b>ink</b><br>#0F1B2D · 16.9:1</span></div>
+          <div class="sw"><div style="background:#475467"></div><span><b>ink-muted</b><br>#475467 · 7.4:1</span></div>
+          <div class="sw"><div style="background:#E3F2EF"></div><span><b>primary-soft</b><br>#E3F2EF</span></div>
+          <div class="sw"><div style="background:#F4F7F6"></div><span><b>surface-alt</b><br>#F4F7F6</span></div>
+          <div class="sw"><div style="background:#B42318"></div><span><b>danger</b><br>#B42318 · 6.4:1</span></div>
+          <div class="sw"><div style="background:#067647"></div><span><b>success</b><br>#067647 · 5.6:1</span></div>
+          <div class="sw"><div style="background:#1D4ED8"></div><span><b>focus</b><br>#1D4ED8</span></div>
+        </div>
+        <h3 style="margin-top:var(--s8)">Letur: system font stack (Inter if available)</h3>
+        <div class="type-scale">
+          <p style="font-size:2.25rem;font-weight:750;line-height:1.1">Fyrirsögn 1</p>
+          <p style="font-size:1.6rem;font-weight:700">Fyrirsögn 2</p>
+          <p style="font-size:1.125rem;font-weight:650">Fyrirsögn 3</p>
+          <p>Meginmál 16px / 1.6: Íslenskir stafir þ, ð, æ, ö, á</p>
+          <p class="muted" style="font-size:.875rem">Smátexti 14px</p>
+        </div>
+        <h3 style="margin-top:var(--s8)">Hnappar og stöður</h3>
+        <div style="display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-primary" style="background:var(--primary-hover)">Hover</button>
+          <button class="btn btn-primary" style="outline:3px solid var(--focus);outline-offset:2px">Focus</button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-ghost">Ghost</button>
+        </div>
+        <h3 style="margin-top:var(--s8)">Bil (4px grunnur)</h3>
+        <div style="display:flex;gap:var(--s3);align-items:flex-end">
+          <span style="width:4px;height:4px;background:var(--primary)"></span>
+          <span style="width:8px;height:8px;background:var(--primary)"></span>
+          <span style="width:16px;height:16px;background:var(--primary)"></span>
+          <span style="width:24px;height:24px;background:var(--primary)"></span>
+          <span style="width:32px;height:32px;background:var(--primary)"></span>
+          <span style="width:48px;height:48px;background:var(--primary)"></span>
+          <span style="width:64px;height:64px;background:var(--primary)"></span>
+        </div>
+        <p class="note"><strong>Visual direction:</strong> calm, clinical, and dense with information, like a well-made tool. A deep teal (healthcare without the cliché bright blue) on near-white, with one restrained accent. No stock photography. The system font stack means no webfont download on slow networks. Every text colour passes AA, and targets are at least 44px.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo" style="color:#fff;margin-bottom:var(--s4)"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 4v16h14"/><path d="M9 14l3-3 3 3 4-5"/></svg></span>Leviosa</a>
+        <p>Sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur.</p>
+        <a href="#showcase" class="btn btn-primary btn-sm">Bóka kynningu</a>
+      </div>
+      <nav aria-labelledby="f1"><h2 id="f1">Lausnin</h2><ul><li><a href="#">Yfirlit</a></li><li><a href="#">Dagatal og bókanir</a></li><li><a href="#">Sjúkraskrá</a></li><li><a href="#">Reikningar og SÍ</a></li><li><a href="#">Mínar síður</a></li><li><a href="#">Komuskráning</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">Fyrir hverja</h2><ul><li><a href="#">Stjórnendur</a></li><li><a href="#">Móttaka</a></li><li><a href="#">Læknar</a></li><li><a href="#">Sálfræðingar</a></li><li><a href="#">Skipta um kerfi</a></li></ul></nav>
+      <nav aria-labelledby="f3"><h2 id="f3">Innskráning</h2><ul><li><a href="#" data-open="loginDlg">Starfsfólk stofu</a></li><li><a href="#">Mínar síður sjúklinga</a></li><li><a href="#">Bóka tíma hjá stofu</a></li><li><a href="#">Aðstoð</a></li></ul></nav>
+      <nav aria-labelledby="f4"><h2 id="f4">Leviosa</h2><ul><li><a href="#">Um okkur</a></li><li><a href="#">Teymið</a></li><li><a href="#">Fréttir og umfjöllun</a></li><li><a href="#">Persónuvernd</a></li><li><a href="#">Aðgengi</a></li><li><a href="mailto:info@leviosa.is">info@leviosa.is</a></li></ul></nav>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Leviosa ehf.</span><span><a href="#" lang="en">English</a></span></div>
+  </div>
+</footer>
+
+<!-- Staff login: clinic address finder (replaces link to mss-staging.leviosa.is) -->
+<dialog id="loginDlg" aria-labelledby="login-title">
+  <div class="dlg">
+    <h2 id="login-title">Innskráning starfsfólks</h2>
+    <p class="muted">Hver stofa hefur sína eigin slóð. Sláðu inn heiti stofunnar.</p>
+    <form method="dialog">
+      <div class="field">
+        <label for="clinic">Slóð stofunnar</label>
+        <div class="input"><input id="clinic" autocomplete="off" placeholder="stofan" aria-describedby="clinic-hint" /><span class="suffix">.leviosa.is</span></div>
+        <span class="hint" id="clinic-hint">Við munum slóðina fyrir þig næst.</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%">Áfram í innskráningu</button>
+    </form>
+    <div class="divider">Ertu sjúklingur?</div>
+    <a href="#" class="btn btn-secondary" style="width:100%">Fara á Mínar síður sjúklinga</a>
+    <p style="margin-top:var(--s4);font-size:.875rem"><button class="btn btn-ghost btn-sm" data-close>Loka</button></p>
+  </div>
+</dialog>
+
+<script>
+// Mockup-only interactions (the React app will replace these)
+document.getElementById('toggleNotes').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('show-notes');
+  e.currentTarget.setAttribute('aria-pressed',on);
+  e.currentTarget.textContent=on?'Hide design notes':'Show design notes';
+});
+const dlg=document.getElementById('loginDlg');
+document.querySelectorAll('[data-open="loginDlg"]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();dlg.showModal();}));
+dlg.querySelector('[data-close]').addEventListener('click',()=>dlg.close());
+// Accessible tabs (WAI-ARIA APG pattern)
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function select(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});t.focus();}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(t));t.addEventListener('keydown',e=>{
+  const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();select(tabs[(i+k+tabs.length)%tabs.length]);}
+  if(e.key==='Home'){e.preventDefault();select(tabs[0]);} if(e.key==='End'){e.preventDefault();select(tabs[tabs.length-1]);}
+});});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const on=c.getAttribute('aria-pressed')!=='true';c.setAttribute('aria-pressed',on);c.textContent=(on?'✓ ':'')+c.textContent.replace(/^✓ /,'');}));
+</script>
+</body>
+</html>

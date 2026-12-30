@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "title": "Leviosa | Sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur"
+  },
+  "hero": {
+    "titleStart": "Sjúkraskrár- og stofukerfi fyrir einkareknar ",
+    "titleHighlight": "læknastofur",
+    "lede": "Tímabókanir, sjúkraskrá, reikningagerð og rafræn samskipti við Sjúkratryggingar, í einu kerfi sem keyrir í vafranum.",
+    "primaryCta": "Bóka kynningu",
+    "videoCta": "Horfa á myndband",
+    "videoUrl": "https://youtu.be/1Oe3mCDBcSY",
+    "videoNote": "opnast á YouTube",
+    "ticks": [
+      "Tengt Sjúkratryggingum, Þjóðskrá og rafrænum skilríkjum",
+      "Skýjalausn: engin uppsetning á tölvum stofunnar",
+      "Stofnað af starfandi bráðalækni"
+    ]
+  },
+  "router": {
+    "label": "Hvert ertu að fara?",
+    "items": [
+      {
+        "icon": "building",
+        "title": "Ég rek læknastofu",
+        "description": "Sjáðu hvað kerfið gerir fyrir stofuna",
+        "action": "buyer"
+      },
+      {
+        "icon": "login",
+        "title": "Ég vinn á stofu sem notar Leviosa",
+        "description": "Finna innskráningu stofunnar þinnar",
+        "action": "staff"
+      },
+      {
+        "icon": "user",
+        "title": "Ég er sjúklingur",
+        "description": "Bóka tíma, skilaboð, reikningar og skjöl",
+        "action": "patient"
+      }
+    ]
+  },
+  "mandate": {
+    "eyebrow": "Rafræn sjúkraskrá er nú skylda",
+    "title": "Er stofan þín að velja nýtt kerfi?",
+    "body": "Frá desember 2026 er rafræn sjúkraskrá skylda fyrir læknastofur á Íslandi. Við aðstoðum stofur við að meta, skipta yfir og koma starfsfólki af stað.",
+    "cta": "Ræða skiptin við okkur",
+    "stepsLabel": "Ferlið í hnotskurn",
+    "steps": [
+      {
+        "text": "Kynning á kerfinu miðað við ykkar starfsemi"
+      },
+      {
+        "text": "Áætlun um gagnaflutning og uppsetningu",
+        "placeholder": "Tímalína óstaðfest"
+      },
+      {
+        "text": "Þjálfun fyrir lækna, móttöku og stjórnendur"
+      },
+      {
+        "text": "Stuðningur eftir að kerfið er tekið í notkun"
+      }
+    ]
+  },
+  "roles": {
+    "eyebrow": "Fyrir alla á stofunni",
+    "title": "Eitt kerfi, sniðið að hverju hlutverki",
+    "description": "Móttakan, læknarnir og stjórnendur vinna í sama kerfi, en hver með sína sýn.",
+    "tabsLabel": "Hlutverk",
+    "tabs": [
+      {
+        "id": "managers",
+        "label": "Stjórnendur og móttaka",
+        "features": [
+          {
+            "icon": "calendar",
+            "title": "Dagatal og tímabókanir",
+            "description": "Yfirsýn yfir alla starfsmenn, netbókanir sjúklinga og sjálfvirkar áminningar."
+          },
+          {
+            "icon": "receipt",
+            "title": "Reikningagerð",
+            "description": "Reikningar beint úr heimsókn. Sjúklingar sjá reikninga á Mínum síðum."
+          },
+          {
+            "icon": "shield",
+            "title": "Rafræn samskipti við Sjúkratryggingar",
+            "description": "Reikningar til Sjúkratrygginga sendir rafrænt úr kerfinu."
+          },
+          {
+            "icon": "tablet",
+            "title": "Komuskráning í móttöku",
+            "description": "Sjúklingar skrá komu sína sjálfir á skjá í móttökunni."
+          },
+          {
+            "icon": "clock",
+            "title": "Sjálfvirkni",
+            "description": "Áminningar, lyfjaendurnýjanir og eftirfylgni án handavinnu."
+          },
+          {
+            "icon": "chart",
+            "title": "Yfirsýn stjórnenda",
+            "description": "Yfirsýn yfir starfsemi stofunnar.",
+            "placeholder": "Staðfesta umfang"
+          }
+        ]
+      },
+      {
+        "id": "clinicians",
+        "label": "Læknar og sálfræðingar",
+        "features": [
+          {
+            "icon": "file",
+            "title": "Klínísk skráning með sniðmátum",
+            "description": "Sniðmát og snjallar aðgerðir sem stytta skráningu."
+          },
+          {
+            "icon": "pill",
+            "title": "Lyfseðlar og beiðnir",
+            "description": "Rafrænir lyfseðlar, rannsóknar- og myndgreiningarbeiðnir."
+          },
+          {
+            "icon": "keyboard",
+            "title": "Lyklaborðsflýtileiðir",
+            "description": "Færri smellir og minni músanotkun.",
+            "placeholder": "Staðfesta flýtileiðir"
+          },
+          {
+            "icon": "clipboard",
+            "title": "Spurningalistar fyrir heimsókn",
+            "description": "Svör sjúklings bíða í sjúkraskránni þegar viðtalið hefst."
+          },
+          {
+            "icon": "messages",
+            "title": "Samskipti við fagfólk",
+            "description": "Samskipti við annað heilbrigðisstarfsfólk úr kerfinu."
+          },
+          {
+            "icon": "layout",
+            "title": "Hreint viðmót",
+            "description": "Hannað til að trufla ekki: aðeins það sem þarf í viðtalinu."
+          }
+        ]
+      },
+      {
+        "id": "patients",
+        "label": "Sjúklingar",
+        "features": [
+          {
+            "icon": "calendar",
+            "title": "Bóka tíma á netinu",
+            "description": "Hjá þeim stofum sem bjóða netbókun í gegnum Leviosa."
+          },
+          {
+            "icon": "user",
+            "title": "Mínar síður",
+            "description": "Tímar, skilaboð, reikningar, skjöl og rafrænar undirskriftir."
+          },
+          {
+            "icon": "key",
+            "title": "Rafræn skilríki",
+            "description": "Innskráning með rafrænum skilríkjum."
+          }
+        ],
+        "cta": {
+          "label": "Nánar fyrir sjúklinga",
+          "to": "/patients"
+        }
+      }
+    ]
+  },
+  "flow": {
+    "titleStart": "Leið sjúklingsins í gegnum ",
+    "titleHighlight": "stofuna",
+    "description": "Leviosa fylgir sjúklingnum frá bókun til reiknings, í einu kerfi.",
+    "steps": [
+      {
+        "title": "Tímabókanir",
+        "description": "Settu upp lausa tíma og leyfðu sjúklingum að bóka sjálfir á Mínum síðum stofunnar.",
+        "image": "/brand/patient-tree/first-interaction.svg"
+      },
+      {
+        "title": "Undirbúningur heimsóknar",
+        "description": "Sjúklingar svara spurningalistum svo heilbrigðisstarfsfólk geti undirbúið heimsóknina.",
+        "image": "/brand/patient-tree/scheduling.svg"
+      },
+      {
+        "title": "Klínísk skráning",
+        "description": "Sniðmát og snjallar aðgerðir stytta skráningu og gefa meiri tíma með sjúklingnum.",
+        "image": "/brand/patient-tree/clinical-docs.svg"
+      },
+      {
+        "title": "Verkefni og sjálfvirkni",
+        "description": "Sjálfvirkar áminningar, lyfjaendurnýjanir, eftirfylgni og fleira.",
+        "image": "/brand/patient-tree/auto-workflow.svg"
+      },
+      {
+        "title": "Mínar síður sjúklinga",
+        "description": "Tímar, skilaboð, reikningar, skjöl og rafrænar undirskriftir á einum stað.",
+        "image": "/brand/patient-tree/patient-portal.svg"
+      },
+      {
+        "title": "Útskrift og reikningagerð",
+        "description": "Reikningar byggðir á sniðmátum og rafræn samskipti við Sjúkratryggingar.",
+        "image": "/brand/patient-tree/discharged.svg"
+      }
+    ]
+  },
+  "integrations": {
+    "eyebrow": "Tengingar",
+    "title": "Tengt við íslenska heilbrigðiskerfið",
+    "description": "Kerfið talar við þær opinberu þjónustur sem stofan notar á hverjum degi.",
+    "items": [
+      {
+        "title": "Sjúkratryggingar Íslands",
+        "description": "Rafræn reikningsskil"
+      },
+      {
+        "title": "Þjóðskrá",
+        "description": "Upplýsingar um sjúklinga"
+      },
+      {
+        "title": "Rafræn skilríki",
+        "description": "Innskráning starfsfólks og sjúklinga"
+      },
+      {
+        "title": "Heilbrigðisþjónusta ríkisins",
+        "description": "Lyfseðlar og beiðnir",
+        "placeholder": "Tilgreina kerfi"
+      }
+    ]
+  },
+  "cta": {
+    "titleStart": "Tilbúin að bæta ",
+    "titleHighlight": "vinnuflæðið?",
+    "body": "Leviosa er hannað til að stytta tíma í skráningu og stjórnsýslu. Einfaldaðu vinnuflæðið og dagleg verkefni og virkjaðu sjúklinginn, í kerfi sem er hannað með heilbrigðisstarfsfólki.",
+    "primary": "Bóka kynningu"
+  },
+  "heroCards": {
+    "ariaLabel": "Einfölduð mynd af Leviosa: komuskráning á skjá í móttöku og biðstofulisti læknis",
+    "checkIn": {
+      "title": "Komuskráning",
+      "fields": [
+        {
+          "label": "Ástæða komu",
+          "value": "Endurkoma"
+        },
+        {
+          "label": "Læknir",
+          "value": "Læknir A"
+        },
+        {
+          "label": "Tungumál",
+          "value": "Íslenska"
+        }
+      ],
+      "button": "Skrá komu"
+    },
+    "waitingRoom": {
+      "title": "Biðstofan mín",
+      "subtitle": "3 sjúklingar",
+      "rows": [
+        {
+          "name": "Sjúklingur 1",
+          "status": "Mætt/ur 08:52",
+          "wait": "4 mín"
+        },
+        {
+          "name": "Sjúklingur 2",
+          "status": "Spurningalisti ✓",
+          "wait": "12 mín"
+        },
+        {
+          "name": "Sjúklingur 3",
+          "status": "Netbókun",
+          "wait": "20 mín"
+        }
+      ]
+    },
+    "caption": "Einfölduð mynd með tilbúnum gögnum. Skipta út fyrir raunveruleg skjáskot."
+  },
+  "keyFeatures": {
+    "titleStart": "Lykileiginleikar og ",
+    "titleHighlight": "kostir",
+    "description": "Minni tími í skráningu, betra vinnuflæði, sjálfvirk verkefni og virkari sjúklingar.",
+    "items": [
+      {
+        "icon": "/brand/key-features/feature-1.svg",
+        "title": "Skýjalausn",
+        "description": "Aðgangur að kerfinu úr hvaða samhæfu tæki sem er, í gegnum netið."
+      },
+      {
+        "icon": "/brand/key-features/feature-2.svg",
+        "title": "Virkir sjúklingar",
+        "description": "Sjúklingar taka virkan þátt í eigin heilbrigðisþjónustu."
+      },
+      {
+        "icon": "/brand/key-features/feature-3.svg",
+        "title": "Notandinn í fyrirrúmi",
+        "description": "Notendavænt viðmót, með ítarlegri aðgerðum fyrir vana notendur."
+      },
+      {
+        "icon": "/brand/key-features/feature-4.svg",
+        "title": "Afkastatól",
+        "description": "Einfaldara vinnuflæði með samvinnu og sjálfvirkri verkefnastjórnun."
+      },
+      {
+        "icon": "/brand/key-features/feature-5.svg",
+        "title": "Auðveld innleiðing",
+        "description": "Notendur ná fljótt tökum á kerfinu."
+      },
+      {
+        "icon": "/brand/key-features/feature-6.svg",
+        "title": "Sameiginlegur árangur",
+        "description": "Saman einföldum við rekstur stofunnar og minnkum stjórnsýslubyrði."
+      }
+    ]
+  },
+  "history": {
+    "titleStart": "Saga og ",
+    "titleHighlight": "stofnendur",
+    "lead": "Leviosa var stofnað af bráðalækni árið 2019.",
+    "paragraphs": [
+      "Stofnandinn er starfandi bráðalæknir með langa reynslu af læknisstörfum og forritun klínískra hugbúnaðarlausna.",
+      "Teymið vinnur náið með heilbrigðisstarfsfólki sem prófar lausnina í daglegu starfi. Saman smíðum við verkfærin sem það á skilið."
+    ],
+    "buttons": [
+      {
+        "label": "Okkar saga",
+        "to": "/our-story"
+      },
+      {
+        "label": "Teymið",
+        "to": "/team"
+      }
+    ],
+    "imageLabel": "Mynd af stofnendum",
+    "imagePlaceholder": "Mynd vantar"
+  },
+  "media": {
+    "titleStart": "Umfjöllun í ",
+    "titleHighlight": "fjölmiðlum",
+    "description": "Hvað hefur verið skrifað um Leviosa og stafræna heilbrigðisþjónustu.",
+    "readLabel": "Lesa grein",
+    "watchLabel": "Horfa á myndband",
+    "external": "opnast á öðrum vef",
+    "prev": "Fyrri greinar",
+    "next": "Næstu greinar",
+    "listLabel": "Greinar",
+    "items": [
+      {
+        "publication": "Vísir",
+        "title": "70% af tíma heilbrigðisstarfsfólks er við tölvuna?",
+        "href": "https://www.visir.is/g/20242532744d/um-70-af-tima-heilbrigdisstarfsfolks-er-vid-tolvuna",
+        "type": "article",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Viðskiptablaðið",
+        "title": "Steypulaus tækni",
+        "href": "https://vb.is/skodun/steypulaus-taekni-/",
+        "type": "article",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Viðskiptablaðið",
+        "title": "Leviosa lýkur 142 milljóna fjármögnun",
+        "href": "https://vb.is/frettir/leviosa-lykur-142-milljona-fjarmognun/",
+        "type": "article",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Viðskiptaráð",
+        "title": "Viðtal á Viðskiptaþingi 2024",
+        "href": "https://www.youtube.com/watch?v=XQQ0BRMXgGU",
+        "type": "video",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Northstack",
+        "title": "Leviosa raises 1m pre-seed",
+        "href": "https://www.northstack.is/leviosa-raises-1m-pre-seed-from/",
+        "type": "article",
+        "lang": "en",
+        "year": "2023"
+      },
+      {
+        "publication": "EU-Startups",
+        "title": "10 incredible Icelandic startups to watch in 2023!",
+        "href": "https://www.eu-startups.com/2023/02/10-incredible-icelandic-startups-to-watch-in-2023/",
+        "type": "article",
+        "lang": "en",
+        "year": "2023"
+      },
+      {
+        "publication": "Læknablaðið",
+        "title": "Mörg dæmi um að sjúklingar bíði skaða vegna úr sér gengins sjúkraskrárkerfis",
+        "href": "https://www.laeknabladid.is/tolublod/2022/09/nr/8108",
+        "type": "article",
+        "lang": "is",
+        "year": "2022"
+      },
+      {
+        "publication": "Vísir",
+        "title": "Læknaskortur: nútímatækni eða fleiri hendur?",
+        "href": "https://www.visir.is/g/20222344776d/laekna-skortur-nu-tima-taekni-eda-fleiri-hendur-",
+        "type": "article",
+        "lang": "is",
+        "year": "2022"
+      }
+    ]
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "title": "Leviosa | Patient record and practice system for private clinics"
+  },
+  "hero": {
+    "titleStart": "Patient record and practice system for private ",
+    "titleHighlight": "clinics",
+    "lede": "Booking, records, invoicing and electronic claims to the health insurer, in one system that runs in the browser.",
+    "primaryCta": "Book a demo",
+    "videoCta": "Watch the video",
+    "videoUrl": "https://youtu.be/1Oe3mCDBcSY",
+    "videoNote": "opens YouTube",
+    "ticks": [
+      "Connected to the health insurer, the national registry and electronic ID",
+      "Cloud-based: nothing to install on clinic computers",
+      "Founded by a practising emergency physician"
+    ]
+  },
+  "router": {
+    "label": "Where are you going?",
+    "items": [
+      {
+        "icon": "building",
+        "title": "I run a clinic",
+        "description": "See what the system does for your clinic",
+        "action": "buyer"
+      },
+      {
+        "icon": "login",
+        "title": "I work at a clinic that uses Leviosa",
+        "description": "Find your clinic's login",
+        "action": "staff"
+      },
+      {
+        "icon": "user",
+        "title": "I'm a patient",
+        "description": "Booking, messages, invoices and documents",
+        "action": "patient"
+      }
+    ]
+  },
+  "mandate": {
+    "eyebrow": "Digital patient records are now mandatory",
+    "title": "Is your clinic choosing a new system?",
+    "body": "Since December 2026, digital patient records are mandatory for clinics in Iceland. We help clinics evaluate, switch over and get staff up and running.",
+    "cta": "Talk to us about switching",
+    "stepsLabel": "The process at a glance",
+    "steps": [
+      {
+        "text": "A demo based on how your clinic works"
+      },
+      {
+        "text": "A plan for data migration and setup",
+        "placeholder": "Timeline unconfirmed"
+      },
+      {
+        "text": "Training for doctors, reception and managers"
+      },
+      {
+        "text": "Support after go-live"
+      }
+    ]
+  },
+  "roles": {
+    "eyebrow": "For everyone at the clinic",
+    "title": "One system, shaped around each role",
+    "description": "Reception, clinicians and managers work in the same system, each with their own view.",
+    "tabsLabel": "Roles",
+    "tabs": [
+      {
+        "id": "managers",
+        "label": "Managers and reception",
+        "features": [
+          {
+            "icon": "calendar",
+            "title": "Calendar and booking",
+            "description": "An overview of every practitioner, online patient booking and automatic reminders."
+          },
+          {
+            "icon": "receipt",
+            "title": "Invoicing",
+            "description": "Invoices straight from the visit. Patients see them in the patient portal."
+          },
+          {
+            "icon": "shield",
+            "title": "Electronic health insurer claims",
+            "description": "Claims to Sjúkratryggingar Íslands sent electronically from the system."
+          },
+          {
+            "icon": "tablet",
+            "title": "Reception check-in",
+            "description": "Patients check themselves in on a kiosk at reception."
+          },
+          {
+            "icon": "clock",
+            "title": "Automation",
+            "description": "Reminders, prescription renewals and follow-ups without manual work."
+          },
+          {
+            "icon": "chart",
+            "title": "Manager overview",
+            "description": "An overview of clinic activity.",
+            "placeholder": "Confirm scope"
+          }
+        ]
+      },
+      {
+        "id": "clinicians",
+        "label": "Doctors and psychologists",
+        "features": [
+          {
+            "icon": "file",
+            "title": "Clinical notes with templates",
+            "description": "Templates and smart features that shorten documentation."
+          },
+          {
+            "icon": "pill",
+            "title": "Prescriptions and requests",
+            "description": "Electronic prescriptions, lab and radiology requests."
+          },
+          {
+            "icon": "keyboard",
+            "title": "Keyboard shortcuts",
+            "description": "Fewer clicks and less mouse work.",
+            "placeholder": "Confirm shortcuts"
+          },
+          {
+            "icon": "clipboard",
+            "title": "Pre-visit questionnaires",
+            "description": "The patient's answers are waiting in the record when the visit starts."
+          },
+          {
+            "icon": "messages",
+            "title": "Messaging other professionals",
+            "description": "Communicate with other healthcare professionals from the system."
+          },
+          {
+            "icon": "layout",
+            "title": "Distraction-free interface",
+            "description": "Only what you need during the consultation."
+          }
+        ]
+      },
+      {
+        "id": "patients",
+        "label": "Patients",
+        "features": [
+          {
+            "icon": "calendar",
+            "title": "Online booking",
+            "description": "At clinics that offer online booking through Leviosa."
+          },
+          {
+            "icon": "user",
+            "title": "Patient portal",
+            "description": "Appointments, messages, invoices, documents and e-signatures."
+          },
+          {
+            "icon": "key",
+            "title": "Electronic ID",
+            "description": "Log in with Icelandic electronic ID."
+          }
+        ],
+        "cta": {
+          "label": "More for patients",
+          "to": "/patients"
+        }
+      }
+    ]
+  },
+  "flow": {
+    "titleStart": "Patient flow through the ",
+    "titleHighlight": "clinic",
+    "description": "Leviosa follows the patient from booking to invoice, in one system.",
+    "steps": [
+      {
+        "title": "Appointments & scheduling",
+        "description": "Set up available time slots and let patients book through the clinic's patient portal.",
+        "image": "/brand/patient-tree/first-interaction.svg"
+      },
+      {
+        "title": "Pre-visit questionnaires",
+        "description": "Patients answer questionnaires so healthcare providers can prepare for the appointment.",
+        "image": "/brand/patient-tree/scheduling.svg"
+      },
+      {
+        "title": "Clinical documentation",
+        "description": "Templates and smart features shorten documentation and free up time for the patient.",
+        "image": "/brand/patient-tree/clinical-docs.svg"
+      },
+      {
+        "title": "Tasks & automation",
+        "description": "Automatic reminders, prescription requests, follow-ups and more.",
+        "image": "/brand/patient-tree/auto-workflow.svg"
+      },
+      {
+        "title": "Patient portal",
+        "description": "Appointments, messages, invoices, documents and e-signatures in one place.",
+        "image": "/brand/patient-tree/patient-portal.svg"
+      },
+      {
+        "title": "Discharge & invoicing",
+        "description": "Template-based invoicing and electronic claims to the health insurer.",
+        "image": "/brand/patient-tree/discharged.svg"
+      }
+    ]
+  },
+  "integrations": {
+    "eyebrow": "Integrations",
+    "title": "Connected to the Icelandic health system",
+    "description": "The system talks to the public services your clinic uses every day.",
+    "items": [
+      {
+        "title": "Sjúkratryggingar Íslands",
+        "description": "Icelandic Health Insurance: electronic claims"
+      },
+      {
+        "title": "Þjóðskrá",
+        "description": "National Registry: patient details"
+      },
+      {
+        "title": "Rafræn skilríki",
+        "description": "Electronic ID for staff and patients"
+      },
+      {
+        "title": "National health services",
+        "description": "Prescriptions and requests",
+        "placeholder": "Name systems"
+      }
+    ]
+  },
+  "cta": {
+    "titleStart": "Ready to improve your ",
+    "titleHighlight": "workflow?",
+    "body": "Leviosa is designed to reduce documentation time and administrative burden. Simplify your workflow and daily tasks and empower the patient, in a system designed with healthcare providers.",
+    "primary": "Book a demo"
+  },
+  "heroCards": {
+    "ariaLabel": "Simplified view of Leviosa: reception kiosk check-in and a doctor's waiting-room list",
+    "checkIn": {
+      "title": "Patient check-in",
+      "fields": [
+        {
+          "label": "Reason for visit",
+          "value": "Follow-up"
+        },
+        {
+          "label": "Practitioner",
+          "value": "Doctor A"
+        },
+        {
+          "label": "Language",
+          "value": "English"
+        }
+      ],
+      "button": "Check in"
+    },
+    "waitingRoom": {
+      "title": "My waiting room",
+      "subtitle": "3 patients",
+      "rows": [
+        {
+          "name": "Patient 1",
+          "status": "Checked in 08:52",
+          "wait": "4 min"
+        },
+        {
+          "name": "Patient 2",
+          "status": "Questionnaire ✓",
+          "wait": "12 min"
+        },
+        {
+          "name": "Patient 3",
+          "status": "Online booking",
+          "wait": "20 min"
+        }
+      ]
+    },
+    "caption": "Simplified view with fictional data. Replace with real screenshots."
+  },
+  "keyFeatures": {
+    "titleStart": "Key features and ",
+    "titleHighlight": "benefits",
+    "description": "Save time on documentation, improve workflow, automate tasks and empower the patient.",
+    "items": [
+      {
+        "icon": "/brand/key-features/feature-1.svg",
+        "title": "Cloud-based SaaS",
+        "description": "Access the platform from any compatible device over the internet."
+      },
+      {
+        "icon": "/brand/key-features/feature-2.svg",
+        "title": "Patient engagement",
+        "description": "Empower patients to take an active part in their healthcare journey."
+      },
+      {
+        "icon": "/brand/key-features/feature-3.svg",
+        "title": "User-first design",
+        "description": "A friendly interface, with advanced features for experienced users."
+      },
+      {
+        "icon": "/brand/key-features/feature-4.svg",
+        "title": "Productivity tools",
+        "description": "Streamline workflows with collaboration and task-management automation."
+      },
+      {
+        "icon": "/brand/key-features/feature-5.svg",
+        "title": "Smooth adoption",
+        "description": "Users get familiar with the system quickly."
+      },
+      {
+        "icon": "/brand/key-features/feature-6.svg",
+        "title": "Mutual success",
+        "description": "Together we streamline your clinic's operation and reduce administrative burden."
+      }
+    ]
+  },
+  "history": {
+    "titleStart": "History and ",
+    "titleHighlight": "founders",
+    "lead": "Leviosa was founded by an emergency physician in 2019.",
+    "paragraphs": [
+      "The founder is a practising emergency physician with long experience in medicine and in building clinical software.",
+      "The team works closely with healthcare providers who test the product in their daily work. Together we build the tools they deserve."
+    ],
+    "buttons": [
+      {
+        "label": "Our story",
+        "to": "/our-story"
+      },
+      {
+        "label": "The team",
+        "to": "/team"
+      }
+    ],
+    "imageLabel": "Photo of the founders",
+    "imagePlaceholder": "Photo needed"
+  },
+  "media": {
+    "titleStart": "Media and ",
+    "titleHighlight": "publications",
+    "description": "What's been written about Leviosa and digital healthcare.",
+    "readLabel": "Read article",
+    "watchLabel": "Watch video",
+    "external": "opens another site",
+    "prev": "Previous articles",
+    "next": "Next articles",
+    "listLabel": "Articles",
+    "items": [
+      {
+        "publication": "Vísir",
+        "title": "70% af tíma heilbrigðisstarfsfólks er við tölvuna?",
+        "href": "https://www.visir.is/g/20242532744d/um-70-af-tima-heilbrigdisstarfsfolks-er-vid-tolvuna",
+        "type": "article",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Viðskiptablaðið",
+        "title": "Steypulaus tækni",
+        "href": "https://vb.is/skodun/steypulaus-taekni-/",
+        "type": "article",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Viðskiptablaðið",
+        "title": "Leviosa lýkur 142 milljóna fjármögnun",
+        "href": "https://vb.is/frettir/leviosa-lykur-142-milljona-fjarmognun/",
+        "type": "article",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Viðskiptaráð",
+        "title": "Viðtal á Viðskiptaþingi 2024",
+        "href": "https://www.youtube.com/watch?v=XQQ0BRMXgGU",
+        "type": "video",
+        "lang": "is",
+        "year": "2024"
+      },
+      {
+        "publication": "Northstack",
+        "title": "Leviosa raises 1m pre-seed",
+        "href": "https://www.northstack.is/leviosa-raises-1m-pre-seed-from/",
+        "type": "article",
+        "lang": "en",
+        "year": "2023"
+      },
+      {
+        "publication": "EU-Startups",
+        "title": "10 incredible Icelandic startups to watch in 2023!",
+        "href": "https://www.eu-startups.com/2023/02/10-incredible-icelandic-startups-to-watch-in-2023/",
+        "type": "article",
+        "lang": "en",
+        "year": "2023"
+      },
+      {
+        "publication": "Læknablaðið",
+        "title": "Mörg dæmi um að sjúklingar bíði skaða vegna úr sér gengins sjúkraskrárkerfis",
+        "href": "https://www.laeknabladid.is/tolublod/2022/09/nr/8108",
+        "type": "article",
+        "lang": "is",
+        "year": "2022"
+      },
+      {
+        "publication": "Vísir",
+        "title": "Læknaskortur: nútímatækni eða fleiri hendur?",
+        "href": "https://www.visir.is/g/20222344776d/laekna-skortur-nu-tima-taekni-eda-fleiri-hendur-",
+        "type": "article",
+        "lang": "is",
+        "year": "2022"
+      }
+    ]
+  }
+}

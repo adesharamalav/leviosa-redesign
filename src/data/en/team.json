@@ -1,0 +1,48 @@
+{
+  "meta": { "title": "The team | Leviosa" },
+  "hero": {
+    "titleStart": "The ",
+    "titleHighlight": "team",
+    "paragraphs": [
+      "At Leviosa, our team is a dynamic, multidisciplinary group of healthcare professionals, software developers, interoperability experts, user experience designers and project managers. United by a shared vision, we are dedicated to supporting modern healthcare workflows and improving patient experiences.",
+      "Together, we're not just developing a product; we're building a solution that directly addresses the challenges healthcare providers and patients face. We share one mission: to have a meaningful and positive impact on healthcare."
+    ],
+    "image": {
+      "src": "/brand/team/team-photo.webp",
+      "alt": "Nine members of the Leviosa team standing in front of a wall with the Leviosa logo",
+      "width": 1080,
+      "height": 720
+    }
+  },
+  "members": {
+    "title": "The Leviosa team",
+    "contact": "Contact us",
+    "contactHref": "mailto:info@leviosa.is",
+    "linkedinLabel": "{name} on LinkedIn",
+    "external": "(opens in a new tab)",
+    "source": "From leviosa.is/team: confirm the list is current",
+    "items": [
+      {
+        "name": "Davíð Björn Þórisson",
+        "role": "CPO & Founder",
+        "bio": "Davíð is an experienced emergency physician who specialised in Lund, Sweden. He played a big role in building the EHR solution used at Landspítali, the National University Hospital of Iceland. He has extensive experience in healthcare, software development and healthtech.",
+        "photo": "/brand/team/david.webp",
+        "linkedin": "https://www.linkedin.com/in/zonofthor/"
+      },
+      {
+        "name": "Halldór Reynir Tryggvason",
+        "role": "CTO",
+        "bio": "BSc in Computer Science with experience in robust architecture and infrastructure. Halldór is an experienced tech lead with a decade of experience in software development.",
+        "photo": "/brand/team/halldor.webp",
+        "linkedin": "https://www.linkedin.com/in/halld%C3%B3r-reynir-tryggvason-87703a289/"
+      },
+      {
+        "name": "Matthildur Fríða Gunnarsdóttir",
+        "role": "Backend Developer",
+        "bio": "BSc in Software Engineering with experience in backend infrastructure, API development and web applications.",
+        "photo": "/brand/team/matthildur.webp",
+        "linkedin": "https://www.linkedin.com/in/matthildur-fr%C3%AD%C3%B0a-gunnarsd%C3%B3ttir-2760b61b0/"
+      }
+    ]
+  }
+}

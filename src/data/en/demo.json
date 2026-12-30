@@ -1,0 +1,118 @@
+{
+  "meta": { "title": "Book a demo | Leviosa" },
+  "intro": {
+    "eyebrow": "Book a demo",
+    "title": "See Leviosa at your clinic",
+    "lede": "Four short steps. We use your answers to tailor the demo to how your clinic works.",
+    "nextTitle": "What happens next?",
+    "next": [
+      "We review your answers",
+      "We get in touch to find a time",
+      "A demo tailored to your clinic, online or on site"
+    ],
+    "privacy": "We only use this information to respond to your request. Don't enter any patient information."
+  },
+  "stepCounter": "Step {current} of {total}",
+  "steps": [
+    { "id": "clinic", "label": "Clinic", "title": "Tell us about your clinic" },
+    { "id": "needs", "label": "Needs", "title": "What matters most to your clinic?" },
+    { "id": "contact", "label": "Contact", "title": "Where should we reach you?" },
+    { "id": "review", "label": "Confirm", "title": "Review your request" }
+  ],
+  "fields": {
+    "clinicName": { "label": "Clinic name" },
+    "clinicType": {
+      "label": "Type of clinic",
+      "options": [
+        { "value": "medical", "label": "Medical clinic" },
+        { "value": "psychology", "label": "Psychology practice" },
+        { "value": "multi", "label": "Multidisciplinary" },
+        { "value": "other", "label": "Other" }
+      ]
+    },
+    "practitioners": {
+      "label": "Number of practitioners",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2-5", "label": "2–5" },
+        { "value": "6-15", "label": "6–15" },
+        { "value": "16+", "label": "16+" }
+      ]
+    },
+    "priorities": {
+      "label": "Priorities",
+      "hint": "Select all that apply.",
+      "options": [
+        { "value": "calendar", "label": "Calendar and booking" },
+        { "value": "invoicing", "label": "Invoicing and insurer claims" },
+        { "value": "documentation", "label": "Clinical documentation" },
+        { "value": "portal", "label": "Patient portal" },
+        { "value": "kiosk", "label": "Check-in kiosk" },
+        { "value": "migration", "label": "Migrating from an old system" }
+      ]
+    },
+    "currentSystem": { "label": "What system do you use today?", "placeholder": "E.g. paper or another system" },
+    "timeline": {
+      "label": "When do you want a new system in place?",
+      "options": [
+        { "value": "asap", "label": "As soon as possible" },
+        { "value": "3m", "label": "Within 3 months" },
+        { "value": "6m", "label": "Within 6 months" },
+        { "value": "exploring", "label": "Just exploring" }
+      ]
+    },
+    "message": { "label": "Anything else we should know", "optional": "optional" },
+    "name": { "label": "Full name" },
+    "role": {
+      "label": "Role",
+      "placeholder": "Choose a role",
+      "options": [
+        { "value": "manager", "label": "Manager / owner" },
+        { "value": "secretary", "label": "Reception / secretary" },
+        { "value": "physician", "label": "Physician" },
+        { "value": "psychologist", "label": "Psychologist" },
+        { "value": "other", "label": "Other" }
+      ]
+    },
+    "email": { "label": "Email" },
+    "phone": { "label": "Phone number", "optional": "optional", "hint": "7 digits" },
+    "consent": { "label": "I agree that Leviosa may contact me about this request." }
+  },
+  "errors": {
+    "required": "Please fill in this field",
+    "choose": "Please choose an option",
+    "email": "Enter a valid email address, e.g. name@clinic.is",
+    "phone": "Phone number should be 7 digits",
+    "prioritiesMin": "Select at least one option",
+    "consent": "You need to agree to continue",
+    "summary": "Fix {count} issue(s) to continue"
+  },
+  "nav": {
+    "back": "Back",
+    "next": "Continue",
+    "submit": "Send request",
+    "submitting": "Sending request…",
+    "edit": "Edit"
+  },
+  "review": {
+    "sections": { "clinic": "Clinic", "needs": "Needs", "contact": "Contact" },
+    "empty": "—",
+    "prototypeTitle": "Prototype",
+    "simulateError": "Simulate a network error on submit",
+    "simulateHint": "Lets you test the error state. No backend is connected."
+  },
+  "error": {
+    "title": "We couldn't send your request",
+    "body": "Your answers are still here. Check your connection and try again, or email us at info@leviosa.is.",
+    "retry": "Try again"
+  },
+  "success": {
+    "title": "Thanks, we've received your request",
+    "body": "We'll contact you at {email} to find a time for the demo.",
+    "reference": "Reference number",
+    "responseTime": "Response time",
+    "responseTimePlaceholder": "Needs confirmation",
+    "home": "Back to home",
+    "again": "Send another request"
+  }
+}

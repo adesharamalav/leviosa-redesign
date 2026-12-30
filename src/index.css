@@ -1,0 +1,150 @@
+/* Layer order: MUI sits below Tailwind utilities so className overrides win */
+@layer theme, base, mui, components, utilities;
+@import 'tailwindcss';
+
+/*
+ * Brand fonts: the same faces as www.leviosa.is (FF Mark Pro + Le Monde).
+ * They are licensed fonts, so the files are NOT copied into this repo. They are loaded
+ * from leviosa.is, which serves them with `Access-Control-Allow-Origin: *`.
+ * In production they'd be served from Leviosa's own origin under the existing licence.
+ * Both faces include Icelandic glyphs (þ ð æ ö á é í ó ú ý). Verified with fontkit.
+ */
+@font-face {
+  font-family: 'Mark Pro';
+  src: url('https://www.leviosa.is/_next/static/media/c93824757c72b8f3-s.p.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mark Pro';
+  src: url('https://www.leviosa.is/_next/static/media/18b9e4ed00a1eca8-s.p.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Mark Pro';
+  src: url('https://www.leviosa.is/_next/static/media/4f624ff7eda1ada6-s.p.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Le Monde';
+  src: url('https://www.leviosa.is/_next/static/media/2e925c17601e3382-s.p.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched fallbacks (same overrides the live site uses) keep layout shift minimal while fonts load */
+@font-face {
+  font-family: 'Mark Pro Fallback';
+  src: local('Arial');
+  ascent-override: 92.21%;
+  descent-override: 23.05%;
+  line-gap-override: 0%;
+  size-adjust: 109.97%;
+}
+@font-face {
+  font-family: 'Le Monde Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 96%;
+}
+
+/*
+ * Design tokens (CSS side). Colours are taken from the live site's stylesheet and
+ * illustrations. Keep in sync with src/theme/tokens.ts (MUI theme + design-system page).
+ */
+@theme {
+  --color-primary: #4e00dd;
+  --color-primary-hover: #6a1ff3;
+  --color-primary-soft: #f3edfd;
+  --color-lavender: #faf7fe;
+  --color-ink: #1e143c;
+  --color-ink-muted: #4f4766;
+  --color-surface: #ffffff;
+  --color-surface-alt: #faf7fe;
+  --color-border: #e6e0f2;
+  --color-border-strong: #7d7596;
+  --color-mint: #46efc8;
+  --color-cyan: #b4f4f9;
+  --color-peach: #ffb487;
+  --color-pink: #ea78eb;
+  --color-danger: #b02a37;
+  --color-danger-soft: #fdf2f3;
+  --color-success: #146c43;
+  --color-success-soft: #ecf8f1;
+  --color-focus: #4e00dd;
+  --color-placeholder: #8a3b00;
+  --color-placeholder-soft: #fff4e5;
+
+  --font-sans: 'Mark Pro', 'Mark Pro Fallback', system-ui, sans-serif;
+  --font-serif: 'Le Monde', 'Le Monde Fallback', Georgia, serif;
+
+  /* Mark Pro ships Book (400) and Medium (500) only, and Le Monde ships 400 only.
+     Mapping semibold/bold to 500 prevents faux-bold rendering. */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* The live site's signature soft purple shadow */
+  --shadow-card: 0 5px 25px 0 rgb(78 0 221 / 0.1);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    line-height: 1.5;
+  }
+
+  /* Headings: Le Monde serif, regular weight, brand purple (as on leviosa.is) */
+  h1,
+  h2 {
+    @apply font-serif font-normal text-primary;
+    letter-spacing: 0.02rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h3 {
+    @apply font-serif font-normal text-ink;
+    line-height: 1.2;
+  }
+
+  /* Sticky header is ~80px; keep anchor targets visible (WCAG 2.4.11 Focus Not Obscured) */
+  [id] {
+    scroll-margin-top: 96px;
+  }
+
+  /* One focus style everywhere. Dark/purple surfaces swap the ring to white via .surface-dark */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring, var(--color-focus));
+    outline-offset: 2px;
+  }
+
+  .surface-dark {
+    --focus-ring: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Page container used by every section (the live site uses a 1200px content width) */
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+}

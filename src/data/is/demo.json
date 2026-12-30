@@ -1,0 +1,118 @@
+{
+  "meta": { "title": "Bóka kynningu | Leviosa" },
+  "intro": {
+    "eyebrow": "Bóka kynningu",
+    "title": "Sjáðu Leviosa á þinni stofu",
+    "lede": "Fjögur stutt skref. Við notum svörin til að sníða kynninguna að ykkar starfsemi.",
+    "nextTitle": "Hvað gerist næst?",
+    "next": [
+      "Við förum yfir svörin þín",
+      "Við höfum samband til að finna tíma",
+      "Kynning sniðin að stofunni, á netinu eða á staðnum"
+    ],
+    "privacy": "Við notum upplýsingarnar eingöngu til að svara beiðninni. Ekki setja inn upplýsingar um sjúklinga."
+  },
+  "stepCounter": "Skref {current} af {total}",
+  "steps": [
+    { "id": "clinic", "label": "Stofan", "title": "Segðu okkur frá stofunni" },
+    { "id": "needs", "label": "Þarfir", "title": "Hvað skiptir stofuna mestu máli?" },
+    { "id": "contact", "label": "Tengiliður", "title": "Hvert eigum við að hafa samband?" },
+    { "id": "review", "label": "Staðfesta", "title": "Yfirfarðu beiðnina" }
+  ],
+  "fields": {
+    "clinicName": { "label": "Heiti stofu" },
+    "clinicType": {
+      "label": "Tegund stofu",
+      "options": [
+        { "value": "medical", "label": "Læknastofa" },
+        { "value": "psychology", "label": "Sálfræðistofa" },
+        { "value": "multi", "label": "Fjölgreinastofa" },
+        { "value": "other", "label": "Annað" }
+      ]
+    },
+    "practitioners": {
+      "label": "Fjöldi heilbrigðisstarfsmanna",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2-5", "label": "2–5" },
+        { "value": "6-15", "label": "6–15" },
+        { "value": "16+", "label": "16+" }
+      ]
+    },
+    "priorities": {
+      "label": "Áherslur",
+      "hint": "Veldu allt sem á við.",
+      "options": [
+        { "value": "calendar", "label": "Dagatal og bókanir" },
+        { "value": "invoicing", "label": "Reikningar og Sjúkratryggingar" },
+        { "value": "documentation", "label": "Klínísk skráning" },
+        { "value": "portal", "label": "Mínar síður sjúklinga" },
+        { "value": "kiosk", "label": "Komuskráning" },
+        { "value": "migration", "label": "Gagnaflutningur úr eldra kerfi" }
+      ]
+    },
+    "currentSystem": { "label": "Hvaða kerfi notið þið í dag?", "placeholder": "T.d. pappír eða annað kerfi" },
+    "timeline": {
+      "label": "Hvenær viljið þið taka nýtt kerfi í notkun?",
+      "options": [
+        { "value": "asap", "label": "Sem fyrst" },
+        { "value": "3m", "label": "Innan 3 mánaða" },
+        { "value": "6m", "label": "Innan 6 mánaða" },
+        { "value": "exploring", "label": "Erum að skoða" }
+      ]
+    },
+    "message": { "label": "Annað sem við ættum að vita", "optional": "valfrjálst" },
+    "name": { "label": "Fullt nafn" },
+    "role": {
+      "label": "Hlutverk",
+      "placeholder": "Veldu hlutverk",
+      "options": [
+        { "value": "manager", "label": "Stjórnandi / rekstraraðili" },
+        { "value": "secretary", "label": "Móttaka / ritari" },
+        { "value": "physician", "label": "Læknir" },
+        { "value": "psychologist", "label": "Sálfræðingur" },
+        { "value": "other", "label": "Annað" }
+      ]
+    },
+    "email": { "label": "Netfang" },
+    "phone": { "label": "Símanúmer", "optional": "valfrjálst", "hint": "7 tölustafir" },
+    "consent": { "label": "Ég samþykki að Leviosa hafi samband við mig vegna þessarar beiðni." }
+  },
+  "errors": {
+    "required": "Vinsamlegast fylltu út þennan reit",
+    "choose": "Vinsamlegast veldu einn kost",
+    "email": "Sláðu inn gilt netfang, t.d. nafn@stofa.is",
+    "phone": "Símanúmer á að vera 7 tölustafir",
+    "prioritiesMin": "Veldu að minnsta kosti eitt atriði",
+    "consent": "Þú þarft að samþykkja til að halda áfram",
+    "summary": "Lagaðu {count} atriði til að halda áfram"
+  },
+  "nav": {
+    "back": "Til baka",
+    "next": "Áfram",
+    "submit": "Senda beiðni",
+    "submitting": "Sendi beiðni…",
+    "edit": "Breyta"
+  },
+  "review": {
+    "sections": { "clinic": "Stofan", "needs": "Þarfir", "contact": "Tengiliður" },
+    "empty": "—",
+    "prototypeTitle": "Frumgerð",
+    "simulateError": "Líkja eftir netvillu við sendingu",
+    "simulateHint": "Til að prófa villuástand. Enginn bakendi er tengdur."
+  },
+  "error": {
+    "title": "Ekki tókst að senda beiðnina",
+    "body": "Svörin þín eru enn hér. Athugaðu nettenginguna og reyndu aftur, eða sendu okkur póst á info@leviosa.is.",
+    "retry": "Reyna aftur"
+  },
+  "success": {
+    "title": "Takk, beiðnin er komin til okkar",
+    "body": "Við höfum samband á {email} til að finna tíma fyrir kynningu.",
+    "reference": "Tilvísunarnúmer",
+    "responseTime": "Svartími",
+    "responseTimePlaceholder": "Vantar staðfestingu",
+    "home": "Aftur á forsíðu",
+    "again": "Senda aðra beiðni"
+  }
+}

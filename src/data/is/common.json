@@ -1,0 +1,181 @@
+{
+  "skipLink": "Fara beint í efni",
+  "utility": {
+    "label": "Flýtileiðir fyrir notendur",
+    "book": "Bóka tíma hjá stofu",
+    "portal": "Mínar síður sjúklinga",
+    "staffLogin": "Innskráning starfsfólks",
+    "languageLabel": "Tungumál",
+    "languages": {
+      "is": "Íslenska",
+      "en": "English"
+    },
+    "portalUrl": "https://portal.leviosa.is",
+    "portalShort": "Mínar síður",
+    "staffLoginShort": "Starfsfólk"
+  },
+  "nav": {
+    "label": "Aðalvalmynd",
+    "homeLabel": "Leviosa, forsíða",
+    "items": [
+      {
+        "label": "Lausnin",
+        "to": "/#solution"
+      },
+      {
+        "label": "Fyrir hverja",
+        "to": "/#roles"
+      },
+      {
+        "label": "Skipta um kerfi",
+        "to": "/#switching"
+      },
+      {
+        "label": "Fyrir sjúklinga",
+        "to": "/patients"
+      },
+      {
+        "label": "Um okkur",
+        "to": "/our-story"
+      }
+    ],
+    "contact": "Hafa samband",
+    "bookDemo": "Bóka kynningu",
+    "menu": "Valmynd",
+    "closeMenu": "Loka valmynd"
+  },
+  "login": {
+    "title": "Innskráning starfsfólks",
+    "description": "Hver stofa hefur sína eigin slóð. Sláðu inn heiti stofunnar til að fara á innskráningarsíðuna.",
+    "label": "Slóð stofunnar",
+    "placeholder": "stofan",
+    "suffix": ".leviosa.is",
+    "hint": "Við munum slóðina í þessum vafra næst.",
+    "remembered": "Síðast notað",
+    "submit": "Áfram í innskráningu",
+    "errorRequired": "Sláðu inn slóð stofunnar",
+    "errorInvalid": "Notaðu aðeins litla stafi (a–z), tölustafi og bandstrik",
+    "patientDivider": "Ertu sjúklingur?",
+    "patientCta": "Fara á síðu fyrir sjúklinga",
+    "close": "Loka",
+    "prototypeNote": "Frumgerð: vísar á {url}"
+  },
+  "placeholder": {
+    "illustrative": "Dæmi",
+    "tbc": "Vantar staðfestingu"
+  },
+  "footer": {
+    "tagline": "Sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur.",
+    "columns": [
+      {
+        "title": "Lausnin",
+        "links": [
+          {
+            "label": "Yfirlit",
+            "to": "/#solution"
+          },
+          {
+            "label": "Dagatal og bókanir",
+            "to": "/#roles"
+          },
+          {
+            "label": "Reikningar og Sjúkratryggingar",
+            "to": "/#roles"
+          },
+          {
+            "label": "Tengingar",
+            "to": "/#integrations"
+          },
+          {
+            "label": "Skipta um kerfi",
+            "to": "/#switching"
+          }
+        ]
+      },
+      {
+        "title": "Innskráning",
+        "links": [
+          {
+            "label": "Starfsfólk stofu",
+            "to": "#login"
+          },
+          {
+            "label": "Mínar síður sjúklinga",
+            "to": "/patients#my-pages"
+          },
+          {
+            "label": "Bóka tíma hjá stofu",
+            "to": "/patients#book"
+          },
+          {
+            "label": "Algengar spurningar",
+            "to": "/patients#faq"
+          }
+        ]
+      },
+      {
+        "title": "Leviosa",
+        "links": [
+          {
+            "label": "Okkar saga",
+            "to": "/our-story"
+          },
+          {
+            "label": "Teymið",
+            "to": "/team"
+          },
+          {
+            "label": "Umfjöllun",
+            "to": "/#media"
+          },
+          {
+            "label": "Persónuvernd",
+            "to": "/privacy"
+          },
+          {
+            "label": "Aðgengisyfirlýsing",
+            "to": "/accessibility"
+          },
+          {
+            "label": "Hönnunarkerfi",
+            "to": "/design-system"
+          }
+        ]
+      }
+    ],
+    "contactLabel": "Hafðu samband",
+    "email": "info@leviosa.is",
+    "copyright": "© 2026 Leviosa ehf.",
+    "prototypeNote": "Frumgerð. Efni merkt „Dæmi“ eða „Vantar staðfestingu“ er til skýringar og ekki staðfest.",
+    "mission": "Hjá Leviosa sameinum við tækni og heilbrigðisstarfsfólk. Markmið okkar er að bæta skráningu og þjónustu við sjúklinga, með verkfærum sem eru hönnuð með þeim sem nota þau.",
+    "newsletter": {
+      "title": "Viltu fylgjast með?",
+      "body": "Skráðu þig á póstlistann fyrir fréttir og uppfærslur af vöruþróun.",
+      "label": "Netfang",
+      "submit": "Skrá mig á póstlista",
+      "submitting": "Skrái…",
+      "success": "Takk! Þú ert komin/n á póstlistann.",
+      "errorRequired": "Sláðu inn netfang",
+      "errorInvalid": "Sláðu inn gilt netfang, t.d. nafn@stofa.is",
+      "privacy": "Við notum netfangið eingöngu fyrir póstlistann.",
+      "privacyLink": "Persónuverndarstefna",
+      "privacyHref": "https://www.leviosa.is/legal/personal-data-protection/is"
+    },
+    "social": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/leviosaehr/"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/leviosa-ehr"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Þessi síða er ekki hluti af frumgerðinni",
+    "body": "Síðan er í tillögu að veftré en hefur ekki verið smíðuð.",
+    "home": "Fara á forsíðu"
+  },
+  "loading": "Hleður…"
+}

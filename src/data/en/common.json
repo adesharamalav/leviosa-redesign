@@ -1,0 +1,181 @@
+{
+  "skipLink": "Skip to content",
+  "utility": {
+    "label": "Shortcuts for users",
+    "book": "Book with your clinic",
+    "portal": "Patient portal",
+    "staffLogin": "Staff login",
+    "languageLabel": "Language",
+    "languages": {
+      "is": "Íslenska",
+      "en": "English"
+    },
+    "portalUrl": "https://portal.leviosa.is",
+    "portalShort": "Patient portal",
+    "staffLoginShort": "Staff"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "homeLabel": "Leviosa, home",
+    "items": [
+      {
+        "label": "Product",
+        "to": "/#solution"
+      },
+      {
+        "label": "Who it's for",
+        "to": "/#roles"
+      },
+      {
+        "label": "Switching",
+        "to": "/#switching"
+      },
+      {
+        "label": "For patients",
+        "to": "/patients"
+      },
+      {
+        "label": "About",
+        "to": "/our-story"
+      }
+    ],
+    "contact": "Contact",
+    "bookDemo": "Book a demo",
+    "menu": "Menu",
+    "closeMenu": "Close menu"
+  },
+  "login": {
+    "title": "Staff login",
+    "description": "Each clinic has its own address. Enter your clinic's name to go to its login page.",
+    "label": "Clinic address",
+    "placeholder": "clinicname",
+    "suffix": ".leviosa.is",
+    "hint": "We'll remember the address in this browser.",
+    "remembered": "Last used",
+    "submit": "Continue to login",
+    "errorRequired": "Enter your clinic's address",
+    "errorInvalid": "Use only lowercase letters (a–z), numbers and hyphens",
+    "patientDivider": "Are you a patient?",
+    "patientCta": "Go to the patient page",
+    "close": "Close",
+    "prototypeNote": "Prototype: redirects to {url}"
+  },
+  "placeholder": {
+    "illustrative": "Illustrative",
+    "tbc": "Needs confirmation"
+  },
+  "footer": {
+    "tagline": "Patient record and practice system for private clinics.",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          {
+            "label": "Overview",
+            "to": "/#solution"
+          },
+          {
+            "label": "Calendar and booking",
+            "to": "/#roles"
+          },
+          {
+            "label": "Invoicing and insurer claims",
+            "to": "/#roles"
+          },
+          {
+            "label": "Integrations",
+            "to": "/#integrations"
+          },
+          {
+            "label": "Switching systems",
+            "to": "/#switching"
+          }
+        ]
+      },
+      {
+        "title": "Log in",
+        "links": [
+          {
+            "label": "Clinic staff",
+            "to": "#login"
+          },
+          {
+            "label": "Patient portal",
+            "to": "/patients#my-pages"
+          },
+          {
+            "label": "Book with your clinic",
+            "to": "/patients#book"
+          },
+          {
+            "label": "FAQ",
+            "to": "/patients#faq"
+          }
+        ]
+      },
+      {
+        "title": "Leviosa",
+        "links": [
+          {
+            "label": "Our story",
+            "to": "/our-story"
+          },
+          {
+            "label": "The team",
+            "to": "/team"
+          },
+          {
+            "label": "Media",
+            "to": "/#media"
+          },
+          {
+            "label": "Privacy",
+            "to": "/privacy"
+          },
+          {
+            "label": "Accessibility statement",
+            "to": "/accessibility"
+          },
+          {
+            "label": "Design system",
+            "to": "/design-system"
+          }
+        ]
+      }
+    ],
+    "contactLabel": "Contact us",
+    "email": "info@leviosa.is",
+    "copyright": "© 2026 Leviosa ehf.",
+    "prototypeNote": "Prototype. Content marked “Illustrative” or “Needs confirmation” is for illustration only and has not been verified.",
+    "mission": "At Leviosa we bring technology and healthcare professionals together. Our mission is to improve documentation and patient care, with tools designed alongside the people who use them.",
+    "newsletter": {
+      "title": "Want to be in the loop?",
+      "body": "Sign up to our mailing list for news and product updates.",
+      "label": "Email",
+      "submit": "Subscribe",
+      "submitting": "Subscribing…",
+      "success": "Thanks! You're on the list.",
+      "errorRequired": "Enter your email",
+      "errorInvalid": "Enter a valid email, e.g. name@clinic.is",
+      "privacy": "We only use your email for the mailing list.",
+      "privacyLink": "Privacy policy",
+      "privacyHref": "https://www.leviosa.is/legal/personal-data-protection/is"
+    },
+    "social": [
+      {
+        "label": "Facebook",
+        "href": "https://www.facebook.com/leviosaehr/"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/leviosa-ehr"
+      }
+    ]
+  },
+  "notFound": {
+    "title": "This page isn't part of the prototype",
+    "body": "It's in the proposed sitemap but hasn't been built yet.",
+    "home": "Go to the home page"
+  },
+  "loading": "Loading…"
+}

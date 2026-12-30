@@ -1,0 +1,470 @@
+{
+  "launcher": {
+    "open": "Opna spjall: spurningar um Leviosa",
+    "close": "Loka spjalli"
+  },
+  "header": {
+    "title": "Leviosa aðstoð",
+    "subtitle": "Svör úr efni vefsins",
+    "restart": "Byrja upp á nýtt",
+    "close": "Loka spjalli"
+  },
+  "logLabel": "Samtal við Leviosa aðstoð",
+  "you": "Þú",
+  "bot": "Leviosa aðstoð",
+  "typing": "Leviosa aðstoð er að skrifa…",
+  "external": "(opnast í nýjum flipa)",
+  "suggestionsLabel": "Algengar spurningar",
+  "input": {
+    "label": "Skrifaðu spurningu",
+    "placeholder": "Spyrðu um Leviosa…",
+    "send": "Senda"
+  },
+  "disclaimer": "Sjálfvirk svör úr efni vefsins. Ekki slá inn persónu- eða heilsufarsupplýsingar.",
+  "greeting": {
+    "answer": [
+      "Hæ! Ég svara algengum spurningum um Leviosa, svo þú þurfir ekki að leita á vefnum.",
+      "Veldu spurningu hér fyrir neðan eða skrifaðu þína eigin."
+    ]
+  },
+  "suggestions": [
+    {
+      "intent": "what",
+      "label": "Hvað er Leviosa?"
+    },
+    {
+      "intent": "features",
+      "label": "Hvað getur kerfið gert?"
+    },
+    {
+      "intent": "invoicing",
+      "label": "Reikningar og Sjúkratryggingar"
+    },
+    {
+      "intent": "switching",
+      "label": "Hvernig skiptum við um kerfi?"
+    },
+    {
+      "intent": "pricing",
+      "label": "Hvað kostar Leviosa?"
+    },
+    {
+      "intent": "demo",
+      "label": "Bóka kynningu"
+    }
+  ],
+  "fallback": {
+    "answer": [
+      "Ég er ekki viss um að ég geti svarað þessu út frá efni vefsins.",
+      "Sendu okkur línu á info@leviosa.is eða bókaðu kynningu og teymið svarar þér beint."
+    ],
+    "links": [
+      {
+        "label": "Bóka kynningu",
+        "to": "/book-demo"
+      },
+      {
+        "label": "Senda tölvupóst",
+        "to": "mailto:info@leviosa.is"
+      }
+    ]
+  },
+  "intents": [
+    {
+      "id": "what",
+      "keywords": [
+        "~hvað er",
+        "~hvað gerir",
+        "~kerfið",
+        "~kerfi",
+        "~leviosa",
+        "um leviosa",
+        "frá leviosa",
+        "segðu mér frá",
+        "lausnin",
+        "hugbúnað",
+        "sjúkraskrárkerfi",
+        "stofukerfi",
+        "útskýr",
+        "yfirlit"
+      ],
+      "answer": [
+        "Leviosa er sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur á Íslandi.",
+        "Tímabókanir, sjúkraskrá, reikningagerð og rafræn samskipti við Sjúkratryggingar eru í einu kerfi sem keyrir í vafranum, svo það þarf ekkert að setja upp á tölvum stofunnar."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Skoða lausnina",
+          "to": "/#solution"
+        },
+        {
+          "label": "Bóka kynningu",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "features",
+      "keywords": ["eiginleik", "virkni", "hvað getur", "getur kerfið", "möguleik", "einingar", "fítus", "verkfær"],
+      "answer": ["Leviosa nær yfir allt ferli sjúklings á stofunni:"],
+      "list": [
+        "Dagatal og tímabókanir á netinu",
+        "Spurningalistar fyrir heimsókn",
+        "Klínísk skráning með sniðmátum, lyfseðlar og beiðnir",
+        "Reikningagerð og rafræn samskipti við Sjúkratryggingar",
+        "Komuskráning í móttöku og sjálfvirkni",
+        "Mínar síður fyrir sjúklinga með rafrænum skilríkjum"
+      ],
+      "links": [
+        {
+          "label": "Sjá ferlið",
+          "to": "/#solution"
+        },
+        {
+          "label": "Eftir hlutverkum",
+          "to": "/#roles"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "who",
+      "keywords": [
+        "fyrir hverja",
+        "hverja",
+        "hentar",
+        "sálfræðing",
+        "sálfræðistof",
+        "fjölgreina",
+        "hvers konar stof",
+        "lítil stofa"
+      ],
+      "answer": [
+        "Leviosa er gert fyrir einkareknar stofur, til dæmis læknastofur og sálfræðistofur.",
+        "Kerfið nær yfir allt teymið: stjórnendur og móttöku, lækna og sálfræðinga, og sjúklinga stofunnar sem bóka tíma og nota Mínar síður."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Eiginleikar eftir hlutverkum",
+          "to": "/#roles"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "invoicing",
+      "keywords": ["reikning", "greiðsl", "sjúkratrygg", "rukk", "uppgjör", "endurgreiðsl", "reikningsskil"],
+      "answer": [
+        "Já. Reikningagerð er innbyggð og reikningsskil fara rafrænt til Sjúkratrygginga Íslands beint úr kerfinu.",
+        "Sjúklingar sjá líka reikningana sína á Mínum síðum."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Tengingar",
+          "to": "/#integrations"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "integrations",
+      "keywords": [
+        "tenging",
+        "tengist",
+        "tengt",
+        "tengja",
+        "samþætt",
+        "þjóðskrá",
+        "skilríki",
+        "lyfseð",
+        "beiðni",
+        "heilbrigðisþjónust"
+      ],
+      "answer": ["Leviosa tengist opinberri þjónustu sem stofur nota daglega:"],
+      "list": [
+        "Sjúkratryggingar Íslands: rafræn reikningsskil",
+        "Þjóðskrá: upplýsingar um sjúklinga",
+        "Rafræn skilríki: innskráning starfsfólks og sjúklinga",
+        "Heilbrigðisþjónusta ríkisins: lyfseðlar og beiðnir"
+      ],
+      "links": [
+        {
+          "label": "Skoða tengingar",
+          "to": "/#integrations"
+        }
+      ],
+      "placeholder": "Nefna kerfi"
+    },
+    {
+      "id": "switching",
+      "keywords": [
+        "skipt",
+        "skipta um kerfi",
+        "flytja",
+        "gagnaflutning",
+        "eldra kerfi",
+        "núverandi kerfi",
+        "gamla kerfi",
+        "innleið",
+        "þjálfun",
+        "skylda",
+        "lög",
+        "reglugerð",
+        "hvað tekur langan"
+      ],
+      "answer": [
+        "Frá desember 2026 er rafræn sjúkraskrá skylda fyrir læknastofur á Íslandi. Við aðstoðum stofur við að meta, skipta yfir og koma starfsfólki af stað.",
+        "Ferlið: kynning miðað við ykkar starfsemi, áætlun um gagnaflutning og uppsetningu, þjálfun fyrir lækna, móttöku og stjórnendur, og stuðningur eftir að kerfið er tekið í notkun."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Svona fer skiptingin fram",
+          "to": "/#switching"
+        },
+        {
+          "label": "Ræða við okkur",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": "Tímalína óstaðfest"
+    },
+    {
+      "id": "cloud",
+      "keywords": [
+        "setja upp",
+        "uppsetn",
+        "ský",
+        "skýja",
+        "vafra",
+        "tölv",
+        "niðurhal",
+        "sækja forrit",
+        "forrit",
+        "netþjón",
+        "spjaldtölv",
+        "ipad",
+        "mac",
+        "windows",
+        "app"
+      ],
+      "answer": [
+        "Nei, það þarf ekkert að setja upp. Leviosa er skýjalausn sem keyrir í vafranum.",
+        "Starfsfólk skráir sig inn á vefslóð sinnar stofu, til dæmis stofan.leviosa.is."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Skoða lausnina",
+          "to": "/#solution"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "security",
+      "keywords": [
+        "öryggi",
+        "örugg",
+        "persónuvernd",
+        "gagnavernd",
+        "gdpr",
+        "dulkóð",
+        "vottun",
+        "iso",
+        "landlækn",
+        "hýsing",
+        "hýst",
+        "hvar eru gögn"
+      ],
+      "answer": [
+        "Starfsfólk og sjúklingar skrá sig inn með rafrænum skilríkjum.",
+        "Teymið fer yfir hýsingu, öryggi og persónuvernd með ykkur í kynningu."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Bóka kynningu",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": "Öryggisupplýsingar óstaðfestar"
+    },
+    {
+      "id": "pricing",
+      "keywords": ["verð", "kostar", "kostnað", "áskrift", "gjald", "leyfi", "tilboð", "dýrt", "ódýr", "hvað kostar"],
+      "answer": [
+        "Verð er ekki birt á vefnum að svo stöddu.",
+        "Hafðu samband eða bókaðu kynningu og við förum yfir hvað hentar þinni stofu."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Bóka kynningu",
+          "to": "/book-demo"
+        },
+        {
+          "label": "Senda tölvupóst",
+          "to": "mailto:info@leviosa.is"
+        }
+      ],
+      "placeholder": "Verð staðfestist af Leviosa"
+    },
+    {
+      "id": "demo",
+      "keywords": [
+        "kynning",
+        "bóka kynningu",
+        "sýnikennsl",
+        "prófa",
+        "prufa",
+        "fund",
+        "sölu",
+        "sjá kerfið",
+        "tala við sölu"
+      ],
+      "answer": [
+        "Fylltu út stutta beiðni um kynningu: fjögur fljótleg skref um stofuna, þarfirnar og hvernig best er að ná í þig.",
+        "Við höfum svo samband og finnum tíma fyrir kynningu miðað við ykkar starfsemi."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Bóka kynningu",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "patients",
+      "keywords": [
+        "sjúkling",
+        "bóka tíma",
+        "panta tíma",
+        "mínar síður",
+        "áminning",
+        "afbóka",
+        "breyta tíma",
+        "minn tíma"
+      ],
+      "answer": [
+        "Ef þú ert sjúklingur: tímabókun fer fram hjá stofunni þinni. Ef stofan býður netbókun finnur þú hnapp á vefsíðu hennar.",
+        "Á Mínum síðum sérðu tíma, skilaboð, reikninga og skjöl. Þú skráir þig inn með rafrænum skilríkjum."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Fyrir sjúklinga",
+          "to": "/patients"
+        },
+        {
+          "label": "Mínar síður",
+          "to": "https://portal.leviosa.is"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "login",
+      "keywords": ["innskrá", "skrá inn", "skrá mig inn", "lykilorð", "starfsfólk", "starfsm", "aðgang", "slóð stofu"],
+      "answer": [
+        "Hver stofa hefur sína eigin vefslóð, til dæmis stofan.leviosa.is.",
+        "Opnaðu innskráningu starfsfólks, sláðu inn nafn stofunnar og við vísum þér þangað. Við munum stofuna næst."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Innskráning starfsfólks",
+          "to": "#login"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "about",
+      "keywords": [
+        "stofn",
+        "fyrirtæk",
+        "teymi",
+        "saga",
+        "hver gerði",
+        "hverjir",
+        "bráðalækn",
+        "á bak við",
+        "um ykkur",
+        "teymið",
+        "starfsfólk leviosa",
+        "hverjir vinna"
+      ],
+      "answer": [
+        "Leviosa var stofnað árið 2019 af starfandi bráðalækni með langa reynslu af læknisfræði og smíði klínísks hugbúnaðar.",
+        "Teymið vinnur náið með heilbrigðisstarfsfólki sem prófar vöruna í daglegu starfi."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Okkar saga",
+          "to": "/our-story"
+        },
+        {
+          "label": "Teymið",
+          "to": "/team"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "contact",
+      "keywords": [
+        "samband",
+        "netfang",
+        "tölvupóst",
+        "póst",
+        "sími",
+        "símanúmer",
+        "hringja",
+        "manneskj",
+        "starfsmann",
+        "þjónustuver",
+        "tala við einhvern",
+        "tala við manneskju"
+      ],
+      "answer": ["Sendu okkur línu á info@leviosa.is eða sendu beiðni um kynningu og við höfum samband."],
+      "list": [],
+      "links": [
+        {
+          "label": "Senda tölvupóst",
+          "to": "mailto:info@leviosa.is"
+        },
+        {
+          "label": "Bóka kynningu",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "hello",
+      "keywords": ["hæ", "halló", "hallo", "góðan dag", "góðan daginn", "sæl", "sæll", "hello", "hi"],
+      "answer": [
+        "Hæ! Spyrðu mig um Leviosa, til dæmis hvað kerfið gerir, fyrir hverja það er eða hvernig skipt er um kerfi."
+      ],
+      "list": [],
+      "links": [],
+      "placeholder": ""
+    },
+    {
+      "id": "thanks",
+      "keywords": ["takk", "þakka", "frábært", "flott"],
+      "answer": ["Ekkert að þakka! Er eitthvað fleira sem ég get aðstoðað með?"],
+      "list": [],
+      "links": [],
+      "placeholder": ""
+    }
+  ]
+}

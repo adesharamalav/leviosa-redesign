@@ -1,0 +1,48 @@
+{
+  "meta": { "title": "Our story | Leviosa" },
+  "hero": {
+    "titleStart": "Our ",
+    "titleHighlight": "story",
+    "paragraphs": [
+      "The Leviosa journey began with a shared vision among healthcare professionals who recognised the potential to take ownership of the solutions they use in their work.",
+      "Frustrated by poor user interfaces and the time-consuming administrative burden of current solutions, they set out to create a solution that would reduce clinical documentation time, include productivity features and enhance collaboration between healthcare providers and patients."
+    ],
+    "image": {
+      "src": "/brand/story/our-story.webp",
+      "alt": "Three Leviosa team members looking at a laptop together",
+      "width": 1080,
+      "height": 1076
+    }
+  },
+  "journey": {
+    "titleStart": "The Leviosa ",
+    "titleHighlight": "journey",
+    "description": "Driven by a passion for improving the technology environment for healthcare providers, the founders set out to develop a product that would prioritise user needs and deliver tangible value.",
+    "items": [
+      {
+        "title": "Right from the start",
+        "body": "From the very beginning it was decided that the development process should emphasise a user-first design approach. We want to build on the domain knowledge of healthcare providers, the end users who use such solutions in their everyday work. We created a large network of healthcare testers and made sure the feedback loop is efficient, so we could improve the interface and features right from the start. From day one we have been building",
+        "emphasis": "healthtech solutions for and by healthcare providers.",
+        "placeholder": ""
+      },
+      {
+        "title": "Focusing on the documentation module",
+        "body": "At the beginning our main focus was the documentation module, the heart of the solution, where healthcare providers spend most of their time. It was crucial to adapt clinical documentation to the best possible workflow, covering every part of the process. Even though we have come a long way, we still receive valuable feedback and release improvements frequently.",
+        "emphasis": "",
+        "placeholder": ""
+      },
+      {
+        "title": "Scaling out to productivity tools",
+        "body": "After releasing the first version of our documentation module, we started working on productivity tools and additional modules. Collaboration with clinics was crucial at this point, and we are forever thankful for the close connections we made mapping out processes, user journeys and workflows, which allowed us to create",
+        "emphasis": "the perfect patient flow through clinics.",
+        "placeholder": ""
+      },
+      {
+        "title": "What the future holds",
+        "body": "Today, Leviosa continues to evolve and adapt to the ever-changing landscape of healthcare. Leviosa has over 60 healthcare professionals as shareholders, and we remain committed to our mission: empowering healthcare providers and patients, enhancing collaboration, increasing productivity and having a positive impact on healthcare.",
+        "emphasis": "",
+        "placeholder": "Confirm figure (from the 2024 site)"
+      }
+    ]
+  }
+}

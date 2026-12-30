@@ -1,0 +1,493 @@
+{
+  "launcher": {
+    "open": "Open chat: questions about Leviosa",
+    "close": "Close chat"
+  },
+  "header": {
+    "title": "Leviosa assistant",
+    "subtitle": "Answers from this website",
+    "restart": "Start over",
+    "close": "Close chat"
+  },
+  "logLabel": "Conversation with the Leviosa assistant",
+  "you": "You",
+  "bot": "Leviosa assistant",
+  "typing": "Leviosa assistant is typing…",
+  "external": "(opens in a new tab)",
+  "suggestionsLabel": "Common questions",
+  "input": {
+    "label": "Type a question",
+    "placeholder": "Ask about Leviosa…",
+    "send": "Send"
+  },
+  "disclaimer": "Automated answers from this website's content. Don't enter personal or health information.",
+  "greeting": {
+    "answer": [
+      "Hi! I answer common questions about Leviosa, so you don't have to search the website.",
+      "Pick a question below or type your own."
+    ]
+  },
+  "suggestions": [
+    {
+      "intent": "what",
+      "label": "What is Leviosa?"
+    },
+    {
+      "intent": "features",
+      "label": "What can it do?"
+    },
+    {
+      "intent": "invoicing",
+      "label": "Invoicing and health insurer claims"
+    },
+    {
+      "intent": "switching",
+      "label": "How do we switch systems?"
+    },
+    {
+      "intent": "pricing",
+      "label": "How much does it cost?"
+    },
+    {
+      "intent": "demo",
+      "label": "Book a demo"
+    }
+  ],
+  "fallback": {
+    "answer": [
+      "I'm not sure I can answer that from this website's content.",
+      "Email us at info@leviosa.is or book a demo, and the team will answer you directly."
+    ],
+    "links": [
+      {
+        "label": "Book a demo",
+        "to": "/book-demo"
+      },
+      {
+        "label": "Send an email",
+        "to": "mailto:info@leviosa.is"
+      }
+    ]
+  },
+  "intents": [
+    {
+      "id": "what",
+      "keywords": [
+        "~what is",
+        "~whats",
+        "~what does",
+        "~platform",
+        "~system",
+        "~software",
+        "~product",
+        "~leviosa",
+        "about leviosa",
+        "tell me about",
+        "overview",
+        "explain",
+        "ehr",
+        "emr",
+        "patient record",
+        "practice management"
+      ],
+      "answer": [
+        "Leviosa is a patient record and practice system for private clinics in Iceland.",
+        "Booking, clinical records, invoicing and electronic claims to Sjúkratryggingar Íslands (Icelandic Health Insurance) are in one system that runs in the browser, so there's nothing to install on clinic computers."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "See the solution",
+          "to": "/#solution"
+        },
+        {
+          "label": "Book a demo",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "features",
+      "keywords": ["feature", "function", "what can", "can it do", "modules", "capabilit", "tools", "what does it do"],
+      "answer": ["Leviosa covers the whole patient journey at the clinic:"],
+      "list": [
+        "Calendar and online booking",
+        "Pre-visit questionnaires",
+        "Clinical notes with templates, prescriptions and requests",
+        "Invoicing and electronic health insurer claims",
+        "Reception check-in and automation",
+        "A patient portal with electronic ID login"
+      ],
+      "links": [
+        {
+          "label": "See the patient flow",
+          "to": "/#solution"
+        },
+        {
+          "label": "Features by role",
+          "to": "/#roles"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "who",
+      "keywords": [
+        "who is it for",
+        "who",
+        "for whom",
+        "suitable",
+        "right for",
+        "psycholog",
+        "multidisciplinary",
+        "type of clinic",
+        "small clinic"
+      ],
+      "answer": [
+        "Leviosa is built for private clinics, for example medical clinics and psychology practices.",
+        "It covers the whole team: managers and reception, doctors and psychologists, and the clinic's patients, who book appointments and use the patient portal."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Features by role",
+          "to": "/#roles"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "invoicing",
+      "keywords": [
+        "invoic",
+        "billing",
+        "bill",
+        "payment",
+        "insurer",
+        "health insurance",
+        "claim",
+        "reimburs",
+        "sjukratrygg"
+      ],
+      "answer": [
+        "Yes. Invoicing is built in, and claims go electronically to Sjúkratryggingar Íslands (Icelandic Health Insurance) directly from the system.",
+        "Patients can also see their invoices in the patient portal."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Integrations",
+          "to": "/#integrations"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "integrations",
+      "keywords": [
+        "integrat",
+        "connect",
+        "api",
+        "national registry",
+        "thjodskra",
+        "electronic id",
+        "e-id",
+        "prescription",
+        "national health"
+      ],
+      "answer": ["Leviosa connects to the public services clinics use every day:"],
+      "list": [
+        "Sjúkratryggingar Íslands: electronic claims",
+        "Þjóðskrá (National Registry): patient details",
+        "Rafræn skilríki: electronic ID for staff and patients",
+        "National health services: prescriptions and requests"
+      ],
+      "links": [
+        {
+          "label": "See integrations",
+          "to": "/#integrations"
+        }
+      ],
+      "placeholder": "Name systems"
+    },
+    {
+      "id": "switching",
+      "keywords": [
+        "switch",
+        "migrat",
+        "move from",
+        "old system",
+        "current system",
+        "change system",
+        "onboard",
+        "implement",
+        "training",
+        "mandatory",
+        "regulation",
+        "law",
+        "go live",
+        "how long"
+      ],
+      "answer": [
+        "Since December 2026, digital patient records are mandatory for clinics in Iceland. We help clinics evaluate, switch over and get staff up and running.",
+        "The process: a demo based on how your clinic works, a plan for data migration and setup, training for doctors, reception and managers, and support after go-live."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "How switching works",
+          "to": "/#switching"
+        },
+        {
+          "label": "Talk to us",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": "Timeline unconfirmed"
+    },
+    {
+      "id": "cloud",
+      "keywords": [
+        "install",
+        "cloud",
+        "browser",
+        "download",
+        "computer",
+        "server",
+        "app",
+        "tablet",
+        "ipad",
+        "mac",
+        "windows"
+      ],
+      "answer": [
+        "No, there's nothing to install. Leviosa is cloud-based and runs in the browser.",
+        "Staff log in at their clinic's own address, for example clinicname.leviosa.is."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "See the solution",
+          "to": "/#solution"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "security",
+      "keywords": [
+        "secur",
+        "privacy",
+        "gdpr",
+        "data protection",
+        "safe",
+        "encrypt",
+        "iso",
+        "certif",
+        "hosting",
+        "hosted",
+        "where is the data",
+        "compliance",
+        "directorate"
+      ],
+      "answer": [
+        "Staff and patients log in with Icelandic electronic ID.",
+        "The team will go through hosting, security and privacy with you in a demo."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Book a demo",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": "Security details unconfirmed"
+    },
+    {
+      "id": "pricing",
+      "keywords": [
+        "price",
+        "pricing",
+        "cost",
+        "how much",
+        "fee",
+        "subscription",
+        "licen",
+        "quote",
+        "cheap",
+        "expensive"
+      ],
+      "answer": [
+        "Pricing isn't published on the website yet.",
+        "Contact us or book a demo and we'll go through what suits your clinic."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Book a demo",
+          "to": "/book-demo"
+        },
+        {
+          "label": "Send an email",
+          "to": "mailto:info@leviosa.is"
+        }
+      ],
+      "placeholder": "Pricing to be confirmed by Leviosa"
+    },
+    {
+      "id": "demo",
+      "keywords": [
+        "demo",
+        "presentation",
+        "meeting",
+        "trial",
+        "try it",
+        "test it",
+        "see it",
+        "show me",
+        "sales",
+        "talk to sales"
+      ],
+      "answer": [
+        "Fill in the short demo request: four quick steps about your clinic, your needs and how to reach you.",
+        "We'll then contact you to arrange a demo based on how your clinic works."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Request a demo",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "patients",
+      "keywords": [
+        "patient",
+        "appointment",
+        "book a time",
+        "my pages",
+        "patient portal",
+        "reminder",
+        "cancel",
+        "reschedule"
+      ],
+      "answer": [
+        "If you're a patient: booking happens through your clinic. If your clinic offers online booking, you'll find a button on its website.",
+        "In the patient portal you can see appointments, messages, invoices and documents. You log in with Icelandic electronic ID."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "For patients",
+          "to": "/patients"
+        },
+        {
+          "label": "Patient portal",
+          "to": "https://portal.leviosa.is"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "login",
+      "keywords": ["login", "log in", "sign in", "password", "staff", "employee", "clinic address", "access"],
+      "answer": [
+        "Each clinic has its own address, for example clinicname.leviosa.is.",
+        "Open staff login, enter your clinic's name and we'll take you there. We'll remember your clinic next time."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Staff login",
+          "to": "#login"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "about",
+      "keywords": [
+        "founder",
+        "founded",
+        "company",
+        "team",
+        "behind",
+        "history",
+        "who made",
+        "about you",
+        "started",
+        "emergency",
+        "who works",
+        "people behind",
+        "cto",
+        "cpo"
+      ],
+      "answer": [
+        "Leviosa was founded in 2019 by a practising emergency physician with long experience in medicine and in building clinical software.",
+        "The team works closely with healthcare providers who test the product in their daily work."
+      ],
+      "list": [],
+      "links": [
+        {
+          "label": "Our story",
+          "to": "/our-story"
+        },
+        {
+          "label": "The team",
+          "to": "/team"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "contact",
+      "keywords": [
+        "contact",
+        "email",
+        "e-mail",
+        "phone",
+        "call",
+        "reach",
+        "human",
+        "person",
+        "support",
+        "customer service",
+        "talk to someone",
+        "talk to a person",
+        "real person"
+      ],
+      "answer": ["Email us at info@leviosa.is, or send a demo request and we'll get in touch."],
+      "list": [],
+      "links": [
+        {
+          "label": "Send an email",
+          "to": "mailto:info@leviosa.is"
+        },
+        {
+          "label": "Book a demo",
+          "to": "/book-demo"
+        }
+      ],
+      "placeholder": ""
+    },
+    {
+      "id": "hello",
+      "keywords": ["hi", "hello", "hey", "good morning", "good afternoon"],
+      "answer": ["Hi! Ask me about Leviosa, for example what it does, who it's for or how switching works."],
+      "list": [],
+      "links": [],
+      "placeholder": ""
+    },
+    {
+      "id": "thanks",
+      "keywords": ["thank", "thanks", "great", "perfect"],
+      "answer": ["You're welcome! Is there anything else I can help with?"],
+      "list": [],
+      "links": [],
+      "placeholder": ""
+    }
+  ]
+}

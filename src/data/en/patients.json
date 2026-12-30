@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "For patients | Leviosa"
+  },
+  "hero": {
+    "eyebrow": "For patients",
+    "title": "Booking, messages and invoices",
+    "lede": "Many private clinics use Leviosa. Here's the right way in, whether you want to book an appointment or log in to the patient portal."
+  },
+  "tasks": {
+    "label": "What would you like to do?",
+    "items": [
+      {
+        "id": "book",
+        "icon": "calendar",
+        "title": "Book an appointment",
+        "description": "Booking happens through your clinic. If your clinic offers online booking, you'll find a button on its website.",
+        "steps": ["Go to your clinic's website", "Choose “Book an appointment”", "Confirm with electronic ID"],
+        "placeholder": "Confirm steps"
+      },
+      {
+        "id": "my-pages",
+        "icon": "user",
+        "title": "Patient portal",
+        "description": "Appointments, messages, invoices, documents and e-signatures. Log in with Icelandic electronic ID.",
+        "cta": "Log in to the patient portal",
+        "href": "https://portal.leviosa.is"
+      },
+      {
+        "id": "check-in",
+        "icon": "tablet",
+        "title": "Arriving at the clinic",
+        "description": "At some clinics you check yourself in on a kiosk at reception. Reception staff can help if needed."
+      }
+    ]
+  },
+  "notice": {
+    "title": "Leviosa is the software your clinic uses",
+    "body": "We can't book, change or cancel appointments for you. Contact your clinic directly about appointments, prescriptions or health questions."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "placeholder": "Copy needs review",
+    "items": [
+      {
+        "q": "How do I book an appointment?",
+        "a": "On your clinic's website or by contacting the clinic. If the clinic offers online booking through Leviosa, there's a link on its website."
+      },
+      {
+        "q": "How do I log in to the patient portal?",
+        "a": "With electronic ID on your phone. You don't need to create a username or password."
+      },
+      {
+        "q": "I got an appointment reminder. Who sent it?",
+        "a": "The reminder comes from your clinic, which sends it through Leviosa."
+      },
+      {
+        "q": "How do I change or cancel an appointment?",
+        "a": "Contact your clinic. Leviosa can't change appointments on behalf of clinics."
+      },
+      {
+        "q": "Where can I see invoices and documents?",
+        "a": "In the patient portal, if your clinic uses it. You'll also find messages from the clinic and documents to sign there."
+      }
+    ]
+  },
+  "help": {
+    "title": "Didn't find what you were looking for?",
+    "body": "Questions about appointments or your health go to your clinic. If something isn't working in the patient portal, you can email us.",
+    "email": "info@leviosa.is",
+    "staffPrompt": "Do you work at a clinic?",
+    "staffCta": "Staff login"
+  }
+}

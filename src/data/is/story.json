@@ -1,0 +1,48 @@
+{
+  "meta": { "title": "Okkar saga | Leviosa" },
+  "hero": {
+    "titleStart": "Okkar ",
+    "titleHighlight": "saga",
+    "paragraphs": [
+      "Vegferð Leviosa hófst með sameiginlegri sýn heilbrigðisstarfsfólks sem sá tækifæri í því að taka eignarhald á lausnunum sem það notar í starfi sínu.",
+      "Óánægt með lélegt notendaviðmót og tímafreka stjórnsýslu í núverandi lausnum lagði það af stað með að smíða lausn sem styttir tíma í klíníska skráningu, býður upp á verkfæri sem auka afköst og eflir samvinnu heilbrigðisstarfsfólks og sjúklinga."
+    ],
+    "image": {
+      "src": "/brand/story/our-story.webp",
+      "alt": "Þrír starfsmenn Leviosa skoða saman fartölvu",
+      "width": 1080,
+      "height": 1076
+    }
+  },
+  "journey": {
+    "titleStart": "Vegferð ",
+    "titleHighlight": "Leviosa",
+    "description": "Drifin áfram af ástríðu fyrir betra tækniumhverfi heilbrigðisstarfsfólks lögðu stofnendurnir af stað með að þróa vöru sem setur þarfir notenda í forgang og skilar raunverulegu virði.",
+    "items": [
+      {
+        "title": "Frá fyrsta degi",
+        "body": "Strax í upphafi var ákveðið að þróunin skyldi byggja á notendamiðaðri hönnun. Við viljum byggja á sérþekkingu heilbrigðisstarfsfólks, notendanna sem nota slíkar lausnir í daglegu starfi. Við byggðum upp stórt net prófara úr heilbrigðisgeiranum og tryggðum skilvirka endurgjöf, svo hægt væri að bæta viðmót og virkni frá fyrsta degi. Frá upphafi höfum við smíðað",
+        "emphasis": "heilbrigðistæknilausnir fyrir heilbrigðisstarfsfólk og með því.",
+        "placeholder": ""
+      },
+      {
+        "title": "Áhersla á skráningareininguna",
+        "body": "Í upphafi var megináherslan á skráningareininguna, hjarta lausnarinnar þar sem heilbrigðisstarfsfólk ver mestum tíma sínum. Það skipti sköpum að laga klíníska skráningu að besta mögulega vinnuflæði og ná yfir alla þætti ferlisins. Þótt við höfum náð langt fáum við enn dýrmæta endurgjöf og innleiðum úrbætur reglulega.",
+        "emphasis": "",
+        "placeholder": ""
+      },
+      {
+        "title": "Afkastaverkfæri og fleiri einingar",
+        "body": "Eftir að fyrsta útgáfa skráningareiningarinnar kom út hófum við vinnu við afkastaverkfæri og fleiri einingar. Samstarf við stofur skipti sköpum á þessum tíma og við erum ævinlega þakklát fyrir nánu tengslin sem mynduðust þegar við kortlögðum ferla, notendaferðir og vinnuflæði. Það gerði okkur kleift að skapa",
+        "emphasis": "hið fullkomna flæði sjúklinga í gegnum stofur.",
+        "placeholder": ""
+      },
+      {
+        "title": "Framtíðin",
+        "body": "Í dag heldur Leviosa áfram að þróast og aðlagast síbreytilegu umhverfi heilbrigðisþjónustu. Yfir 60 heilbrigðisstarfsmenn eru hluthafar í fyrirtækinu og við höldum ótrauð áfram með markmið okkar: að efla heilbrigðisstarfsfólk og sjúklinga, auka samvinnu og afköst og hafa jákvæð áhrif á heilbrigðisþjónustu.",
+        "emphasis": "",
+        "placeholder": "Staðfesta tölu (af vefnum frá 2024)"
+      }
+    ]
+  }
+}

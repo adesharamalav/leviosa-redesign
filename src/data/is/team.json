@@ -1,0 +1,48 @@
+{
+  "meta": { "title": "Teymið | Leviosa" },
+  "hero": {
+    "titleStart": "",
+    "titleHighlight": "Teymið",
+    "paragraphs": [
+      "Teymi Leviosa er kraftmikill og þverfaglegur hópur heilbrigðisstarfsfólks, hugbúnaðarforritara, sérfræðinga í samvirkni kerfa, notendaupplifunarhönnuða og verkefnastjóra. Sameinuð af sameiginlegri sýn vinnum við að því að styðja við nútímalegt vinnuflæði í heilbrigðisþjónustu og bæta upplifun sjúklinga.",
+      "Saman erum við ekki bara að þróa vöru, heldur að smíða lausn sem tekst beint á við þær áskoranir sem heilbrigðisstarfsfólk og sjúklingar standa frammi fyrir. Við stefnum öll að sama markmiði: að hafa merkingarbær og jákvæð áhrif á heilbrigðisþjónustu."
+    ],
+    "image": {
+      "src": "/brand/team/team-photo.webp",
+      "alt": "Níu manns úr teymi Leviosa standa fyrir framan vegg með merki Leviosa",
+      "width": 1080,
+      "height": 720
+    }
+  },
+  "members": {
+    "title": "Teymi Leviosa",
+    "contact": "Hafa samband",
+    "contactHref": "mailto:info@leviosa.is",
+    "linkedinLabel": "{name} á LinkedIn",
+    "external": "(opnast í nýjum flipa)",
+    "source": "Af leviosa.is/team: staðfesta að listinn sé uppfærður",
+    "items": [
+      {
+        "name": "Davíð Björn Þórisson",
+        "role": "Vörustjóri (CPO) og stofnandi",
+        "bio": "Davíð er reyndur bráðalæknir sem sérmenntaði sig í Lundi í Svíþjóð. Hann átti stóran þátt í að byggja upp sjúkraskrárkerfið sem notað er á Landspítala. Hann hefur víðtæka reynslu af heilbrigðisþjónustu, hugbúnaðarþróun og heilbrigðistækni.",
+        "photo": "/brand/team/david.webp",
+        "linkedin": "https://www.linkedin.com/in/zonofthor/"
+      },
+      {
+        "name": "Halldór Reynir Tryggvason",
+        "role": "Tæknistjóri (CTO)",
+        "bio": "BSc í tölvunarfræði með reynslu af traustri högun og innviðum. Halldór er reyndur tækniteymisstjóri með áratugarreynslu af hugbúnaðarþróun.",
+        "photo": "/brand/team/halldor.webp",
+        "linkedin": "https://www.linkedin.com/in/halld%C3%B3r-reynir-tryggvason-87703a289/"
+      },
+      {
+        "name": "Matthildur Fríða Gunnarsdóttir",
+        "role": "Bakendaforritari",
+        "bio": "BSc í hugbúnaðarverkfræði með reynslu af bakendainnviðum, forritaskilum (API) og vefforritum.",
+        "photo": "/brand/team/matthildur.webp",
+        "linkedin": "https://www.linkedin.com/in/matthildur-fr%C3%AD%C3%B0a-gunnarsd%C3%B3ttir-2760b61b0/"
+      }
+    ]
+  }
+}
