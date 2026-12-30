@@ -187,7 +187,7 @@
     "railLabel": "Steps of the visit",
     "loop": {
       "text": "And the next visit starts with booking again.",
-      "link": "Back to step 1"
+      "link": "Back to the start"
     },
     "steps": [
       {

@@ -529,8 +529,9 @@ const scenes = {
 
 const tonesInOrder: SceneTone[] = ['mint', 'peach', 'cyan', 'lavender', 'mint', 'peach', 'cyan', 'pink', 'mint']
 
-export function JourneyScene({ id, index }: { id: string; index: number }) {
+/** `index` is the step's place in the full visit (picks its colour); `lean` follows the visible layout. */
+export function JourneyScene({ id, index, lean }: { id: string; index: number; lean: 'left' | 'right' }) {
   const Scene = scenes[id as keyof typeof scenes]
   if (!Scene) return null
-  return <Scene tone={tonesInOrder[index % tonesInOrder.length]} lean={index % 2 === 0 ? 'right' : 'left'} />
+  return <Scene tone={tonesInOrder[index % tonesInOrder.length]} lean={lean} />
 }

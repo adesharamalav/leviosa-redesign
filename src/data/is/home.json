@@ -187,7 +187,7 @@
     "railLabel": "Skref heimsóknar",
     "loop": {
       "text": "Og næsta heimsókn hefst aftur á bókun.",
-      "link": "Aftur í skref 1"
+      "link": "Aftur á byrjun"
     },
     "steps": [
       {

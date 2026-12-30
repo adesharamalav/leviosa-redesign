@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState } from 'react'
+import { m } from 'framer-motion'
 import { ArrowUp, Undo2 } from 'lucide-react'
 import { Scribble, type ScribbleColour } from '@/components/app/shared/Scribble'
 import { SectionHeading } from '@/components/app/shared/SectionHeading'
@@ -28,9 +29,12 @@ const leadingPunctuation = (text: string) => /^[^\s\p{L}\p{N}]*/u.exec(text)?.[0
  * section (six steps, static illustrations) because the product list has nine workflows and
  * the old section skipped the kiosk, prescriptions/requests and colleague communication.
  *
+ * "Show me as" filters the list to one role's steps. They keep their numbers in the full visit
+ * (reception sees 01, 03, 07, 09), so the gaps show where the other roles take over.
+ *
  * Accessibility: a plain <ol> of steps with an h3 per workflow; scenes and the line are
  * decorative (aria-hidden); nothing is pinned, scroll-jacked or looping; "Show me as" is a group
- * of aria-pressed buttons with a polite live summary; dimmed steps keep AA text contrast.
+ * of aria-pressed buttons (aria-controls the list) with a polite live summary of what's shown.
  * Motion: GSAP is fetched only when this section is near and never for reduced motion, in
  * which case every scene, word and the line are simply shown finished.
  */
@@ -49,7 +53,10 @@ export function WorkflowJourney() {
     ...step,
     roles: step.roles.filter((role): role is Role => (roleKeys as readonly string[]).includes(role)),
   }))
-  const matching = filter === 'all' ? steps.length : steps.filter((step) => step.roles.includes(filter)).length
+  // The steps for the chosen role, each keeping its place (number) in the full visit
+  const shown = steps
+    .map((step, index) => ({ ...step, index }))
+    .filter((step) => filter === 'all' || step.roles.includes(filter))
 
   // Progress rail: the step crossing the middle of the viewport is the current one
   useEffect(() => {
@@ -64,7 +71,7 @@ export function WorkflowJourney() {
     )
     items.forEach((item) => observer.observe(item))
     return () => observer.disconnect()
-  }, [])
+  }, [filter])
 
   return (
     <GsapKitContext value={kit}>
@@ -99,6 +106,7 @@ export function WorkflowJourney() {
                   key={key}
                   type="button"
                   aria-pressed={filter === key}
+                  aria-controls="journey-steps"
                   onClick={() => setFilter(key)}
                   className={cn(
                     'min-h-10 rounded-full border px-4 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
@@ -113,7 +121,11 @@ export function WorkflowJourney() {
             </div>
             <p aria-live="polite" className="min-h-6 text-[15px] text-ink-muted">
               {filter !== 'all' &&
-                format(journey.filter.summary, { role: journey.roles[filter], count: matching, total: steps.length })}
+                format(journey.filter.summary, {
+                  role: journey.roles[filter],
+                  count: shown.length,
+                  total: steps.length,
+                })}
             </p>
           </div>
 
@@ -121,7 +133,7 @@ export function WorkflowJourney() {
             {/* Progress rail (wide screens): where you are, and a shortcut to any step */}
             <nav aria-label={journey.railLabel} className="hidden xl:block">
               <ol className="sticky top-32 grid gap-0.5">
-                {steps.map((step, index) => (
+                {shown.map(({ index, ...step }) => (
                   <li key={step.id}>
                     <a
                       href={`#journey-${step.id}`}
@@ -152,43 +164,50 @@ export function WorkflowJourney() {
             </nav>
 
             <div ref={pathRef} className="relative">
-              <JourneyLine key={locale} containerRef={pathRef} />
+              {/* Re-measured whenever the language or the visible steps change */}
+              <JourneyLine key={`${locale}-${filter}`} containerRef={pathRef} />
 
-              <ol className="relative grid gap-20 md:gap-28">
-                {steps.map((step, index) => {
-                  const dimmed = filter !== 'all' && !step.roles.includes(filter)
-                  const textFirst = index % 2 === 0
+              {/* Keyed by the filter: switching role fades the new set of steps in */}
+              <m.ol
+                key={filter}
+                id="journey-steps"
+                // Opacity only: a transform here would shift the nodes while the line measures them
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+                className="relative grid gap-20 md:gap-28"
+              >
+                {shown.map(({ index, ...step }, position) => {
+                  // Text and scene swap sides down the visible list, whatever the filter
+                  const textFirst = position % 2 === 0
                   return (
                     <li
                       key={step.id}
                       id={`journey-${step.id}`}
                       data-step-index={index}
-                      data-dimmed={dimmed || undefined}
-                      className="group/step relative grid grid-cols-1 items-center gap-8 pl-12 md:grid-cols-2 md:gap-x-24 md:pl-0"
+                      className="relative grid grid-cols-1 items-center gap-8 pl-12 md:grid-cols-2 md:gap-x-24 md:pl-0"
                     >
                       {/* Node on the line */}
                       <span
                         data-journey-node
                         data-reached="true"
                         aria-hidden="true"
-                        className="group/node absolute top-8 left-[15px] z-10 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-primary bg-white transition-opacity duration-300 group-data-dimmed/step:opacity-40 md:top-1/2 md:left-1/2"
+                        className="group/node absolute top-8 left-[15px] z-10 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-primary bg-white md:top-1/2 md:left-1/2"
                       >
                         <span className="size-2 rounded-full bg-primary/30 transition-[background-color,scale] duration-300 group-data-[reached=true]/node:scale-150 group-data-[reached=true]/node:bg-primary" />
                       </span>
 
-                      <div className={cn('transition-colors duration-300', !textFirst && 'md:order-2')}>
+                      <div className={cn(!textFirst && 'md:order-2')}>
                         <p
                           aria-hidden="true"
-                          className="font-serif text-[56px] leading-none text-transparent transition-opacity duration-300 [-webkit-text-stroke:1.2px_var(--color-primary)] group-data-dimmed/step:opacity-40 sm:text-[72px]"
+                          className="font-serif text-[56px] leading-none text-transparent [-webkit-text-stroke:1.2px_var(--color-primary)] sm:text-[72px]"
                         >
                           {stepNumber(index)}
                         </p>
-                        <h3 className="mt-3 font-sans text-[15px] font-medium text-primary group-data-dimmed/step:text-ink-muted">
-                          {step.workflow}
-                        </h3>
+                        <h3 className="mt-3 font-sans text-[15px] font-medium text-primary">{step.workflow}</h3>
                         <SplitText
                           key={locale}
-                          className="mt-2 font-serif text-[30px] leading-[1.15] text-balance text-ink transition-colors duration-300 group-data-dimmed/step:text-ink-muted sm:text-[38px]"
+                          className="mt-2 font-serif text-[30px] leading-[1.15] text-balance text-ink sm:text-[38px]"
                         >
                           <Words text={step.hookStart} />
                           {/* Punctuation right after the highlight stays on its line */}
@@ -200,9 +219,7 @@ export function WorkflowJourney() {
                           </span>
                           <Words text={step.hookEnd.slice(leadingPunctuation(step.hookEnd).length)} />
                         </SplitText>
-                        <p className="mt-4 max-w-[440px] text-[17px] leading-relaxed text-ink group-data-dimmed/step:text-ink-muted">
-                          {step.description}
-                        </p>
+                        <p className="mt-4 max-w-[440px] text-[17px] leading-relaxed text-ink">{step.description}</p>
                         <ul aria-label={journey.rolesLabel} className="mt-5 flex flex-wrap gap-2">
                           {step.roles.map((role) => (
                             <li
@@ -220,20 +237,15 @@ export function WorkflowJourney() {
                         </ul>
                       </div>
 
-                      <div
-                        className={cn(
-                          'transition-[opacity,filter] duration-300 group-data-dimmed/step:opacity-35 group-data-dimmed/step:grayscale',
-                          !textFirst && 'md:order-1',
-                        )}
-                      >
+                      <div className={cn(!textFirst && 'md:order-1')}>
                         <Suspense fallback={<div aria-hidden="true" className="mx-auto h-72 w-full max-w-[400px]" />}>
-                          <JourneyScene id={step.id} index={index} />
+                          <JourneyScene id={step.id} index={index} lean={textFirst ? 'right' : 'left'} />
                         </Suspense>
                       </div>
                     </li>
                   )
                 })}
-              </ol>
+              </m.ol>
 
               {/* The loop back: the next visit begins with booking again */}
               <div className="relative mt-20 flex flex-col items-center gap-3 pl-12 text-center md:mt-28 md:pl-0">
@@ -248,7 +260,7 @@ export function WorkflowJourney() {
                   {journey.loop.text}
                 </p>
                 <a
-                  href={`#journey-${steps[0]?.id}`}
+                  href={`#journey-${shown[0]?.id}`}
                   className="inline-flex items-center gap-1.5 rounded text-[15px] font-medium text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <ArrowUp aria-hidden="true" className="size-4" />

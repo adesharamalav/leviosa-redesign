@@ -103,7 +103,7 @@ public/brand/               everything taken from leviosa.is: logo, hero illustr
 - **Show the product, not adjectives (Founder, Sales).** The live "patient flow" (six steps, static line art) became "Ein heimsókn, frá bókun til eftirfylgni" (`journey/WorkflowJourney.tsx`): all nine workflows, in the order a patient meets them, from booking to follow-up and back to booking.
   - **Each step:** the workflow's real name as the heading, a short hook, one plain sentence, who it's for, and a small UI scene that plays once (a slot gets booked, a receipt prints and is stamped as claimed, a consent form is signed).
   - **The line:** one path joins the steps and draws itself as you scroll (GSAP ScrollTrigger scrub). It's reversible and never pins or hijacks the scroll.
-  - **"Skoða sem" (Show me as):** clinicians, reception, managers or patients. Steps that aren't for that role are dimmed, and their text stays above AA contrast.
+  - **"Skoða sem" (Show me as):** clinicians, reception, managers or patients. The list then shows only that role's steps, and the line, rail and a live summary ("Móttaka: 4 af 9 skrefum") follow. Steps keep their number in the full visit (reception sees 01, 03, 07, 09), so the gaps show where other roles take over.
   - **Wide screens:** a sticky rail shows where you are and jumps to any step.
   - **Accessibility:** the steps are a plain `<ol>` with an `h3` each. Scenes and the line are decorative (`aria-hidden`). Nothing loops.
   - **Content:** names, times and messages in the scenes are fictional, and amounts are neutral bars, so nothing reads as a price, statistic or claim.
