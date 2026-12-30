@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { ArrowRight, ExternalLink, Mail } from 'lucide-react'
 import { Placeholder } from '@/components/app/shared/Placeholder'
+import { isReviewMode } from '@/lib/reviewMode'
 import { useLanguage } from '@/context/language/useLanguage'
 import type { ChatIntent, ChatLink, ChatMessage } from '@/types/chat'
 
@@ -79,7 +80,7 @@ function BotBubble({ intent, onNavigate, onLogin }: { intent: string } & Omit<Li
             ))}
           </ul>
         )}
-        {placeholder && (
+        {placeholder && isReviewMode && (
           <p>
             <Placeholder>{placeholder}</Placeholder>
           </p>

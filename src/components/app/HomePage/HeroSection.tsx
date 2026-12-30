@@ -5,7 +5,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { Scribble } from '@/components/app/shared/Scribble'
 import { useLanguage } from '@/context/language/useLanguage'
 import { fadeUp, staggerChildren } from '@/lib/motion'
-import { HeroCards } from './HeroCards'
+import { HeroIllustration } from './HeroIllustration'
 
 /**
  * Same composition as the live hero: big purple Le Monde headline with the scribble,
@@ -63,7 +63,7 @@ export function HeroSection() {
           </m.ul>
         </m.div>
 
-        <HeroCards />
+        <HeroIllustration />
       </div>
     </section>
   )

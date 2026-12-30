@@ -98,6 +98,18 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Hero illustration entrance, as on the live site (used via motion-safe:animate-[fade-in-right_…]) */
+@keyframes fade-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;

@@ -1,19 +1,5 @@
 {
   "skipLink": "Fara beint í efni",
-  "utility": {
-    "label": "Flýtileiðir fyrir notendur",
-    "book": "Bóka tíma hjá stofu",
-    "portal": "Mínar síður sjúklinga",
-    "staffLogin": "Innskráning starfsfólks",
-    "languageLabel": "Tungumál",
-    "languages": {
-      "is": "Íslenska",
-      "en": "English"
-    },
-    "portalUrl": "https://portal.leviosa.is",
-    "portalShort": "Mínar síður",
-    "staffLoginShort": "Starfsfólk"
-  },
   "nav": {
     "label": "Aðalvalmynd",
     "homeLabel": "Leviosa, forsíða",
@@ -42,7 +28,12 @@
     "contact": "Hafa samband",
     "bookDemo": "Bóka kynningu",
     "menu": "Valmynd",
-    "closeMenu": "Loka valmynd"
+    "closeMenu": "Loka valmynd",
+    "languageLabel": "Tungumál",
+    "languages": {
+      "is": "Íslenska",
+      "en": "English"
+    }
   },
   "login": {
     "title": "Innskráning starfsfólks",
@@ -58,7 +49,7 @@
     "patientDivider": "Ertu sjúklingur?",
     "patientCta": "Fara á síðu fyrir sjúklinga",
     "close": "Loka",
-    "prototypeNote": "Frumgerð: vísar á {url}"
+    "redirectNote": "Þú ferð á {url}"
   },
   "placeholder": {
     "illustrative": "Dæmi",
@@ -146,8 +137,41 @@
     "contactLabel": "Hafðu samband",
     "email": "info@leviosa.is",
     "copyright": "© 2026 Leviosa ehf.",
-    "prototypeNote": "Frumgerð. Efni merkt „Dæmi“ eða „Vantar staðfestingu“ er til skýringar og ekki staðfest.",
     "mission": "Hjá Leviosa sameinum við tækni og heilbrigðisstarfsfólk. Markmið okkar er að bæta skráningu og þjónustu við sjúklinga, með verkfærum sem eru hönnuð með þeim sem nota þau.",
+    "partners": {
+      "items": [
+        {
+          "name": "Startup Reykjavík",
+          "logo": "/brand/partners/startup-reykjavik.svg",
+          "width": 92,
+          "height": 42
+        },
+        {
+          "name": "Rannís",
+          "logo": "/brand/partners/rannis.svg",
+          "width": 41,
+          "height": 33
+        },
+        {
+          "name": "Tækniþróunarsjóður",
+          "logo": "/brand/partners/technology-development-fund.svg",
+          "width": 53,
+          "height": 42
+        },
+        {
+          "name": "Landspítali",
+          "logo": "/brand/partners/landspitali.svg",
+          "width": 61,
+          "height": 42
+        },
+        {
+          "name": "Heilbrigðisstofnun Suðurlands",
+          "logo": "/brand/partners/hsu.svg",
+          "width": 117,
+          "height": 69
+        }
+      ]
+    },
     "newsletter": {
       "title": "Viltu fylgjast með?",
       "body": "Skráðu þig á póstlistann fyrir fréttir og uppfærslur af vöruþróun.",
@@ -173,8 +197,8 @@
     ]
   },
   "notFound": {
-    "title": "Þessi síða er ekki hluti af frumgerðinni",
-    "body": "Síðan er í tillögu að veftré en hefur ekki verið smíðuð.",
+    "title": "Síðan fannst ekki",
+    "body": "Síðan er ekki til eða er enn í vinnslu.",
     "home": "Fara á forsíðu"
   },
   "loading": "Hleður…"

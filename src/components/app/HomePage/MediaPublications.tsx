@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils'
 /**
  * Live "Media and publications" carousel, rebuilt without a carousel library: a native
  * scroll-snap list (swipe, trackpad and keyboard scrolling work for free) with prev/next buttons.
- * Article photos are dropped to save ~1 MB on slow networks. Each title carries its own `lang`
+ * Article photos as on live, but as small lazy-loaded WebPs (about 110 KB for all eight instead of ~1 MB of PNGs).
+ * The photo is decorative (alt=""): the title says what the article is. Each title carries its own `lang`
  * so screen readers pronounce Icelandic and English titles correctly. Fixed from live: the
  * "workeres" typo and the "Read Article" label on a video.
  */
@@ -59,23 +60,34 @@ export function MediaPublications() {
         >
           {media.items.map((item) => (
             <li key={item.href} className="w-[288px] shrink-0 snap-start">
-              <article className="relative flex h-full flex-col rounded-lg bg-white p-6 shadow-card">
-                <p className="mb-1 font-serif text-[15px] text-primary">
-                  {item.publication} · {item.year}
-                </p>
-                <h3 lang={item.lang} className="mb-6 text-[23px]">
-                  {item.title}
-                </h3>
-                <a
-                  href={item.href}
-                  className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'mt-auto self-start')}
-                >
-                  {item.type === 'video' ? media.watchLabel : media.readLabel}
-                  <ExternalLink aria-hidden="true" />
-                  <span className="sr-only">
-                    : {item.title} ({media.external})
-                  </span>
-                </a>
+              <article className="relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-card">
+                <img
+                  src={item.image}
+                  alt=""
+                  width={512}
+                  height={320}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full bg-lavender object-cover"
+                />
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="mb-1 font-serif text-[15px] text-primary">
+                    {item.publication} · {item.year}
+                  </p>
+                  <h3 lang={item.lang} className="mb-6 text-[23px]">
+                    {item.title}
+                  </h3>
+                  <a
+                    href={item.href}
+                    className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'mt-auto self-start')}
+                  >
+                    {item.type === 'video' ? media.watchLabel : media.readLabel}
+                    <ExternalLink aria-hidden="true" />
+                    <span className="sr-only">
+                      : {item.title} ({media.external})
+                    </span>
+                  </a>
+                </div>
               </article>
             </li>
           ))}

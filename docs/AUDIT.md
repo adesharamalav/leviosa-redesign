@@ -35,18 +35,19 @@ The evidence below was captured on 29 Dec 2026 from the live site's HTML, its CS
 - **Copy errors:** `<h3>400 healthcare workeres</h3>`. A video card says "Read Article". An English-language item is prefixed "IN ICELANDIC:".
 - **Outdated signals:** the footer says `Leviosa 2024©` while the legal pages say *Síðast uppfært: 01.03.2026*. The newest press item is from 2024.
 - **Inconsistent team information:** the homepage says "Matthias co-founded Leviosa", but `/team` lists three people and he isn't one of them.
-- **Unexplained logos:** five footer logos, labelled "Company 1" to "Company 5" in their alt text, with no names or links.
+- **Unexplained logos:** five footer logos (Startup Reykjavík, Rannís, Technology Development Fund, Landspítali, Heilbrigðisstofnun Suðurlands), labelled "Company 1" to "Company 5" in their alt text, with no heading, names or links, so neither screen-reader users nor sighted visitors learn why they're there.
 - **Shared metadata:** all pages use the same meta description. There are no `og:`, `canonical` or `hreflang` tags.
 
 ## 5. Accessibility and performance
 
 - No skip link. The logo link is an empty `<div>` with only an `aria-label`. The menu button gets its name from an image ("menu-btn") and has no `aria-expanded`.
+- The header logo is a Lottie animation that loops forever (`play`, `loop`) with no way to pause it and no `prefers-reduced-motion` check. That fails WCAG 2.2.2 (Pause, Stop, Hide).
 - Alt text is generic or wrong. For example, "first-interaction-image" is reused for six different illustrations, and "key feature icon" appears six times.
 - The homepage loads 86 `<img>` tags, about 276 KB of JavaScript (compressed), 4 font files (about 221 KB) and a 477 KB founders photo (with the fallback requesting w=3840). Google Analytics loads with no consent handling.
 
 ## 6. Recommended priorities
 
-1. **Fix the paths for existing users first.** These are cheap to fix and generate support load: a persistent bar for staff login (finding your clinic's address), patient portal and booking, plus a patient page. → built: `UtilityBar`, `LoginDialog`, `/patients`
+1. **Fix the paths for existing users first.** These are cheap to fix and generate support load: clear routes to staff login (finding your clinic's address), the patient portal and booking, plus a patient page. → built: `AudienceRouter`, `LoginDialog`, footer Innskráning column, `/patients`
 2. **Make Icelandic the default, with English second**, using proper `lang` attributes. → built: `LanguageProvider`, `src/data/{is,en}`
 3. **Speak to the buyer:** calendar, invoicing and claims first, the Dec 2026 requirement as the reason to act now, and connections to the national systems as the trust signal. → built: `RoleTabs`, `MandateSection`, `IntegrationsSection`
 4. **A demo request that qualifies leads and never loses input.** → built: `/book-demo`

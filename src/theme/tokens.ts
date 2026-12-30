@@ -20,7 +20,7 @@ export const colorTokens = {
   pink: { value: '#EA78EB', role: 'Illustration accent (decorative only)', source: 'live site illustrations' },
   danger: { value: '#B02A37', role: 'Errors', source: 'Bootstrap palette (already in live CSS)' },
   success: { value: '#146C43', role: 'Success', source: 'Bootstrap palette (already in live CSS)' },
-  placeholder: { value: '#8A3B00', role: 'Marks unverified / placeholder content', source: 'prototype only' },
+  placeholder: { value: '#8A3B00', role: 'Review-mode badges for unverified content (?review)', source: 'internal' },
 } as const
 
 export type ColorToken = keyof typeof colorTokens

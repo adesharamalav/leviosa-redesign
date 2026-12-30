@@ -6,7 +6,6 @@ import { ChatWidget } from './chat/ChatWidget'
 import { ScrollManager } from './ScrollManager'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
-import { UtilityBar } from './UtilityBar'
 
 // The dialog (and MUI with it) is code-split: it loads on first open, or is prefetched when the browser is idle.
 const loadLoginDialog = () => import('./LoginDialog').then((module) => ({ default: module.LoginDialog }))
@@ -44,7 +43,7 @@ function PageFallback() {
   )
 }
 
-/** Shell shared by every route: skip link, utility bar, header, footer, staff-login dialog, chat assistant. */
+/** Shell shared by every route: skip link, header (with the language toggle), footer, staff-login dialog, chat assistant. */
 export function Layout() {
   const { t } = useLanguage()
   return (
@@ -59,7 +58,6 @@ export function Layout() {
       >
         {t.common.skipLink}
       </a>
-      <UtilityBar />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense fallback={<PageFallback />}>

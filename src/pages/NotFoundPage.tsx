@@ -3,7 +3,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { useLanguage } from '@/context/language/useLanguage'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
-/** Pages in the proposed sitemap that aren't built yet land here, rather than on a blank 404 like the current site. */
+/** Unknown addresses and pages that aren't built yet land here, rather than on a blank 404 like the current site. */
 export default function NotFoundPage() {
   const { t } = useLanguage()
   const { pathname } = useLocation()

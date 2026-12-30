@@ -235,48 +235,9 @@
     "body": "Leviosa er hannað til að stytta tíma í skráningu og stjórnsýslu. Einfaldaðu vinnuflæðið og dagleg verkefni og virkjaðu sjúklinginn, í kerfi sem er hannað með heilbrigðisstarfsfólki.",
     "primary": "Bóka kynningu"
   },
-  "heroCards": {
-    "ariaLabel": "Einfölduð mynd af Leviosa: komuskráning á skjá í móttöku og biðstofulisti læknis",
-    "checkIn": {
-      "title": "Komuskráning",
-      "fields": [
-        {
-          "label": "Ástæða komu",
-          "value": "Endurkoma"
-        },
-        {
-          "label": "Læknir",
-          "value": "Læknir A"
-        },
-        {
-          "label": "Tungumál",
-          "value": "Íslenska"
-        }
-      ],
-      "button": "Skrá komu"
-    },
-    "waitingRoom": {
-      "title": "Biðstofan mín",
-      "subtitle": "3 sjúklingar",
-      "rows": [
-        {
-          "name": "Sjúklingur 1",
-          "status": "Mætt/ur 08:52",
-          "wait": "4 mín"
-        },
-        {
-          "name": "Sjúklingur 2",
-          "status": "Spurningalisti ✓",
-          "wait": "12 mín"
-        },
-        {
-          "name": "Sjúklingur 3",
-          "status": "Netbókun",
-          "wait": "20 mín"
-        }
-      ]
-    },
-    "caption": "Einfölduð mynd með tilbúnum gögnum. Skipta út fyrir raunveruleg skjáskot."
+  "heroIllustration": {
+    "checkInAlt": "Komuskráning sjúklings á skjá: ástæða komu, deild og tungumál",
+    "waitingRoomAlt": "Biðstofa læknis: listi yfir þrjá sjúklinga og hve lengi hver hefur beðið"
   },
   "keyFeatures": {
     "titleStart": "Lykileiginleikar og ",
@@ -333,8 +294,7 @@
         "to": "/team"
       }
     ],
-    "imageLabel": "Mynd af stofnendum",
-    "imagePlaceholder": "Mynd vantar"
+    "imageAlt": "Stofnendur Leviosa"
   },
   "media": {
     "titleStart": "Umfjöllun í ",
@@ -353,7 +313,8 @@
         "href": "https://www.visir.is/g/20242532744d/um-70-af-tima-heilbrigdisstarfsfolks-er-vid-tolvuna",
         "type": "article",
         "lang": "is",
-        "year": "2024"
+        "year": "2024",
+        "image": "/brand/media/visir-2024.webp"
       },
       {
         "publication": "Viðskiptablaðið",
@@ -361,7 +322,8 @@
         "href": "https://vb.is/skodun/steypulaus-taekni-/",
         "type": "article",
         "lang": "is",
-        "year": "2024"
+        "year": "2024",
+        "image": "/brand/media/vb-steypulaus-2024.webp"
       },
       {
         "publication": "Viðskiptablaðið",
@@ -369,7 +331,8 @@
         "href": "https://vb.is/frettir/leviosa-lykur-142-milljona-fjarmognun/",
         "type": "article",
         "lang": "is",
-        "year": "2024"
+        "year": "2024",
+        "image": "/brand/media/vb-fjarmognun-2024.webp"
       },
       {
         "publication": "Viðskiptaráð",
@@ -377,7 +340,8 @@
         "href": "https://www.youtube.com/watch?v=XQQ0BRMXgGU",
         "type": "video",
         "lang": "is",
-        "year": "2024"
+        "year": "2024",
+        "image": "/brand/media/vidskiptarad-2024.webp"
       },
       {
         "publication": "Northstack",
@@ -385,7 +349,8 @@
         "href": "https://www.northstack.is/leviosa-raises-1m-pre-seed-from/",
         "type": "article",
         "lang": "en",
-        "year": "2023"
+        "year": "2023",
+        "image": "/brand/media/northstack-2023.webp"
       },
       {
         "publication": "EU-Startups",
@@ -393,7 +358,8 @@
         "href": "https://www.eu-startups.com/2023/02/10-incredible-icelandic-startups-to-watch-in-2023/",
         "type": "article",
         "lang": "en",
-        "year": "2023"
+        "year": "2023",
+        "image": "/brand/media/eu-startups-2023.webp"
       },
       {
         "publication": "Læknablaðið",
@@ -401,7 +367,8 @@
         "href": "https://www.laeknabladid.is/tolublod/2022/09/nr/8108",
         "type": "article",
         "lang": "is",
-        "year": "2022"
+        "year": "2022",
+        "image": "/brand/media/laeknabladid-2022.webp"
       },
       {
         "publication": "Vísir",
@@ -409,7 +376,8 @@
         "href": "https://www.visir.is/g/20222344776d/laekna-skortur-nu-tima-taekni-eda-fleiri-hendur-",
         "type": "article",
         "lang": "is",
-        "year": "2022"
+        "year": "2022",
+        "image": "/brand/media/visir-2022.webp"
       }
     ]
   }

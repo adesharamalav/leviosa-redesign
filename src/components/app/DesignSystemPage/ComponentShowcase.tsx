@@ -153,8 +153,9 @@ export function FeedbackShowcase() {
         <Scribble colour="cyan">cyan</Scribble>
       </p>
       <p className="text-sm text-ink-muted">
-        <code>&lt;Placeholder&gt;</code> marks unverified or illustrative content wherever it appears. Search the
-        codebase for it before launch.
+        <code>&lt;Placeholder&gt;</code> marks unverified or illustrative content in the code. Visitors never see it:
+        the badges appear only in review mode (add <code>?review</code> to the URL). Search the codebase for it before
+        launch.
       </p>
       <div className="grid gap-4 md:grid-cols-3">
         <FeatureCard icon="calendar" title="FeatureCard" description="Icon, title and description from JSON content." />

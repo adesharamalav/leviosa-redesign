@@ -6,7 +6,7 @@ import { Placeholder } from '@/components/app/shared/Placeholder'
 import { Reveal } from '@/components/app/shared/Reveal'
 import { useLanguage } from '@/context/language/useLanguage'
 
-/** Task-first cards. Each has an id so the utility bar and footer can deep-link (#book, #my-pages). */
+/** Task-first cards. Each has an id so the footer, router card and chat can deep-link (#book, #my-pages). */
 export function PatientTasks() {
   const { t } = useLanguage()
   const tasks = t.patients.tasks

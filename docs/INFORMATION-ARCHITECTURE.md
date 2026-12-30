@@ -6,10 +6,10 @@
 |---|---|---|---|
 | Clinic managers and secretaries | Judge whether Leviosa handles booking, invoicing and insurer claims, and how hard switching would be | **1 (buyers)** | Home → Fyrir hverja (default tab), Skipta um kerfi, Bóka kynningu |
 | Physicians and psychologists | Judge speed, documentation and prescriptions | 2 (influencers) | Home → "Læknar og sálfræðingar" tab, Lausnin |
-| Existing clinic staff | Log in to their clinic | 3 (existing users) | Utility bar → Innskráning starfsfólks (clinic address finder) |
-| Patients | Book, log in to the portal, find invoices | 3 (existing users) | Utility bar → Mínar síður / Bóka tíma, and the `/patients` page |
+| Existing clinic staff | Log in to their clinic | 3 (existing users) | Home router card, footer or chat → Innskráning starfsfólks (clinic address finder) |
+| Patients | Book, log in to the portal, find invoices | 3 (existing users) | "Fyrir sjúklinga" in the header → the `/patients` page (Mínar síður, Bóka tíma), plus the router card and footer |
 
-**Why buyers come first:** the marketing site's job is to win clinics that are choosing a new system now that digital records are mandatory (Dec 2026). Existing users don't need persuading; they need a fast way out of the marketing content. So they get a permanent utility bar and a router card under the hero, and the rest of the page is free to sell.
+**Why buyers come first:** the marketing site's job is to win clinics that are choosing a new system now that digital records are mandatory (Dec 2026). Existing users don't need persuading; they need a fast way out of the marketing content. So they get a router card under the hero, a patients link in the main nav and login links in the footer on every page, and the rest of the page is free to sell.
 
 ## What influences the purchase decision
 
@@ -24,13 +24,12 @@ The page order follows the order of a buyer's questions:
 ## Navigation model
 
 ```
-┌ Utility bar (every page, dark) ─────── Bóka tíma hjá stofu · Mínar síður sjúklinga · Innskráning starfsfólks · IS|EN
-├ Header (buyers) ─ Logo · Lausnin · Fyrir hverja · Skipta um kerfi · Fyrir sjúklinga · Um okkur (/our-story) · [Bóka kynningu]
+┌ Header ─ Logo · Lausnin · Fyrir hverja · Skipta um kerfi · Fyrir sjúklinga · Um okkur (/our-story) · IS|EN · [Bóka kynningu]
 ├ Page content
-└ Footer ─ mission · newsletter · Lausnin | Innskráning | Leviosa | Hafðu samband
+└ Footer ─ mission · partner logos (Stuðningur og samstarf) · newsletter · Lausnin | Innskráning | Leviosa | Hafðu samband
 ```
 
-- **Always one click away:** Bóka kynningu (header), staff login and patient portal (utility bar), language (utility bar).
+- **Always one click away:** Bóka kynningu and the IS|EN toggle in the header (on phones the toggle is in the menu panel). Staff login and the patient portal are in the footer on every page, the router card on the home page and the chat.
 - **Chat assistant** (bottom-right button, every page): for buyers who would rather ask than scroll. It answers common questions from the site's approved content and links to the right section or page (`/#solution`, `/#switching`, `/book-demo` …), so it works as a shortcut into the IA, not a replacement for it.
 - **Staff login** is a dialog rather than a page. Clinic addresses are per-clinic (`clinicname.leviosa.is`), so the dialog asks for the clinic name, remembers it, and redirects.
 
@@ -69,7 +68,7 @@ Route slugs, anchors and other internal identifiers are English. Only the visibl
 ## Why the additional page is `/patients`
 
 - **Most direct fix for a reported problem.** Support gets weekly emails from patients, and the live site has no patient path at all, even though a live portal exists (`portal.leviosa.is`).
-- **It's where three entry points lead.** The utility bar, the home router card and the footer all link here, so the IA doesn't work without it.
+- **It's where three entry points lead.** The header nav ("Fyrir sjúklinga"), the home router card and the footer all link here, so the IA doesn't work without it.
 - **Lower value right now:**
   - A product or role page would largely repeat what the home page's tabs already say.
   - A pricing page would mean inventing numbers.

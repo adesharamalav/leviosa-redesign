@@ -1,19 +1,5 @@
 {
   "skipLink": "Skip to content",
-  "utility": {
-    "label": "Shortcuts for users",
-    "book": "Book with your clinic",
-    "portal": "Patient portal",
-    "staffLogin": "Staff login",
-    "languageLabel": "Language",
-    "languages": {
-      "is": "Íslenska",
-      "en": "English"
-    },
-    "portalUrl": "https://portal.leviosa.is",
-    "portalShort": "Patient portal",
-    "staffLoginShort": "Staff"
-  },
   "nav": {
     "label": "Main navigation",
     "homeLabel": "Leviosa, home",
@@ -42,7 +28,12 @@
     "contact": "Contact",
     "bookDemo": "Book a demo",
     "menu": "Menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "languageLabel": "Language",
+    "languages": {
+      "is": "Íslenska",
+      "en": "English"
+    }
   },
   "login": {
     "title": "Staff login",
@@ -58,7 +49,7 @@
     "patientDivider": "Are you a patient?",
     "patientCta": "Go to the patient page",
     "close": "Close",
-    "prototypeNote": "Prototype: redirects to {url}"
+    "redirectNote": "You'll go to {url}"
   },
   "placeholder": {
     "illustrative": "Illustrative",
@@ -146,8 +137,41 @@
     "contactLabel": "Contact us",
     "email": "info@leviosa.is",
     "copyright": "© 2026 Leviosa ehf.",
-    "prototypeNote": "Prototype. Content marked “Illustrative” or “Needs confirmation” is for illustration only and has not been verified.",
     "mission": "At Leviosa we bring technology and healthcare professionals together. Our mission is to improve documentation and patient care, with tools designed alongside the people who use them.",
+    "partners": {
+      "items": [
+        {
+          "name": "Startup Reykjavík",
+          "logo": "/brand/partners/startup-reykjavik.svg",
+          "width": 92,
+          "height": 42
+        },
+        {
+          "name": "Rannís",
+          "logo": "/brand/partners/rannis.svg",
+          "width": 41,
+          "height": 33
+        },
+        {
+          "name": "Technology Development Fund",
+          "logo": "/brand/partners/technology-development-fund.svg",
+          "width": 53,
+          "height": 42
+        },
+        {
+          "name": "Landspítali",
+          "logo": "/brand/partners/landspitali.svg",
+          "width": 61,
+          "height": 42
+        },
+        {
+          "name": "Heilbrigðisstofnun Suðurlands (HSU)",
+          "logo": "/brand/partners/hsu.svg",
+          "width": 117,
+          "height": 69
+        }
+      ]
+    },
     "newsletter": {
       "title": "Want to be in the loop?",
       "body": "Sign up to our mailing list for news and product updates.",
@@ -173,8 +197,8 @@
     ]
   },
   "notFound": {
-    "title": "This page isn't part of the prototype",
-    "body": "It's in the proposed sitemap but hasn't been built yet.",
+    "title": "Page not found",
+    "body": "This page doesn't exist or isn't ready yet.",
     "home": "Go to the home page"
   },
   "loading": "Loading…"

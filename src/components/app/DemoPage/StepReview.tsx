@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { useLanguage } from '@/context/language/useLanguage'
 import { useDemoRequest } from '@/context/demo-request/useDemoRequest'
+import { isReviewMode } from '@/lib/reviewMode'
 
 interface Option {
   value: string
@@ -83,25 +84,27 @@ export function StepReview() {
         </section>
       ))}
 
-      {/* Prototype-only control so reviewers can see the error state. Clearly marked. */}
-      <div className="rounded-md border border-dashed border-accent bg-placeholder-soft p-4 text-sm">
-        <p className="mb-2 font-semibold text-placeholder uppercase">{d.review.prototypeTitle}</p>
-        <label className="flex cursor-pointer items-start gap-3">
-          <input
-            type="checkbox"
-            checked={state.simulateError}
-            onChange={(event) => setSimulateError(event.target.checked)}
-            className="mt-0.5 size-5 shrink-0 accent-accent"
-            aria-describedby="simulate-hint"
-          />
-          <span>
-            {d.review.simulateError}
-            <span id="simulate-hint" className="block text-ink-muted">
-              {d.review.simulateHint}
+      {/* Review-mode control (`?review`) so assessors can see the error state. Visitors never see it. */}
+      {isReviewMode && (
+        <div className="rounded-md border border-dashed border-accent bg-placeholder-soft p-4 text-sm">
+          <p className="mb-2 font-semibold text-placeholder uppercase">{d.review.prototypeTitle}</p>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              checked={state.simulateError}
+              onChange={(event) => setSimulateError(event.target.checked)}
+              className="mt-0.5 size-5 shrink-0 accent-accent"
+              aria-describedby="simulate-hint"
+            />
+            <span>
+              {d.review.simulateError}
+              <span id="simulate-hint" className="block text-ink-muted">
+                {d.review.simulateHint}
+              </span>
             </span>
-          </span>
-        </label>
-      </div>
+          </label>
+        </div>
+      )}
     </div>
   )
 }

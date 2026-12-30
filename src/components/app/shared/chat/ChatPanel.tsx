@@ -113,14 +113,7 @@ export function ChatPanel() {
           style={{ transformOrigin: 'bottom right' }}
           className="fixed inset-0 z-50 flex flex-col bg-surface-alt outline-none sm:inset-auto sm:right-6 sm:bottom-24 sm:h-[min(560px,calc(100dvh-11rem))] sm:w-[400px] sm:overflow-hidden sm:rounded-xl sm:border sm:border-border sm:shadow-[0_16px_48px_rgba(30,20,60,0.22)]"
         >
-          <header className="surface-dark flex items-center gap-3 bg-primary py-3 pr-2 pl-4 text-white">
-            <img
-              src="/favicon.svg"
-              alt=""
-              width={36}
-              height={36}
-              className="size-9 rounded-full ring-2 ring-white/30"
-            />
+          <header className="surface-dark flex items-center gap-3 bg-primary py-3 pr-2 pl-5 text-white">
             <div className="min-w-0 flex-1">
               <h2 id="chat-title" className="font-sans text-base leading-tight font-medium tracking-normal text-white">
                 {c.header.title}

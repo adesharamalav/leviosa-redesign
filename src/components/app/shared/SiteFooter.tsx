@@ -31,10 +31,30 @@ export function SiteFooter() {
               </Link>
             </div>
           </div>
-          <div className="max-w-[440px] lg:justify-self-end">
-            <h2 className="mb-2 font-serif text-[23px] text-white">{f.newsletter.title}</h2>
-            <p className="mb-6 text-white/90">{f.newsletter.body}</p>
-            <NewsletterForm />
+          <div className="grid content-start gap-10 lg:justify-self-end">
+            {/* The live footer's five logos, as on leviosa.is (no heading), but named: live alt text is "Company 1–5" */}
+            <div>
+              <ul className="flex flex-wrap items-center justify-between gap-x-4 gap-y-5 sm:justify-start sm:gap-x-8 lg:gap-x-10">
+                {f.partners.items.map((partner) => (
+                  <li key={partner.logo}>
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      width={partner.width}
+                      height={partner.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-8 w-auto sm:h-[42px]"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="max-w-[440px]">
+              <h2 className="mb-2 font-serif text-[23px] text-white">{f.newsletter.title}</h2>
+              <p className="mb-6 text-white/90">{f.newsletter.body}</p>
+              <NewsletterForm />
+            </div>
           </div>
         </div>
 
@@ -87,7 +107,6 @@ export function SiteFooter() {
 
         <div className="flex flex-wrap justify-between gap-4 border-t border-white/20 pt-6 text-sm text-white/80">
           <span>{f.copyright}</span>
-          <span className="max-w-[640px]">{f.prototypeNote}</span>
         </div>
       </div>
     </footer>

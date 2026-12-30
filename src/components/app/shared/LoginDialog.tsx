@@ -9,7 +9,6 @@ import { useLoginDialog } from '@/context/login-dialog/useLoginDialog'
 import { cn, format } from '@/lib/utils'
 import { FormField } from './FormField'
 import { MuiScope } from './MuiScope'
-import { Placeholder } from './Placeholder'
 
 const STORAGE_KEY = 'leviosa.clinicSlug'
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/
@@ -128,10 +127,8 @@ export function LoginDialog() {
             <Button type="submit" fullWidth>
               {l.submit}
             </Button>
-            <p className="text-xs text-ink-muted">
-              <Placeholder>{t.common.placeholder.illustrative}</Placeholder>{' '}
-              {format(l.prototypeNote, { url: targetUrl })}
-            </p>
+            {/* Shows where "Continue" goes, so staff can check the address before leaving the site */}
+            {slug && <p className="text-xs text-ink-muted">{format(l.redirectNote, { url: `${slug}.leviosa.is` })}</p>}
           </form>
 
           <div className="my-6 flex items-center gap-3 text-[0.8125rem] text-ink-muted before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">

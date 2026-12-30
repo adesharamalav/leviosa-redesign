@@ -6,6 +6,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { useLanguage } from '@/context/language/useLanguage'
 import { cn } from '@/lib/utils'
 import { tokens } from '@/theme/tokens'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
 
 const linkClass =
@@ -71,7 +72,7 @@ export function SiteHeader() {
         )}
       >
         <div className="container-page flex min-h-20 items-center gap-6">
-          <Logo label={nav.homeLabel} />
+          <Logo label={nav.homeLabel} animated />
 
           <nav aria-label={nav.label} className="ml-auto hidden xl:block">
             <ul className="flex gap-1">
@@ -84,6 +85,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="ml-auto flex items-center gap-2 xl:ml-2">
+            {/* Phones have no room in the bar (logo + CTA + menu fill it), so there the toggle lives in the menu panel */}
+            <span className="hidden h-5 w-px bg-border xl:block" aria-hidden="true" />
+            <LanguageSwitcher className="hidden sm:flex" />
             <Link to="/book-demo" className={buttonVariants({ size: 'md' })}>
               {nav.bookDemo}
               <ArrowRight aria-hidden="true" className="hidden sm:block" />
@@ -119,6 +123,9 @@ export function SiteHeader() {
                     <NavItem {...item} onClick={() => setMenuOpen(false)} />
                   </li>
                 ))}
+                <li className="mt-2 border-t border-border px-4 pt-3 sm:hidden">
+                  <LanguageSwitcher showLabel />
+                </li>
                 <li className="mt-2">
                   <a
                     href={`mailto:${t.common.footer.email}`}

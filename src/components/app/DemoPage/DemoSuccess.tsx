@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { m } from 'framer-motion'
 import { Button, buttonVariants } from '@/components/ui/button'
+import { isReviewMode } from '@/lib/reviewMode'
 import { Placeholder } from '@/components/app/shared/Placeholder'
 import { useLanguage } from '@/context/language/useLanguage'
 import { useDemoRequest } from '@/context/demo-request/useDemoRequest'
@@ -57,12 +58,15 @@ export function DemoSuccess() {
           <dt className="text-ink-muted">{s.reference}</dt>
           <dd className="m-0 font-mono font-semibold">{state.reference}</dd>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-ink-muted">{s.responseTime}</dt>
-          <dd className="m-0">
-            <Placeholder>{s.responseTimePlaceholder}</Placeholder>
-          </dd>
-        </div>
+        {/* No confirmed response time yet, so the row only appears in review mode */}
+        {isReviewMode && (
+          <div className="flex justify-between gap-4">
+            <dt className="text-ink-muted">{s.responseTime}</dt>
+            <dd className="m-0">
+              <Placeholder>{s.responseTimePlaceholder}</Placeholder>
+            </dd>
+          </div>
+        )}
       </dl>
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">

@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { LoginDialogContext } from './LoginDialogContext'
 
 /**
- * Lets any component (utility bar, audience router, footer, patients page) open the staff-login dialog.
+ * Lets any component (audience router, footer, patients page, chat) open the staff-login dialog.
  * Remembers the trigger and returns focus to it on close (WCAG 2.4.3). MUI's own restore can't be
  * relied on: the input's autoFocus runs before MUI records the element to restore.
  */
