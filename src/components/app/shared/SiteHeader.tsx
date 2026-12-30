@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { tokens } from '@/theme/tokens'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
-import { StableCommon } from './Stable'
+import { Stable } from './Stable'
 
 const linkClass =
   'block whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium text-ink no-underline transition-colors hover:bg-primary-soft hover:text-primary 2xl:text-base'
@@ -81,13 +81,13 @@ export function SiteHeader() {
 
           <nav aria-label={nav.label} className="ml-auto hidden xl:block">
             <ul className="flex gap-1">
-              {/* Header labels keep the width of their longest language (<StableCommon>), so switching
+              {/* Header labels keep the width of their longest language (<Stable>), so switching
                   language never slides the toggle out from under the pointer */}
               {nav.items.map((item, index) => (
                 <li key={item.to}>
                   <NavItem
                     to={item.to}
-                    label={<StableCommon center render={(copy) => copy.nav.items[index].label} />}
+                    label={<Stable center render={(copy) => copy.common.nav.items[index].label} />}
                   />
                 </li>
               ))}
@@ -99,7 +99,7 @@ export function SiteHeader() {
             <span className="hidden h-5 w-px bg-border xl:block" aria-hidden="true" />
             <LanguageSwitcher className="hidden sm:flex" />
             <Link to="/book-demo" className={buttonVariants({ size: 'md' })}>
-              <StableCommon center render={(copy) => copy.nav.bookDemo} />
+              <Stable center render={(copy) => copy.common.nav.bookDemo} />
               <ArrowRight aria-hidden="true" className="hidden sm:block" />
             </Link>
             <button
@@ -112,10 +112,10 @@ export function SiteHeader() {
               {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
               {/* Room for both labels too, so opening the menu doesn't move the bar either */}
               <span className="sr-only sm:not-sr-only">
-                <StableCommon
+                <Stable
                   center
-                  render={(copy) => (menuOpen ? copy.nav.closeMenu : copy.nav.menu)}
-                  reserve={(copy) => [copy.nav.menu, copy.nav.closeMenu]}
+                  render={(copy) => (menuOpen ? copy.common.nav.closeMenu : copy.common.nav.menu)}
+                  reserve={(copy) => [copy.common.nav.menu, copy.common.nav.closeMenu]}
                 />
               </span>
             </button>

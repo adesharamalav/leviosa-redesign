@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { content, defaultLocale, loadLocale, type Locale } from '@/data'
+import { content, type Locale } from '@/data'
 import { LanguageContext } from './LanguageContext'
 import { LOCALE_STORAGE_KEY, readStoredLocale } from './storedLocale'
 
@@ -27,40 +27,16 @@ function findReadingAnchor(): ReadingAnchor | null {
  * Holds the active language. Defaults to Icelandic rather than the browser language:
  * many Icelandic users run English-language browsers but expect Icelandic content.
  *
- * English is a separate chunk (data/index.ts). Switching to it waits for that chunk, then
- * switches, so the page never shows a mix; the toggle prefetches it on hover or focus.
- *
- * A switch changes the words, not the layout: header and hero copy keep the size of their
+ * A switch changes the words, not the layout: copy that sets the layout keeps the size of its
  * longest language (shared/Stable.tsx), and the block being read keeps its place on screen.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // main.tsx loads a stored non-default language before the first render. If that failed
-  // (offline), start in Icelandic rather than with missing text.
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    const stored = readStoredLocale()
-    return content[stored] ? stored : defaultLocale
-  })
-  // The last language asked for wins, even if an earlier one finishes loading after it
-  const requested = useRef<Locale>(locale)
+  const [locale, setLocaleState] = useState<Locale>(readStoredLocale)
   const anchor = useRef<ReadingAnchor | null>(null)
 
   const setLocale = useCallback((next: Locale) => {
-    requested.current = next
-    const apply = () => {
-      anchor.current = findReadingAnchor()
-      setLocaleState(next)
-    }
-    if (content[next]) {
-      apply()
-      return
-    }
-    loadLocale(next).then(
-      () => {
-        if (requested.current === next) apply()
-      },
-      // Offline: stay in the current language
-      () => undefined,
-    )
+    anchor.current = findReadingAnchor()
+    setLocaleState(next)
   }, [])
 
   // The other language's text is longer or shorter, so blocks above the reader can change
@@ -84,7 +60,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [locale])
 
-  const value = useMemo(() => ({ locale, setLocale, t: content[locale] ?? content.is }), [locale, setLocale])
+  const value = useMemo(() => ({ locale, setLocale, t: content[locale] }), [locale, setLocale])
 
   return <LanguageContext value={value}>{children}</LanguageContext>
 }

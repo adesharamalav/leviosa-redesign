@@ -5,8 +5,13 @@ import isDemo from './is/demo.json'
 import isChat from './is/chat.json'
 import isStory from './is/story.json'
 import isTeam from './is/team.json'
-// The one English file shipped with the page: header and footer copy, see `commonCopy`
 import enCommon from './en/common.json'
+import enHome from './en/home.json'
+import enPatients from './en/patients.json'
+import enDemo from './en/demo.json'
+import enChat from './en/chat.json'
+import enStory from './en/story.json'
+import enTeam from './en/team.json'
 
 /** Icelandic is the primary language (brief §5); English is secondary. */
 export const locales = ['is', 'en'] as const
@@ -26,29 +31,21 @@ const is = {
 /** The Icelandic JSON is the source of truth for the content shape. */
 export type Content = typeof is
 
-/**
- * Icelandic, the default, ships with the page. English (about 11 KB gzipped) is its own chunk,
- * fetched when someone picks it (or points at the toggle), or before the first render for a
- * returning visitor who chose it (main.tsx).
- */
-export const content: { is: Content } & Partial<Record<Locale, Content>> = { is }
-
-const loaders: Record<Exclude<Locale, 'is'>, () => Promise<{ default: Content }>> = {
-  en: () => import('./en'),
-}
-
-export async function loadLocale(locale: Locale): Promise<Content> {
-  const loaded = content[locale]
-  if (loaded) return loaded
-  const { default: module } = await loaders[locale as Exclude<Locale, 'is'>]()
-  content[locale] = module
-  return module
+// Annotated as Content: the build fails if the English files drift from the Icelandic structure.
+const en: Content = {
+  common: enCommon,
+  home: enHome,
+  patients: enPatients,
+  demo: enDemo,
+  chat: enChat,
+  story: enStory,
+  team: enTeam,
 }
 
 /**
- * Header, footer and shared labels in every language, from the first render. The header lays
- * out each label at the width of its longest language (shared/Stable.tsx), so switching
- * language never moves the toggle or the links next to it, even before English has loaded.
- * About 1.7 KB gzipped; the English chunk shares this file instead of shipping it twice.
+ * Both languages ship with the page (English adds about 10 KB gzipped). The layout needs every
+ * language's text from the first frame: copy that sets the layout is sized to its longest
+ * language (shared/Stable.tsx), so a switch never moves anything, the first one included, and
+ * it's instant.
  */
-export const commonCopy = { is: isCommon, en: enCommon } satisfies Record<Locale, Content['common']>
+export const content: Record<Locale, Content> = { is, en }

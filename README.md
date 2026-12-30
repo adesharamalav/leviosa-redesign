@@ -70,7 +70,7 @@ src/
 │       ├── DemoPage/       DemoForm, DemoStepper, StepClinic, StepNeeds, StepContact, StepReview, DemoSuccess
 │       └── DesignSystemPage/
 ├── context/                Context API: language/, login-dialog/, demo-request/ (reducer + provider + hook), chat/
-├── data/                   all copy as JSON, is/ and en/ (common, home, patients, demo, chat, story, team) + typed index.ts (Icelandic) and en.ts (lazy)
+├── data/                   all copy as JSON, is/ and en/ (common, home, patients, demo, chat, story, team) + typed index.ts (English checked against the Icelandic shape)
 ├── hooks/                  useDocumentTitle, useMediaQuery, usePrefetchRoutes
 ├── pages/                  one file per route (lazy-loaded, except Home)
 ├── lib/                    utils (cn, format, contrastRatio), motion presets, gsapKit (on-demand GSAP), scrollDraw (scribble lines), deferredSections + lazySection, routeLoaders, reviewMode, validation/demoRequest.ts, chat/ (matcher, loaded with the panel)
@@ -141,7 +141,8 @@ public/brand/               everything taken from leviosa.is: logo, hero illustr
   - **Copy that sets the layout keeps the size of its longest language** (`shared/Stable.tsx`): the header labels, every page's hero (headline, intro, buttons), the journey's role filter and tags, and the demo form's intro, choices and buttons. Each language's version is laid out in the same grid cell and only the current one is visible; the others are `visibility: hidden` and aria-hidden, so they aren't read out or found by find-in-page. The menu button also reserves room for "Close menu", so opening the menu doesn't move the bar either.
   - **The block being read stays where it is.** Lower down, paragraphs still rewrap; before the new text is painted, the page scrolls by however far the first block below the header moved (`LanguageProvider`), so the reader keeps their place in every browser, not only those with native scroll anchoring.
   - **Nothing replays.** Lists that were keyed by their text (the FAQ, key features, story steps, scene rows) were rebuilt on a switch, which replayed their entrance animation and closed an open FAQ answer. They're keyed by position now, and the journey hooks swap only their words, so their scribble isn't drawn in again.
-  - *Trade-off:* the shorter language gets a little extra space where the longer one needs it, for example under a hero intro that is a line shorter in English.
+  - *Trade-off:* the shorter language gets a little extra space where the longer one needs it, for example a line of space under the English hero headline, which is a line shorter than the Icelandic one.
+  - *Trade-off:* English ships with the page again (about 10 KB gzipped, decision 5). With English fetched on demand, the hidden copies didn't exist until the first switch, so that switch still nudged anything longer in English: the patients page's login button grew 42 px, and the demo form's choices rewrapped.
 - **Demo flow state:** a reducer in `context/demo-request/`, scoped to that page and saved as a draft in `sessionStorage`. Validation is pure and language-agnostic (`lib/validation/demoRequest.ts` returns error codes, and the UI translates them).
 - *Trade-off:* language is held in app state, not in the URL (`/en/…`). That's simpler, but worse for SEO and hreflang. See Limitations.
 
@@ -153,7 +154,7 @@ public/brand/               everything taken from leviosa.is: logo, hero illustr
   - the page has to jump: an anchor link (`/#solution`), a reload or back/forward, where the browser restores the scroll position. Then everything renders at once and the scroll waits for it, so anchors land exactly under the header and a reload returns to the same spot.
   - A section whose chunk fails is left out instead of taking the page down.
   - *Trade-off:* not `content-visibility: auto`. It would skip rendering without any JavaScript, but the press section's pinned scroll and the journey line measure the page, and skipped sections have estimated heights.
-- Copy: Icelandic, the default, ships with the page. English is its own chunk (10 KB gzipped), fetched when someone hovers, focuses or picks EN; a returning visitor who chose English gets it before the first render, so the page never flashes Icelandic. The chat's keyword matcher, which needs both languages, loads with the chat panel.
+- Copy: both languages ship with the page. English was briefly its own 10 KB chunk, fetched when someone pointed at EN, but the stable layout (decision 4) needs both languages' text from the first frame, otherwise the first switch still nudges whatever is longer in English. Switching is now instant, and a returning English visitor gets English in the first render. The chat's keyword matcher loads with the chat panel.
 - MUI and Emotion load only with the dialog or FAQ (`MuiScope.tsx`), which saves about 36 KB gzipped.
 - Framer Motion features load asynchronously (`LazyMotion` + `lib/motionFeatures.ts`), saving about 27 KB.
 - Apart from the header logo (a native SVG path morph, see decision 1), the journey's stroke drawing and the scribble lines' mask, only opacity and transform are animated, and `prefers-reduced-motion` is respected.
@@ -166,7 +167,7 @@ public/brand/               everything taken from leviosa.is: logo, hero illustr
   - *Trade-off:* pinning can feel like losing control of the scroll, so it's kept to this one short run (about 1,300 px at 1300 px wide). Phones keep the native swipe list.
 - Press photos: the article photos and the founders photo are the live ones, served as lazy-loaded WebPs: about 110 KB for all eight press photos instead of ~1 MB of PNGs, and 81 KB for the founders instead of a 477 KB PNG.
 - The header uses a solid background instead of backdrop blur.
-- Result: the initial JS went from 196 KB to 127 KB gzipped, grew to 153 KB as copy and sections were added (all copy ships as JSON, and the animated logo has 3 KB of path data), and is 132 KB after deferring the sections below the fold, the English copy and the chat matcher. The chat panel, the journey scenes, the role screens, GSAP, MUI and each page's components load separately.
+- Result: the initial JS went from 196 KB to 127 KB gzipped, grew to 153 KB as copy and sections were added (all copy ships as JSON, and the animated logo has 3 KB of path data), fell to 132 KB after deferring the sections below the fold, the English copy and the chat matcher, and is 145 KB with English back in the page for the stable language switch. The chat panel, the journey scenes, the role screens, GSAP, MUI and each page's components load separately.
 - *Trade-off:* the first click on "Innskráning starfsfólks" may wait briefly for the dialog chunk. It's prefetched when the browser is idle.
 
 ## 3. Where AI contributed

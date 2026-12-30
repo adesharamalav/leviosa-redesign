@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { loadLocale, locales } from '@/data'
+import { locales } from '@/data'
 import { useLanguage } from '@/context/language/useLanguage'
 import { cn } from '@/lib/utils'
 
@@ -25,9 +25,6 @@ export function LanguageSwitcher({ className, showLabel = false }: { className?:
           aria-pressed={locale === code}
           aria-label={t.common.nav.languages[code]}
           onClick={() => setLocale(code)}
-          // Fetch the other language's copy on intent, so the switch is instant
-          onPointerEnter={() => void loadLocale(code).catch(() => undefined)}
-          onFocus={() => void loadLocale(code).catch(() => undefined)}
           className={cn(
             'min-h-9 min-w-9 rounded-full px-2 text-sm font-medium uppercase transition-colors hover:bg-primary-soft hover:text-primary',
             locale === code ? 'text-primary underline decoration-2 underline-offset-4' : 'text-ink-muted',
