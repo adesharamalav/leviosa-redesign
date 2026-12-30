@@ -4,8 +4,8 @@ import type { ScrollTrigger as ScrollTriggerPlugin } from 'gsap/ScrollTrigger'
 
 /**
  * GSAP, loaded on demand.
- * GSAP core + ScrollTrigger add roughly 45 KB gzipped, and only the home page's
- * workflow journey uses them. So they are fetched in their own chunk when that section comes
+ * GSAP core + ScrollTrigger add roughly 45 KB gzipped, and only two home-page sections
+ * use them (the workflow journey and the press list). So they're fetched in their own chunk when one comes
  * close to the viewport, and never for visitors who ask for reduced motion: their content is
  * already rendered in its final state, so nothing is missing without GSAP.
  */
@@ -69,17 +69,17 @@ export function useGsapKit() {
 }
 
 /**
- * Runs GSAP code scoped to `scope` once the kit is available, inside a gsap.context so every
+ * Runs GSAP code scoped to `scope` once `kit` is available, inside a gsap.context so every
  * tween and ScrollTrigger it creates is reverted on unmount (what @gsap/react's
  * useGSAP does, without importing GSAP into the main bundle). `setup` may return its own cleanup,
  * which gsap.context calls on revert. `rerunKey` re-runs everything when it changes.
  */
-export function useGsapEffect<T extends Element>(
+export function useGsapContext<T extends Element>(
+  kit: GsapKit | null,
   scope: RefObject<T | null>,
   setup: (kit: GsapKit, element: T) => void | (() => void),
   rerunKey: string | number = '',
 ) {
-  const kit = useGsapKit()
   const setupRef = useRef(setup)
 
   useLayoutEffect(() => {
@@ -93,6 +93,15 @@ export function useGsapEffect<T extends Element>(
     const context = kit.gsap.context(() => setupRef.current(kit, element), element)
     return () => context.revert()
   }, [kit, scope, rerunKey])
+}
+
+/** useGsapContext with the kit from the nearest GsapKitContext provider. */
+export function useGsapEffect<T extends Element>(
+  scope: RefObject<T | null>,
+  setup: (kit: GsapKit, element: T) => void | (() => void),
+  rerunKey: string | number = '',
+) {
+  useGsapContext(useGsapKit(), scope, setup, rerunKey)
 }
 
 /** A timeline that plays once when `scope` scrolls into view. Build it with "from" tweens: the DOM is the final state. */

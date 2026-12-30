@@ -124,7 +124,12 @@ public/brand/               everything taken from leviosa.is: logo, hero illustr
 - Framer Motion features load asynchronously (`LazyMotion` + `lib/motionFeatures.ts`), saving about 27 KB.
 - Apart from the header logo (a native SVG path morph, see decision 1) and the journey's stroke drawing, only opacity and transform are animated, and `prefers-reduced-motion` is respected.
 - GSAP and ScrollTrigger (45 KB gzipped) are fetched only when the workflow journey is about a screen away, and never for reduced motion, where every scene is simply shown finished (`lib/gsapKit.ts`). The nine scenes are their own 6.5 KB chunk. Every scene's markup is its final frame, and GSAP only animates *from* an earlier state, so a failed or skipped load leaves complete content.
-- The press carousel is native CSS scroll-snap (no Swiper). Its article photos and the founders photo are the live ones, served as lazy-loaded WebPs: about 110 KB for all eight press photos instead of ~1 MB of PNGs, and 81 KB for the founders instead of a 477 KB PNG.
+- The press carousel is native CSS scroll-snap (no Swiper) on phones, and for reduced motion.
+- On wide screens with GSAP, the press section is the one place where the page holds still (`MediaPublications.tsx`). When it reaches the middle of the screen it's pinned, and scrolling moves the articles sideways (one scrolled pixel per pixel, with a progress bar). After the last article the page scrolls on, and scrolling up reverses it.
+  - **Short screens:** under 860 px tall, only the cards are held, so the heading never sits under the sticky header.
+  - **Without a mouse wheel:** prev/next scroll the page to the matching spot, and tabbing to an off-screen article scrolls it into view.
+  - *Trade-off:* pinning can feel like losing control of the scroll, so it's kept to this one short run (about 1,300 px at 1300 px wide). Phones keep the native swipe list.
+- Press photos: the article photos and the founders photo are the live ones, served as lazy-loaded WebPs: about 110 KB for all eight press photos instead of ~1 MB of PNGs, and 81 KB for the founders instead of a 477 KB PNG.
 - The header uses a solid background instead of backdrop blur.
 - Result: the initial JS went from 196 KB to 127 KB gzipped (147 KB now, after adding the chat button and matcher, the bilingual chat, story, team, footer and workflow-journey copy, which ships as JSON in the main bundle, and the animated logo's 3 KB of path data; the chat panel, the journey scenes, GSAP and each page's components load separately).
 - *Trade-off:* the first click on "Innskráning starfsfólks" may wait briefly for the dialog chunk. It's prefetched when the browser is idle.
