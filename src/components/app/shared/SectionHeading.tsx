@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
-import { Scribble, type ScribbleColour } from './Scribble'
+import { Scribble, type ScribbleColour, type ScribbleLine } from './Scribble'
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -15,6 +15,8 @@ interface SectionHeadingProps {
   titleHighlight?: string
   title?: string
   highlightColour?: ScribbleColour
+  /** The hand-written line over the highlight (defaults by colour) */
+  highlightLine?: ScribbleLine
   description?: string
   eyebrow?: string
   align?: 'center' | 'left'
@@ -28,6 +30,7 @@ export function SectionHeading({
   titleHighlight,
   title,
   highlightColour = 'mint',
+  highlightLine,
   description,
   eyebrow,
   align = 'center',
@@ -40,7 +43,11 @@ export function SectionHeading({
         {title ?? (
           <>
             {titleStart}
-            {titleHighlight && <Scribble colour={highlightColour}>{titleHighlight}</Scribble>}
+            {titleHighlight && (
+              <Scribble colour={highlightColour} line={highlightLine}>
+                {titleHighlight}
+              </Scribble>
+            )}
           </>
         )}
       </h2>

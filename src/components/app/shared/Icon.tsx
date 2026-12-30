@@ -1,9 +1,12 @@
 import {
   Building2,
   CalendarDays,
+  CalendarPlus,
+  CalendarX2,
   ChartLine,
   ClipboardList,
   Clock,
+  FilePenLine,
   FileText,
   Info,
   KeyRound,
@@ -24,6 +27,8 @@ import {
 const icons: Record<string, LucideIcon> = {
   building: Building2,
   calendar: CalendarDays,
+  calendarPlus: CalendarPlus,
+  calendarX: CalendarX2,
   chart: ChartLine,
   clipboard: ClipboardList,
   clock: Clock,
@@ -36,6 +41,7 @@ const icons: Record<string, LucideIcon> = {
   pill: Pill,
   receipt: ReceiptText,
   shield: ShieldCheck,
+  signature: FilePenLine,
   tablet: TabletSmartphone,
   user: UserRound,
 }

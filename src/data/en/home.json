@@ -62,7 +62,6 @@
     ]
   },
   "roles": {
-    "eyebrow": "For everyone at the clinic",
     "title": "One system, shaped around each role",
     "description": "Reception, clinicians and managers work in the same system, each with their own view.",
     "tabsLabel": "Roles",
@@ -72,90 +71,109 @@
         "label": "Managers and reception",
         "features": [
           {
+            "id": "calendar",
             "icon": "calendar",
             "title": "Calendar and booking",
             "description": "An overview of every practitioner, online patient booking and automatic reminders."
           },
           {
+            "id": "invoicing",
             "icon": "receipt",
             "title": "Invoicing",
             "description": "Invoices straight from the visit. Patients see them in the patient portal."
           },
           {
+            "id": "claims",
             "icon": "shield",
             "title": "Electronic health insurer claims",
             "description": "Claims to Sjúkratryggingar Íslands sent electronically from the system."
           },
           {
+            "id": "checkin",
             "icon": "tablet",
             "title": "Reception check-in",
             "description": "Patients check themselves in on a kiosk at reception."
           },
           {
+            "id": "automation",
             "icon": "clock",
             "title": "Automation",
             "description": "Reminders, prescription renewals and follow-ups without manual work."
           },
           {
+            "id": "overview",
             "icon": "chart",
             "title": "Manager overview",
             "description": "An overview of clinic activity.",
             "placeholder": "Confirm scope"
           }
-        ]
+        ],
+        "journeyRole": "reception",
+        "journeyLink": "Follow reception through one visit"
       },
       {
         "id": "clinicians",
         "label": "Doctors and psychologists",
         "features": [
           {
+            "id": "notes",
             "icon": "file",
             "title": "Clinical notes with templates",
             "description": "Templates and smart features that shorten documentation."
           },
           {
+            "id": "orders",
             "icon": "pill",
             "title": "Prescriptions and requests",
             "description": "Electronic prescriptions, lab and radiology requests."
           },
           {
+            "id": "shortcuts",
             "icon": "keyboard",
             "title": "Keyboard shortcuts",
             "description": "Fewer clicks and less mouse work.",
             "placeholder": "Confirm shortcuts"
           },
           {
+            "id": "questionnaires",
             "icon": "clipboard",
             "title": "Pre-visit questionnaires",
             "description": "The patient's answers are waiting in the record when the visit starts."
           },
           {
+            "id": "messages",
             "icon": "messages",
             "title": "Messaging other professionals",
             "description": "Communicate with other healthcare professionals from the system."
           },
           {
+            "id": "focus",
             "icon": "layout",
             "title": "Distraction-free interface",
             "description": "Only what you need during the consultation."
           }
-        ]
+        ],
+        "journeyRole": "clinician",
+        "journeyLink": "Follow the clinician through one visit"
       },
       {
         "id": "patients",
         "label": "Patients",
         "features": [
           {
+            "id": "booking",
             "icon": "calendar",
             "title": "Online booking",
             "description": "At clinics that offer online booking through Leviosa."
           },
           {
+            "id": "portal",
             "icon": "user",
             "title": "Patient portal",
             "description": "Appointments, messages, invoices, documents and e-signatures."
           },
           {
+            "id": "eid",
             "icon": "key",
             "title": "Electronic ID",
             "description": "Log in with Icelandic electronic ID."
@@ -164,9 +182,29 @@
         "cta": {
           "label": "More for patients",
           "to": "/patients"
-        }
+        },
+        "journeyRole": "patient",
+        "journeyLink": "Follow the patient through one visit"
       }
-    ]
+    ],
+    "screens": {
+      "front": {
+        "title": "Front desk",
+        "today": "Today",
+        "practitioners": ["Ari", "Sóley", "Kári"],
+        "bookedOnline": "Booked online",
+        "reminderSent": "Reminder sent",
+        "overview": "This week"
+      },
+      "consult": {
+        "title": "Consultation",
+        "shortcuts": "Shortcuts"
+      },
+      "portal": {
+        "title": "Patient portal",
+        "eid": "Signed in with electronic ID"
+      }
+    }
   },
   "journey": {
     "titleStart": "One visit, from booking to ",
@@ -184,7 +222,6 @@
       "patient": "Patients"
     },
     "rolesLabel": "For",
-    "railLabel": "Steps of the visit",
     "loop": {
       "text": "And the next visit starts with booking again.",
       "link": "Back to the start"
@@ -374,28 +411,59 @@
     }
   },
   "integrations": {
-    "eyebrow": "Integrations",
     "title": "Connected to the Icelandic health system",
-    "description": "The system talks to the public services your clinic uses every day.",
+    "description": "Claims, patient details, logins and prescriptions go straight between the clinic and the public services, so nothing is typed twice.",
+    "columns": {
+      "clinic": "At the clinic",
+      "service": "Public service"
+    },
+    "hub": "Leviosa",
+    "sends": "Sends",
+    "returns": "Returns",
     "items": [
       {
-        "title": "Sjúkratryggingar Íslands",
-        "description": "Icelandic Health Insurance: electronic claims"
+        "id": "si",
+        "role": "Reception",
+        "action": "Finishes the invoice",
+        "out": "Claim",
+        "back": "",
+        "name": "Sjúkratryggingar Íslands",
+        "description": "Icelandic Health Insurance. Claims are sent electronically, straight from the system."
       },
       {
-        "title": "Þjóðskrá",
-        "description": "National Registry: patient details"
+        "id": "registry",
+        "role": "Reception",
+        "action": "Enters the patient's kennitala",
+        "out": "Kennitala",
+        "back": "Patient details",
+        "name": "Þjóðskrá",
+        "description": "National Registry. Patient details come from the registry, so reception doesn't retype them."
       },
       {
-        "title": "Rafræn skilríki",
-        "description": "Electronic ID for staff and patients"
+        "id": "eid",
+        "role": "Staff and patients",
+        "action": "Log in",
+        "out": "Login",
+        "back": "Identity confirmed",
+        "name": "Rafræn skilríki",
+        "description": "Electronic ID. Staff and patients log in with Icelandic electronic ID."
       },
       {
-        "title": "National health services",
-        "description": "Prescriptions and requests",
+        "id": "health",
+        "role": "Clinician",
+        "action": "Prescribes or orders a test",
+        "out": "Prescription or request",
+        "back": "",
+        "name": "National health services",
+        "description": "Electronic prescriptions, and lab and radiology requests.",
         "placeholder": "Name systems"
       }
-    ]
+    ],
+    "more": {
+      "text": "Need a connection that isn't listed?",
+      "link": "Ask us in a demo",
+      "to": "/book-demo"
+    }
   },
   "cta": {
     "titleStart": "Ready to improve your ",

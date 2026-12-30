@@ -42,13 +42,19 @@ export function SplitText({ children, as: Tag = 'p', className, stagger = 0.06 }
   )
 }
 
-/** Renders each word in a clipping mask so it can rise into view; spaces stay ordinary text. */
+/**
+ * Renders each word in a clipping mask so it can rise into view; spaces stay ordinary text.
+ * `overflow: clip`, not hidden: a hidden inline-block takes its bottom edge as its baseline, so
+ * the masks had to align to the line's bottom, and anything taller in the line (the heading
+ * Scribble reserves room under its pill) pushed the other words down. A clipped one keeps the
+ * text's baseline. Browsers without `clip` (Safari before 16) just don't mask the rise.
+ */
 export function Words({ text }: { text: string }) {
   return text.split(/(\s+)/).map((token, index) =>
     token === '' || /^\s+$/.test(token) ? (
       token
     ) : (
-      <span key={index} className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
+      <span key={index} className="-mb-[0.15em] inline-block overflow-clip pb-[0.15em] align-baseline">
         <span data-split-word className="inline-block">
           {token}
         </span>

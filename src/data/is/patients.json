@@ -3,40 +3,74 @@
     "title": "Fyrir sjúklinga | Leviosa"
   },
   "hero": {
-    "eyebrow": "Fyrir sjúklinga",
-    "title": "Bóka tíma, skilaboð og reikningar",
-    "lede": "Margar einkareknar stofur nota Leviosa. Hér finnur þú réttu leiðina, hvort sem þú ætlar að bóka tíma eða skrá þig inn á Mínar síður."
+    "title": "Stofan þín notar Leviosa",
+    "lede": "Á Mínum síðum sérðu tímana þína, skilaboð, reikninga og skjöl. Tímabókanir og spurningar um heilsu fara til stofunnar.",
+    "cta": "Skrá inn á Mínar síður",
+    "href": "https://portal.leviosa.is",
+    "ctaNote": "Þú ferð á portal.leviosa.is og skráir þig inn með rafrænum skilríkjum. Ekkert lykilorð.",
+    "secondary": "Bóka, breyta eða afbóka tíma"
   },
-  "tasks": {
-    "label": "Hvað viltu gera?",
-    "items": [
-      {
-        "id": "book",
-        "icon": "calendar",
-        "title": "Bóka tíma",
-        "description": "Tímabókun fer fram hjá stofunni þinni. Ef stofan býður netbókun finnur þú hnapp á vefsíðu hennar.",
-        "steps": ["Farðu á vefsíðu stofunnar", "Veldu „Bóka tíma“", "Staðfestu með rafrænum skilríkjum"],
-        "placeholder": "Staðfesta skref"
-      },
-      {
-        "id": "my-pages",
-        "icon": "user",
-        "title": "Mínar síður sjúklinga",
-        "description": "Tímar, skilaboð, reikningar, skjöl og rafrænar undirskriftir. Þú skráir þig inn með rafrænum skilríkjum.",
-        "cta": "Skrá inn á Mínar síður",
-        "href": "https://portal.leviosa.is"
-      },
-      {
-        "id": "check-in",
-        "icon": "tablet",
-        "title": "Mæta á stofuna",
-        "description": "Á sumum stofum skráir þú komu þína sjálf/ur á skjá í móttökunni. Starfsfólk móttöku aðstoðar ef þarf."
-      }
-    ]
-  },
-  "notice": {
-    "title": "Leviosa er hugbúnaðurinn sem stofan þín notar",
-    "body": "Við getum ekki bókað, breytt eða afbókað tíma fyrir þig. Hafðu samband beint við stofuna þína vegna tíma, lyfseðla eða spurninga um heilsu."
+  "where": {
+    "title": "Hvert á ég að snúa mér?",
+    "description": "Leviosa er hugbúnaðurinn sem stofan þín notar. Sumt gerir þú sjálf/ur á Mínum síðum, annað fer í gegnum stofuna.",
+    "portal": {
+      "title": "Á Mínum síðum",
+      "who": "Þú gerir þetta sjálf/ur, hvenær sem er.",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Sjá tímana þína"
+        },
+        {
+          "icon": "messages",
+          "title": "Lesa skilaboð frá stofunni"
+        },
+        {
+          "icon": "receipt",
+          "title": "Sjá reikninga"
+        },
+        {
+          "icon": "signature",
+          "title": "Lesa skjöl og undirrita rafrænt"
+        }
+      ],
+      "cta": "Skrá inn á Mínar síður",
+      "note": "Mínar síður eru í boði ef stofan þín notar þær."
+    },
+    "clinic": {
+      "title": "Hjá stofunni þinni",
+      "who": "Á vefsíðu stofunnar eða með því að hafa samband við hana.",
+      "items": [
+        {
+          "icon": "calendarPlus",
+          "title": "Bóka tíma",
+          "description": "Ef stofan býður netbókun er hnappur á vefsíðu hennar. Þú staðfestir með rafrænum skilríkjum.",
+          "placeholder": "Staðfesta skref"
+        },
+        {
+          "icon": "calendarX",
+          "title": "Breyta eða afbóka tíma",
+          "description": "Hafðu samband við stofuna. Hún sér um alla tíma."
+        },
+        {
+          "icon": "pill",
+          "title": "Lyfseðlar og spurningar um heilsu",
+          "description": "Starfsfólk stofunnar svarar þeim."
+        },
+        {
+          "icon": "tablet",
+          "title": "Mæta á stofuna",
+          "description": "Á sumum stofum skráir þú komu þína sjálf/ur á skjá í móttökunni."
+        }
+      ],
+      "note": "Leviosa getur ekki bókað, breytt eða afbókað tíma fyrir þig."
+    },
+    "leviosa": {
+      "title": "Virka Mínar síður ekki?",
+      "text": "Sendu okkur póst á",
+      "email": "info@leviosa.is",
+      "privacy": "Ekki senda heilsufarsupplýsingar í pósti."
+    }
   },
   "faq": {
     "title": "Algengar spurningar",
@@ -62,13 +96,8 @@
         "q": "Hvar sé ég reikninga og skjöl?",
         "a": "Á Mínum síðum, ef stofan þín notar þær. Þar finnur þú líka skilaboð frá stofunni og skjöl til undirritunar."
       }
-    ]
-  },
-  "help": {
-    "title": "Fannstu ekki það sem þú leitaðir að?",
-    "body": "Spurningar um tíma eða heilsu fara til stofunnar þinnar. Ef eitthvað virkar ekki á Mínum síðum getur þú sent okkur póst.",
-    "email": "info@leviosa.is",
-    "staffPrompt": "Ertu starfsmaður stofu?",
+    ],
+    "staffPrompt": "Starfar þú á stofu?",
     "staffCta": "Innskráning starfsfólks"
   }
 }

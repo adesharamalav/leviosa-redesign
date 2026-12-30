@@ -4,15 +4,17 @@ import { Layout } from '@/components/app/shared/Layout'
 import { ChatProvider } from '@/context/chat/ChatProvider'
 import { LanguageProvider } from '@/context/language/LanguageProvider'
 import { LoginDialogProvider } from '@/context/login-dialog/LoginDialogProvider'
+import { routeLoaders } from '@/lib/routeLoaders'
 import HomePage from '@/pages/HomePage'
 
 // Home ships in the main bundle (most visitors land there). Other routes are split
-// into separate chunks so the first load stays small on slow clinic networks.
-const PatientsPage = lazy(() => import('@/pages/PatientsPage'))
-const DemoRequestPage = lazy(() => import('@/pages/DemoRequestPage'))
-const DesignSystemPage = lazy(() => import('@/pages/DesignSystemPage'))
-const OurStoryPage = lazy(() => import('@/pages/OurStoryPage'))
-const TeamPage = lazy(() => import('@/pages/TeamPage'))
+// into separate chunks so the first load stays small on slow clinic networks, and are
+// prefetched when a link to them is pointed at, focused or touched (lib/routeLoaders.ts).
+const PatientsPage = lazy(routeLoaders['/patients'])
+const DemoRequestPage = lazy(routeLoaders['/book-demo'])
+const DesignSystemPage = lazy(routeLoaders['/design-system'])
+const OurStoryPage = lazy(routeLoaders['/our-story'])
+const TeamPage = lazy(routeLoaders['/team'])
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 export default function App() {

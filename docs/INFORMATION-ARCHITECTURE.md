@@ -48,12 +48,12 @@ The page order follows the order of a buyer's questions:
 │   ├── /solution/patient-portal   ◻ Patient portal
 │   ├── /solution/check-in         ◻ Check-in kiosk
 │   └── /solution/integrations     ◻ Integrations           (home #integrations for now)
-├── /roles                         ◻ Roles                  (home #roles tabs for now)
+├── /roles                         ◻ Roles                  (home #roles section for now)
 │   ├── /managers  /reception  /physicians  /psychologists
 ├── /switching                     ◻ Switching & onboarding (home #switching for now)
 ├── /pricing                       ◻ Pricing & plans        (needs business input)
 ├── /security                      ◻ Security & privacy     (only verified certifications)
-├── /patients                      ✅ For patients: booking, portal, FAQ
+├── /patients                      ✅ For patients: portal login, who to ask, FAQ
 ├── /book-demo                     ✅ Request a demo (multi-step)
 ├── /our-story                     ✅ Our story (copied from leviosa.is/story, which is /story on the live site)
 ├── /team                          ✅ The team (copied from leviosa.is/team)
@@ -74,5 +74,5 @@ Route slugs, anchors and other internal identifiers are English. Only the visibl
 - **Most direct fix for a reported problem.** Support gets weekly emails from patients, and the live site has no patient path at all, even though a live portal exists (`portal.leviosa.is`).
 - **It's where three entry points lead.** The header nav ("Fyrir sjúklinga"), the home router card and the footer all link here, so the IA doesn't work without it.
 - **Lower value right now:**
-  - A product or role page would largely repeat what the home page's tabs already say.
+  - A product or role page would largely repeat what the home page's roles section already says.
   - A pricing page would mean inventing numbers.

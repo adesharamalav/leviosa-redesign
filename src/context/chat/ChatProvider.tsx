@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { content } from '@/data'
-import { buildKeywordIndex, matchIntent } from '@/lib/chat/matchIntent'
+import { loadChatMatcher } from '@/lib/chat/loadChatMatcher'
 import type { ChatMessage } from '@/types/chat'
 import { ChatContext } from './ChatContext'
 
@@ -8,8 +8,6 @@ const STORAGE_KEY = 'leviosa.chat'
 const REPLY_DELAY_MS = 600
 const MAX_LENGTH = 300
 
-// Built once: keywords from both languages, merged per intent.
-const keywordIndex = buildKeywordIndex(content.is.chat.intents, content.en.chat.intents)
 const knownIntents = new Set(content.is.chat.intents.map((intent) => intent.id))
 
 let counter = 0
@@ -58,7 +56,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     (text: string) => {
       const question = text.trim().slice(0, MAX_LENGTH)
       if (!question) return
-      reply(question, matchIntent(question, keywordIndex) ?? 'fallback')
+      // The matcher is a separate chunk, normally already fetched with the panel
+      void loadChatMatcher()
+        .then(
+          ({ matchQuestion }) => matchQuestion(question) ?? 'fallback',
+          () => 'fallback',
+        )
+        .then((intent) => reply(question, intent))
     },
     [reply],
   )

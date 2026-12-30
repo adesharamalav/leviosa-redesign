@@ -5,13 +5,6 @@ import isDemo from './is/demo.json'
 import isChat from './is/chat.json'
 import isStory from './is/story.json'
 import isTeam from './is/team.json'
-import enCommon from './en/common.json'
-import enHome from './en/home.json'
-import enPatients from './en/patients.json'
-import enDemo from './en/demo.json'
-import enChat from './en/chat.json'
-import enStory from './en/story.json'
-import enTeam from './en/team.json'
 
 /** Icelandic is the primary language (brief §5); English is secondary. */
 export const locales = ['is', 'en'] as const
@@ -31,15 +24,21 @@ const is = {
 /** The Icelandic JSON is the source of truth for the content shape. */
 export type Content = typeof is
 
-// Annotating `en` as Content makes the build fail if the English files drift from the Icelandic structure.
-const en: Content = {
-  common: enCommon,
-  home: enHome,
-  patients: enPatients,
-  demo: enDemo,
-  chat: enChat,
-  story: enStory,
-  team: enTeam,
+/**
+ * Icelandic, the default, ships with the page. English (about 11 KB gzipped) is its own chunk,
+ * fetched when someone picks it (or points at the toggle), or before the first render for a
+ * returning visitor who chose it (main.tsx).
+ */
+export const content: { is: Content } & Partial<Record<Locale, Content>> = { is }
+
+const loaders: Record<Exclude<Locale, 'is'>, () => Promise<{ default: Content }>> = {
+  en: () => import('./en'),
 }
 
-export const content: Record<Locale, Content> = { is, en }
+export async function loadLocale(locale: Locale): Promise<Content> {
+  const loaded = content[locale]
+  if (loaded) return loaded
+  const { default: module } = await loaders[locale as Exclude<Locale, 'is'>]()
+  content[locale] = module
+  return module
+}

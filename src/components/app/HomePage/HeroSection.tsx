@@ -9,7 +9,11 @@ import { HeroIllustration } from './HeroIllustration'
 
 /**
  * Same composition as the live hero: big purple Le Monde headline with the scribble,
- * lead text, pill buttons, and product cards on a lavender block that runs to the right edge.
+ * lead text, pill buttons, and product cards on a lavender block that runs to the right edge
+ * (drawn by HeroIllustration, so its edge keeps the live position relative to the cards).
+ * Proportions are reworked for wide screens: a 1440px canvas (shared with the header), a fluid
+ * headline that sets in three lines, the illustration sized to the screen height, and the whole
+ * hero, proof points included, fitting the first screen on laptops and desktops.
  * Changes: Icelandic positioning line, booking as the single primary action, the video as a
  * link (not an autoplaying full-screen video: old PCs and slow networks), and product cards
  * built in HTML so they're crisp, translatable and tiny.
@@ -19,22 +23,23 @@ export function HeroSection() {
   const hero = t.home.hero
 
   return (
-    <section aria-labelledby="hero-title" className="relative pt-8 pb-20 sm:pt-12 lg:pb-28">
-      {/* Lavender block behind the right half, extending up behind the transparent header (as on leviosa.is) */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-20 right-0 bottom-0 left-[58%] hidden rounded-bl-lg bg-lavender lg:block"
-      />
-
-      <div className="container-page relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
+    <section aria-labelledby="hero-title" className="relative isolate overflow-x-clip">
+      <div className="container-wide grid items-center gap-12 pt-6 pb-20 sm:pt-10 lg:min-h-[min(calc(100svh-5.5rem),60rem)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12 lg:py-10 xl:gap-20">
         <m.div variants={staggerChildren(0.08)} initial="hidden" animate="show">
-          <m.h1 variants={fadeUp} id="hero-title" className="text-[42px] sm:text-6xl lg:text-[70px]">
+          <m.h1
+            variants={fadeUp}
+            id="hero-title"
+            className="text-[clamp(2.75rem,1.4rem+3.6vw,5rem)] leading-[1.04] tracking-[-0.01em]"
+          >
             {hero.titleStart}
-            <Scribble colour="mint" squiggle>
+            <Scribble colour="mint" line="cross">
               {hero.titleHighlight}
             </Scribble>
           </m.h1>
-          <m.p variants={fadeUp} className="mt-8 max-w-[34ch] text-lg leading-[1.45] sm:text-[21px]">
+          <m.p
+            variants={fadeUp}
+            className="mt-7 max-w-[40ch] text-lg leading-[1.5] text-pretty sm:text-xl lg:mt-8 xl:text-[22px]"
+          >
             {hero.lede}
           </m.p>
           <m.div variants={fadeUp} className="mt-10 flex flex-wrap gap-3">
@@ -51,7 +56,11 @@ export function HeroSection() {
               <span className="sr-only">({hero.videoNote})</span>
             </a>
           </m.div>
-          <m.ul variants={fadeUp} className="mt-10 grid gap-2.5 text-[15px]">
+          {/* Proof points, set apart from the actions by a hairline */}
+          <m.ul
+            variants={fadeUp}
+            className="mt-10 grid max-w-[560px] gap-3 border-t border-border pt-7 text-[15px] lg:mt-12"
+          >
             {hero.ticks.map((tick) => (
               <li key={tick} className="flex items-start gap-2.5">
                 <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-mint">

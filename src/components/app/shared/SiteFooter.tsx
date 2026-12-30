@@ -19,7 +19,8 @@ export function SiteFooter() {
 
   return (
     <footer className="surface-dark bg-primary pt-16 pb-28 text-[15px] text-white">
-      <div className="container-page">
+      {/* Same canvas as the header (container-wide), so the two logos and right edges line up */}
+      <div className="container-wide">
         <div className="grid gap-12 border-b border-white/20 pb-12 lg:grid-cols-2">
           <div className="grid content-start gap-6">
             <Logo label={t.common.nav.homeLabel} inverse />

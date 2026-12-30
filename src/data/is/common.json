@@ -201,5 +201,7 @@
     "body": "Síðan er ekki til eða er enn í vinnslu.",
     "home": "Fara á forsíðu"
   },
-  "loading": "Hleður…"
+  "loading": "Hleður…",
+  "loadError": "Ekki tókst að hlaða síðunni. Athugaðu nettenginguna og reyndu aftur.",
+  "reload": "Endurhlaða síðuna"
 }

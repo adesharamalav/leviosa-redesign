@@ -201,5 +201,7 @@
     "body": "This page doesn't exist or isn't ready yet.",
     "home": "Go to the home page"
   },
-  "loading": "Loading…"
+  "loading": "Loading…",
+  "loadError": "This page didn't load. Check your connection and try again.",
+  "reload": "Reload the page"
 }

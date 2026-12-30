@@ -23,7 +23,7 @@ export function HistoryFounders() {
         <Reveal>
           <h2 id="history-title" className="mb-8 text-4xl sm:text-5xl lg:text-[60px]">
             {h.titleStart}
-            <Scribble colour="mint" squiggle>
+            <Scribble colour="mint" line="loop">
               {h.titleHighlight}
             </Scribble>
           </h2>
@@ -80,6 +80,7 @@ export function HistoryFounders() {
               width={111}
               height={111}
               loading="lazy"
+              decoding="async"
               className="absolute bottom-0 left-0 -z-10 size-[79px] sm:size-[111px]"
             />
             <img
@@ -88,6 +89,7 @@ export function HistoryFounders() {
               width={102}
               height={126}
               loading="lazy"
+              decoding="async"
               className="absolute bottom-0 left-0 h-[90px] w-auto sm:h-[126px]"
             />
           </m.div>

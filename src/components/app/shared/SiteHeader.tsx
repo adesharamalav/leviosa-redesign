@@ -10,7 +10,7 @@ import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
 
 const linkClass =
-  'block whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium text-ink no-underline transition-colors hover:bg-primary-soft hover:text-primary'
+  'block whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium text-ink no-underline transition-colors hover:bg-primary-soft hover:text-primary 2xl:text-base'
 
 /** Hash links (/#section) use <Link>; real pages use <NavLink> so aria-current="page" is set. */
 function NavItem({ to, label, onClick }: { to: string; label: string; onClick?: () => void }) {
@@ -62,16 +62,20 @@ export function SiteHeader() {
   }, [menuOpen])
 
   const floating = scrolled || menuOpen
+  // The card floats 8/16 px in from the screen edge, so its padding is the page padding (20/32/48,
+  // container-wide) minus that gap, and its max width is 1440 − 2 × 16. That puts the header's
+  // content exactly on the hero's and footer's edges at every width.
+  const inset = 'px-3 sm:px-4 lg:px-8'
 
   return (
     <header className="sticky top-0 z-50 px-2 sm:px-4">
       <div
         className={cn(
-          'mx-auto max-w-[1440px] rounded-b-lg transition-[background-color,box-shadow] duration-300',
+          'mx-auto max-w-[1408px] rounded-b-lg transition-[background-color,box-shadow] duration-300',
           floating ? 'bg-white shadow-card' : 'bg-transparent',
         )}
       >
-        <div className="container-page flex min-h-20 items-center gap-6">
+        <div className={cn('flex min-h-20 items-center gap-6 lg:min-h-22', inset)}>
           <Logo label={nav.homeLabel} animated />
 
           <nav aria-label={nav.label} className="ml-auto hidden xl:block">
@@ -117,7 +121,7 @@ export function SiteHeader() {
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: tokens.motion.base, ease: tokens.motion.ease }}
             >
-              <ul className="container-page grid gap-1 border-t border-border py-4">
+              <ul className={cn('grid gap-1 border-t border-border py-4', inset)}>
                 {nav.items.map((item) => (
                   <li key={item.to}>
                     <NavItem {...item} onClick={() => setMenuOpen(false)} />

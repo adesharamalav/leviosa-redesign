@@ -49,6 +49,6 @@ The evidence below was captured on 29 Dec 2026 from the live site's HTML, its CS
 
 1. **Fix the paths for existing users first.** These are cheap to fix and generate support load: clear routes to staff login (finding your clinic's address), the patient portal and booking, plus a patient page. → built: `AudienceRouter`, `LoginDialog`, footer Innskráning column, `/patients`
 2. **Make Icelandic the default, with English second**, using proper `lang` attributes. → built: `LanguageProvider`, `src/data/{is,en}`
-3. **Speak to the buyer:** calendar, invoicing and claims first, the Dec 2026 requirement as the reason to act now, and connections to the national systems as the trust signal. → built: `RoleTabs`, `MandateSection`, `IntegrationsSection`
+3. **Speak to the buyer:** calendar, invoicing and claims first, the Dec 2026 requirement as the reason to act now, and connections to the national systems as the trust signal. → built: `RolesSection`, `MandateSection`, `IntegrationsSection`
 4. **A demo request that qualifies leads and never loses input.** → built: `/book-demo`
 5. **Keep the brand and fix the basics:** keep the identity people recognise (purple, Le Monde/Mark Pro, scribbles, line-art) and fix accessibility, metadata, copy and page weight. → partly built; see the README for limitations.

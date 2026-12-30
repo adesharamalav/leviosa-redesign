@@ -98,15 +98,57 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Hero illustration entrance, as on the live site (used via motion-safe:animate-[fade-in-right_…]) */
-@keyframes fade-in-right {
+/*
+ * Scribble line (Scribble.tsx): revealed left to right as --draw goes 0 → 1 (lib/scrollDraw.ts),
+ * with a soft edge like wet ink. Without JavaScript --draw stays 1, so the line is simply shown.
+ * -webkit- for Safari before 15.4 and Chromium before 120.
+ */
+.scribble-line {
+  --draw: 1;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--draw) * 115% - 15%), transparent calc(var(--draw) * 115%));
+  mask-image: linear-gradient(90deg, #000 calc(var(--draw) * 115% - 15%), transparent calc(var(--draw) * 115%));
+}
+
+/* Hero illustration entrance, as on the live site: fade in while rising by --rise (motion-safe:animate-[rise-in_…]) */
+@keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateX(32px);
+    transform: translateY(var(--rise, 20px));
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Integrations: a data "packet" travelling along a connection (left is fine here: one 8px dot) */
+@keyframes travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes travel-back {
+  0% {
+    left: 100%;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 0%;
+    opacity: 0;
   }
 }
 
@@ -159,4 +201,9 @@
 /* Page container used by every section (the live site uses a 1200px content width) */
 @utility container-page {
   @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+}
+
+/* Header and hero only: a wider first screen, so large monitors aren't left with empty margins */
+@utility container-wide {
+  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
 }

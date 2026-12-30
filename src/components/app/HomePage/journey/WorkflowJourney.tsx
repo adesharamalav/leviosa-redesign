@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useId, useRef, useState } from 'react'
 import { m } from 'framer-motion'
 import { ArrowUp, Undo2 } from 'lucide-react'
-import { Scribble, type ScribbleColour } from '@/components/app/shared/Scribble'
+import { Scribble, type ScribbleColour, type ScribbleLine } from '@/components/app/shared/Scribble'
 import { SectionHeading } from '@/components/app/shared/SectionHeading'
 import { SplitText, Words } from '@/components/ui/split-text'
 import { useLanguage } from '@/context/language/useLanguage'
@@ -9,6 +9,7 @@ import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { GsapKitContext, useGsapKitNear } from '@/lib/gsapKit'
 import { cn, format } from '@/lib/utils'
 import { JourneyLine } from './JourneyLine'
+import { journeyFilterEvent } from './journeyFilter'
 
 // The nine scenes are decorative and well below the fold, so their code is a separate chunk
 // (fetched straight away, in parallel, but off the critical path of the first paint)
@@ -19,9 +20,12 @@ type Role = (typeof roleKeys)[number]
 type Filter = Role | 'all'
 
 const highlightColours: ScribbleColour[] = ['mint', 'peach', 'cyan']
+const highlightLines: ScribbleLine[] = ['loop', 'cross', 'curl']
 
 const stepNumber = (index: number) => String(index + 1).padStart(2, '0')
 const leadingPunctuation = (text: string) => /^[^\s\p{L}\p{N}]*/u.exec(text)?.[0] ?? ''
+/** What follows the highlight, minus the punctuation that moved inside it */
+const hookRest = (text: string) => text.slice(leadingPunctuation(text).length).trim()
 
 /**
  * "One visit, from booking to follow-up": the nine workflows in the order a patient meets
@@ -47,7 +51,6 @@ export function WorkflowJourney() {
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const kit = useGsapKitNear(sectionRef, !reduceMotion)
   const [filter, setFilter] = useState<Filter>('all')
-  const [active, setActive] = useState(0)
 
   const steps = journey.steps.map((step) => ({
     ...step,
@@ -58,20 +61,21 @@ export function WorkflowJourney() {
     .map((step, index) => ({ ...step, index }))
     .filter((step) => filter === 'all' || step.roles.includes(filter))
 
-  // Progress rail: the step crossing the middle of the viewport is the current one
+  // "Follow reception through one visit" (roles section): filter, scroll here and put focus on
+  // the pressed role button, so keyboard and screen-reader users land where the change happened
   useEffect(() => {
-    const items = pathRef.current?.querySelectorAll<HTMLElement>('[data-step-index]')
-    if (!items?.length) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting)
-        if (visible) setActive(Number((visible.target as HTMLElement).dataset.stepIndex))
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    items.forEach((item) => observer.observe(item))
-    return () => observer.disconnect()
-  }, [filter])
+    const onRequest = (event: Event) => {
+      const role = (event as CustomEvent<string>).detail
+      if (!(roleKeys as readonly string[]).includes(role)) return
+      setFilter(role as Role)
+      sectionRef.current?.scrollIntoView({ block: 'start' })
+      requestAnimationFrame(() =>
+        sectionRef.current?.querySelector<HTMLElement>(`[data-filter="${role}"]`)?.focus({ preventScroll: true }),
+      )
+    }
+    window.addEventListener(journeyFilterEvent, onRequest)
+    return () => window.removeEventListener(journeyFilterEvent, onRequest)
+  }, [])
 
   return (
     <GsapKitContext value={kit}>
@@ -105,6 +109,7 @@ export function WorkflowJourney() {
                 <button
                   key={key}
                   type="button"
+                  data-filter={key}
                   aria-pressed={filter === key}
                   aria-controls="journey-steps"
                   onClick={() => setFilter(key)}
@@ -129,144 +134,120 @@ export function WorkflowJourney() {
             </p>
           </div>
 
-          <div className="xl:grid xl:grid-cols-[64px_1fr] xl:gap-10">
-            {/* Progress rail (wide screens): where you are, and a shortcut to any step */}
-            <nav aria-label={journey.railLabel} className="hidden xl:block">
-              <ol className="sticky top-32 grid gap-0.5">
-                {shown.map(({ index, ...step }) => (
-                  <li key={step.id}>
-                    <a
-                      href={`#journey-${step.id}`}
-                      aria-current={active === index ? 'step' : undefined}
-                      className="group relative flex items-center gap-2 rounded py-1.5 text-[13px] tabular-nums focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          <div ref={pathRef} className="relative">
+            {/* Re-measured whenever the language or the visible steps change */}
+            <JourneyLine key={`${locale}-${filter}`} containerRef={pathRef} />
+
+            {/* Keyed by the filter: switching role fades the new set of steps in */}
+            <m.ol
+              key={filter}
+              id="journey-steps"
+              // Opacity only: a transform here would shift the nodes while the line measures them
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+              className="relative grid gap-20 md:gap-28"
+            >
+              {shown.map(({ index, ...step }, position) => {
+                // Text and scene swap sides down the visible list, whatever the filter
+                const textFirst = position % 2 === 0
+                return (
+                  <li
+                    key={step.id}
+                    id={`journey-${step.id}`}
+                    className="relative grid grid-cols-1 items-center gap-8 pl-12 md:grid-cols-2 md:gap-x-24 md:pl-0"
+                  >
+                    {/* Node on the line */}
+                    <span
+                      data-journey-node
+                      data-reached="true"
+                      aria-hidden="true"
+                      className="group/node absolute top-8 left-[15px] z-10 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-primary bg-white md:top-1/2 md:left-1/2"
                     >
-                      <span
+                      <span className="size-2 rounded-full bg-primary/30 transition-[background-color,scale] duration-300 group-data-[reached=true]/node:scale-150 group-data-[reached=true]/node:bg-primary" />
+                    </span>
+
+                    <div className={cn(!textFirst && 'md:order-2')}>
+                      <p
                         aria-hidden="true"
-                        className={cn(
-                          'h-0.5 rounded-full transition-all duration-300',
-                          active === index ? 'w-7 bg-primary' : 'w-3.5 bg-border-strong',
-                        )}
-                      />
-                      <span className={active === index ? 'font-medium text-primary' : 'text-ink-muted'}>
+                        className="font-serif text-[56px] leading-none text-transparent [-webkit-text-stroke:1.2px_var(--color-primary)] sm:text-[72px]"
+                      >
                         {stepNumber(index)}
-                      </span>{' '}
-                      <span className="sr-only">{step.workflow}</span>
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute left-full z-20 ml-2 rounded-md bg-ink px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                      </p>
+                      <h3 className="mt-3 font-sans text-[15px] font-medium text-primary">{step.workflow}</h3>
+                      <SplitText
+                        key={locale}
+                        className="mt-2 font-serif text-[30px] leading-[1.15] text-balance text-ink sm:text-[38px]"
                       >
-                        {step.workflow}
-                      </span>
-                    </a>
+                        <Words text={step.hookStart} />
+                        {/* Punctuation right after the highlight goes inside it, so the pill
+                            comes after the comma instead of stranding it */}
+                        <Scribble
+                          colour={highlightColours[index % highlightColours.length]}
+                          line={highlightLines[index % highlightLines.length]}
+                          delay={0.7}
+                        >
+                          <Words text={step.hookHighlight + leadingPunctuation(step.hookEnd)} />
+                        </Scribble>
+                        {/* The rest of the hook starts a new line, so the pill always ends a
+                            line, as on the live headings, and hangs into the break instead of
+                            pushing the next word away ("at the door, / not the desk") */}
+                        {hookRest(step.hookEnd) && (
+                          <>
+                            {' '}
+                            <span className="block">
+                              <Words text={hookRest(step.hookEnd)} />
+                            </span>
+                          </>
+                        )}
+                      </SplitText>
+                      <p className="mt-4 max-w-[440px] text-[17px] leading-relaxed text-ink">{step.description}</p>
+                      <ul aria-label={journey.rolesLabel} className="mt-5 flex flex-wrap gap-2">
+                        {step.roles.map((role) => (
+                          <li
+                            key={role}
+                            className={cn(
+                              'rounded-full border px-3 py-1 text-[13px] transition-colors duration-300',
+                              filter === role
+                                ? 'border-primary bg-primary text-white'
+                                : 'border-border bg-white text-ink-muted',
+                            )}
+                          >
+                            {journey.roles[role]}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className={cn(!textFirst && 'md:order-1')}>
+                      <Suspense fallback={<div aria-hidden="true" className="mx-auto h-72 w-full max-w-[400px]" />}>
+                        <JourneyScene id={step.id} index={index} lean={textFirst ? 'right' : 'left'} />
+                      </Suspense>
+                    </div>
                   </li>
-                ))}
-              </ol>
-            </nav>
+                )
+              })}
+            </m.ol>
 
-            <div ref={pathRef} className="relative">
-              {/* Re-measured whenever the language or the visible steps change */}
-              <JourneyLine key={`${locale}-${filter}`} containerRef={pathRef} />
-
-              {/* Keyed by the filter: switching role fades the new set of steps in */}
-              <m.ol
-                key={filter}
-                id="journey-steps"
-                // Opacity only: a transform here would shift the nodes while the line measures them
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="relative grid gap-20 md:gap-28"
+            {/* The loop back: the next visit begins with booking again */}
+            <div className="relative mt-20 flex flex-col items-center gap-3 pl-12 text-center md:mt-28 md:pl-0">
+              <span
+                data-journey-end
+                aria-hidden="true"
+                className="grid size-11 place-items-center rounded-full bg-mint text-ink"
               >
-                {shown.map(({ index, ...step }, position) => {
-                  // Text and scene swap sides down the visible list, whatever the filter
-                  const textFirst = position % 2 === 0
-                  return (
-                    <li
-                      key={step.id}
-                      id={`journey-${step.id}`}
-                      data-step-index={index}
-                      className="relative grid grid-cols-1 items-center gap-8 pl-12 md:grid-cols-2 md:gap-x-24 md:pl-0"
-                    >
-                      {/* Node on the line */}
-                      <span
-                        data-journey-node
-                        data-reached="true"
-                        aria-hidden="true"
-                        className="group/node absolute top-8 left-[15px] z-10 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-primary bg-white md:top-1/2 md:left-1/2"
-                      >
-                        <span className="size-2 rounded-full bg-primary/30 transition-[background-color,scale] duration-300 group-data-[reached=true]/node:scale-150 group-data-[reached=true]/node:bg-primary" />
-                      </span>
-
-                      <div className={cn(!textFirst && 'md:order-2')}>
-                        <p
-                          aria-hidden="true"
-                          className="font-serif text-[56px] leading-none text-transparent [-webkit-text-stroke:1.2px_var(--color-primary)] sm:text-[72px]"
-                        >
-                          {stepNumber(index)}
-                        </p>
-                        <h3 className="mt-3 font-sans text-[15px] font-medium text-primary">{step.workflow}</h3>
-                        <SplitText
-                          key={locale}
-                          className="mt-2 font-serif text-[30px] leading-[1.15] text-balance text-ink sm:text-[38px]"
-                        >
-                          <Words text={step.hookStart} />
-                          {/* Punctuation right after the highlight stays on its line */}
-                          <span className="inline-block whitespace-nowrap">
-                            <Scribble colour={highlightColours[index % highlightColours.length]} delay={0.7}>
-                              <Words text={step.hookHighlight} />
-                            </Scribble>
-                            <Words text={leadingPunctuation(step.hookEnd)} />
-                          </span>
-                          <Words text={step.hookEnd.slice(leadingPunctuation(step.hookEnd).length)} />
-                        </SplitText>
-                        <p className="mt-4 max-w-[440px] text-[17px] leading-relaxed text-ink">{step.description}</p>
-                        <ul aria-label={journey.rolesLabel} className="mt-5 flex flex-wrap gap-2">
-                          {step.roles.map((role) => (
-                            <li
-                              key={role}
-                              className={cn(
-                                'rounded-full border px-3 py-1 text-[13px] transition-colors duration-300',
-                                filter === role
-                                  ? 'border-primary bg-primary text-white'
-                                  : 'border-border bg-white text-ink-muted',
-                              )}
-                            >
-                              {journey.roles[role]}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className={cn(!textFirst && 'md:order-1')}>
-                        <Suspense fallback={<div aria-hidden="true" className="mx-auto h-72 w-full max-w-[400px]" />}>
-                          <JourneyScene id={step.id} index={index} lean={textFirst ? 'right' : 'left'} />
-                        </Suspense>
-                      </div>
-                    </li>
-                  )
-                })}
-              </m.ol>
-
-              {/* The loop back: the next visit begins with booking again */}
-              <div className="relative mt-20 flex flex-col items-center gap-3 pl-12 text-center md:mt-28 md:pl-0">
-                <span
-                  data-journey-end
-                  aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-full bg-mint text-ink"
-                >
-                  <Undo2 className="size-5" />
-                </span>
-                <p className="max-w-[420px] font-serif text-[23px] leading-snug text-balance text-ink">
-                  {journey.loop.text}
-                </p>
-                <a
-                  href={`#journey-${shown[0]?.id}`}
-                  className="inline-flex items-center gap-1.5 rounded text-[15px] font-medium text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                >
-                  <ArrowUp aria-hidden="true" className="size-4" />
-                  {journey.loop.link}
-                </a>
-              </div>
+                <Undo2 className="size-5" />
+              </span>
+              <p className="max-w-[420px] font-serif text-[23px] leading-snug text-balance text-ink">
+                {journey.loop.text}
+              </p>
+              <a
+                href={`#journey-${shown[0]?.id}`}
+                className="inline-flex items-center gap-1.5 rounded text-[15px] font-medium text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                <ArrowUp aria-hidden="true" className="size-4" />
+                {journey.loop.link}
+              </a>
             </div>
           </div>
         </div>

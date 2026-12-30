@@ -3,14 +3,18 @@ import { AnimatePresence, m } from 'framer-motion'
 import { MessageCircle, X } from 'lucide-react'
 import { useChat } from '@/context/chat/useChat'
 import { useLanguage } from '@/context/language/useLanguage'
+import { loadChatMatcher } from '@/lib/chat/loadChatMatcher'
 import { cn } from '@/lib/utils'
 import { tokens } from '@/theme/tokens'
 
-// Only the round button ships with the page. The panel is a separate chunk,
-// fetched when the visitor hovers or focuses the button (or on first click).
+// Only the round button ships with the page. The panel and the question matcher are separate
+// chunks, fetched when the visitor hovers or focuses the button (or on first click).
 const loadChatPanel = () => import('./ChatPanel').then((module) => ({ default: module.ChatPanel }))
 const ChatPanel = lazy(loadChatPanel)
-const prefetch = () => void loadChatPanel()
+const prefetch = () => {
+  void loadChatPanel()
+  void loadChatMatcher()
+}
 
 /** Bottom-right chat launcher, present on every page. */
 export function ChatWidget() {

@@ -8,7 +8,7 @@ import { useLoginDialog } from '@/context/login-dialog/useLoginDialog'
 import { fadeUp, staggerChildren } from '@/lib/motion'
 
 const cardClass =
-  'group flex h-full w-full items-center gap-4 rounded-lg bg-white p-5 text-left text-ink no-underline shadow-card transition-transform duration-150 hover:-translate-y-0.5'
+  'group flex h-full w-full items-center gap-4 rounded-lg bg-white p-5 text-left text-ink no-underline shadow-card ring-1 ring-border/60 transition-transform duration-150 hover:-translate-y-0.5 xl:gap-5 xl:p-6'
 
 /**
  * New: three audiences with very different goals. Existing staff and patients get a one-click
@@ -35,9 +35,10 @@ export function AudienceRouter() {
   )
 
   return (
-    <nav aria-label={router.label} className="relative z-10 -mt-6 pb-8 lg:-mt-12">
+    // Sits fully below the hero (no overlap with its lavender block), on the hero's wider canvas
+    <nav aria-label={router.label} className="relative z-10 pt-4 pb-12 lg:pt-10 lg:pb-16">
       <m.ul
-        className="container-page grid gap-4 md:grid-cols-3"
+        className="container-wide grid gap-4 md:grid-cols-3 md:gap-5 xl:gap-6"
         variants={staggerChildren(0.08, 0.35)}
         initial="hidden"
         animate="show"

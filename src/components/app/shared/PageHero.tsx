@@ -27,7 +27,7 @@ export function PageHero({ id, titleStart, titleHighlight, paragraphs, image }: 
         <m.div variants={staggerChildren(0.08)} initial="hidden" animate="show">
           <m.h1 variants={fadeUp} id={id} className="mb-8 text-[42px] sm:text-6xl lg:text-[70px]">
             {titleStart}
-            <Scribble colour="mint" squiggle>
+            <Scribble colour="mint" line="cross">
               {titleHighlight}
             </Scribble>
           </m.h1>

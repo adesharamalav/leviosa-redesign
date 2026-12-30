@@ -1,12 +1,10 @@
 import { useRef, type FocusEvent } from 'react'
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import type { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { buttonVariants } from '@/components/ui/button'
 import { SectionHeading } from '@/components/app/shared/SectionHeading'
 import { useLanguage } from '@/context/language/useLanguage'
 import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useGsapContext, useGsapKitNear } from '@/lib/gsapKit'
-import { cn } from '@/lib/utils'
 
 /** Horizontal scrolling takes over from 768px up; phones keep the native swipe list. */
 const PIN_QUERIES = {
@@ -139,6 +137,7 @@ export function MediaPublications() {
           titleStart={media.titleStart}
           titleHighlight={media.titleHighlight}
           highlightColour="peach"
+          highlightLine="cross"
           description={media.description}
         />
 
@@ -174,16 +173,20 @@ export function MediaPublications() {
             >
               {media.items.map((item) => (
                 <li key={item.href} className="w-[288px] shrink-0 snap-start">
-                  <article className="relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-card">
-                    <img
-                      src={item.image}
-                      alt=""
-                      width={512}
-                      height={320}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[16/10] w-full bg-lavender object-cover"
-                    />
+                  {/* The whole card is the link (the anchor's ::after covers it), so hovering anywhere
+                      on it zooms the image and slides the label out of the arrow; focus does the same */}
+                  <article className="group/card relative flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-card">
+                    <div className="aspect-[16/10] overflow-hidden bg-lavender">
+                      <img
+                        src={item.image}
+                        alt=""
+                        width={512}
+                        height={320}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover transition-transform duration-500 ease-out group-focus-within/card:scale-[1.06] group-hover/card:scale-[1.06] motion-reduce:transition-none"
+                      />
+                    </div>
                     <div className="flex flex-1 flex-col p-6">
                       <p className="mb-1 font-serif text-[15px] text-primary">
                         {item.publication} · {item.year}
@@ -191,12 +194,21 @@ export function MediaPublications() {
                       <h3 lang={item.lang} className="mb-6 text-[23px]">
                         {item.title}
                       </h3>
+                      {/* At rest only the arrow shows; on hover/focus the label grows in from the left (grid
+                          0fr → 1fr) and pushes the arrow along. The label is clipped, not hidden, so it stays
+                          the link's accessible name. Touch screens (no hover) show it open. */}
                       <a
                         href={item.href}
-                        className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'mt-auto self-start')}
+                        className="mt-auto inline-flex h-10 items-center self-start rounded-full border border-ink px-[11px] text-[15px] font-medium text-ink no-underline transition-colors duration-300 after:absolute after:inset-0 group-focus-within/card:border-primary group-focus-within/card:bg-primary group-focus-within/card:text-white group-hover/card:border-primary group-hover/card:bg-primary group-hover/card:text-white"
                       >
-                        {item.type === 'video' ? media.watchLabel : media.readLabel}
-                        <ExternalLink aria-hidden="true" />
+                        <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-focus-within/card:grid-cols-[1fr] group-hover/card:grid-cols-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-cols-[1fr]">
+                          <span className="min-w-0 overflow-hidden">
+                            <span className="block -translate-x-full pr-2 pl-1 whitespace-nowrap opacity-0 transition-[translate,opacity] duration-300 ease-out group-focus-within/card:translate-x-0 group-focus-within/card:opacity-100 group-hover/card:translate-x-0 group-hover/card:opacity-100 motion-reduce:transition-none [@media(hover:none)]:translate-x-0 [@media(hover:none)]:opacity-100">
+                              {item.type === 'video' ? media.watchLabel : media.readLabel}
+                            </span>
+                          </span>
+                        </span>
+                        <ExternalLink className="size-4 shrink-0" aria-hidden="true" />
                         <span className="sr-only">
                           : {item.title} ({media.external})
                         </span>

@@ -3,40 +3,74 @@
     "title": "For patients | Leviosa"
   },
   "hero": {
-    "eyebrow": "For patients",
-    "title": "Booking, messages and invoices",
-    "lede": "Many private clinics use Leviosa. Here's the right way in, whether you want to book an appointment or log in to the patient portal."
+    "title": "Your clinic uses Leviosa",
+    "lede": "In the patient portal you'll find your appointments, messages, invoices and documents. Booking and health questions go to your clinic.",
+    "cta": "Log in to the patient portal",
+    "href": "https://portal.leviosa.is",
+    "ctaNote": "Takes you to portal.leviosa.is, where you log in with electronic ID. No password needed.",
+    "secondary": "Book, change or cancel an appointment"
   },
-  "tasks": {
-    "label": "What would you like to do?",
-    "items": [
-      {
-        "id": "book",
-        "icon": "calendar",
-        "title": "Book an appointment",
-        "description": "Booking happens through your clinic. If your clinic offers online booking, you'll find a button on its website.",
-        "steps": ["Go to your clinic's website", "Choose “Book an appointment”", "Confirm with electronic ID"],
-        "placeholder": "Confirm steps"
-      },
-      {
-        "id": "my-pages",
-        "icon": "user",
-        "title": "Patient portal",
-        "description": "Appointments, messages, invoices, documents and e-signatures. Log in with Icelandic electronic ID.",
-        "cta": "Log in to the patient portal",
-        "href": "https://portal.leviosa.is"
-      },
-      {
-        "id": "check-in",
-        "icon": "tablet",
-        "title": "Arriving at the clinic",
-        "description": "At some clinics you check yourself in on a kiosk at reception. Reception staff can help if needed."
-      }
-    ]
-  },
-  "notice": {
-    "title": "Leviosa is the software your clinic uses",
-    "body": "We can't book, change or cancel appointments for you. Contact your clinic directly about appointments, prescriptions or health questions."
+  "where": {
+    "title": "Who do I ask?",
+    "description": "Leviosa is the software your clinic uses. Some things you can do yourself in the patient portal; the rest goes through your clinic.",
+    "portal": {
+      "title": "In the patient portal",
+      "who": "You do these yourself, any time.",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "See your appointments"
+        },
+        {
+          "icon": "messages",
+          "title": "Read messages from your clinic"
+        },
+        {
+          "icon": "receipt",
+          "title": "See your invoices"
+        },
+        {
+          "icon": "signature",
+          "title": "Read and e-sign documents"
+        }
+      ],
+      "cta": "Log in to the patient portal",
+      "note": "Available if your clinic uses the patient portal."
+    },
+    "clinic": {
+      "title": "With your clinic",
+      "who": "On the clinic's website, or by contacting the clinic.",
+      "items": [
+        {
+          "icon": "calendarPlus",
+          "title": "Book an appointment",
+          "description": "If your clinic offers online booking, there's a button on its website. You confirm with electronic ID.",
+          "placeholder": "Confirm steps"
+        },
+        {
+          "icon": "calendarX",
+          "title": "Change or cancel an appointment",
+          "description": "Contact your clinic. It manages all appointments."
+        },
+        {
+          "icon": "pill",
+          "title": "Prescriptions and health questions",
+          "description": "Your clinic's staff answer these."
+        },
+        {
+          "icon": "tablet",
+          "title": "Arriving at the clinic",
+          "description": "At some clinics you check yourself in on a screen at reception."
+        }
+      ],
+      "note": "Leviosa can't book, change or cancel appointments for you."
+    },
+    "leviosa": {
+      "title": "Is the patient portal not working?",
+      "text": "Email us at",
+      "email": "info@leviosa.is",
+      "privacy": "Please don't include health information."
+    }
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -62,12 +96,7 @@
         "q": "Where can I see invoices and documents?",
         "a": "In the patient portal, if your clinic uses it. You'll also find messages from the clinic and documents to sign there."
       }
-    ]
-  },
-  "help": {
-    "title": "Didn't find what you were looking for?",
-    "body": "Questions about appointments or your health go to your clinic. If something isn't working in the patient portal, you can email us.",
-    "email": "info@leviosa.is",
+    ],
     "staffPrompt": "Do you work at a clinic?",
     "staffCta": "Staff login"
   }

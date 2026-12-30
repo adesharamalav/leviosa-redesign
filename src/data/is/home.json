@@ -62,7 +62,6 @@
     ]
   },
   "roles": {
-    "eyebrow": "Fyrir alla á stofunni",
     "title": "Eitt kerfi, sniðið að hverju hlutverki",
     "description": "Móttakan, læknarnir og stjórnendur vinna í sama kerfi, en hver með sína sýn.",
     "tabsLabel": "Hlutverk",
@@ -72,90 +71,109 @@
         "label": "Stjórnendur og móttaka",
         "features": [
           {
+            "id": "calendar",
             "icon": "calendar",
             "title": "Dagatal og tímabókanir",
             "description": "Yfirsýn yfir alla starfsmenn, netbókanir sjúklinga og sjálfvirkar áminningar."
           },
           {
+            "id": "invoicing",
             "icon": "receipt",
             "title": "Reikningagerð",
             "description": "Reikningar beint úr heimsókn. Sjúklingar sjá reikninga á Mínum síðum."
           },
           {
+            "id": "claims",
             "icon": "shield",
             "title": "Rafræn samskipti við Sjúkratryggingar",
             "description": "Reikningar til Sjúkratrygginga sendir rafrænt úr kerfinu."
           },
           {
+            "id": "checkin",
             "icon": "tablet",
             "title": "Komuskráning í móttöku",
             "description": "Sjúklingar skrá komu sína sjálfir á skjá í móttökunni."
           },
           {
+            "id": "automation",
             "icon": "clock",
             "title": "Sjálfvirkni",
             "description": "Áminningar, lyfjaendurnýjanir og eftirfylgni án handavinnu."
           },
           {
+            "id": "overview",
             "icon": "chart",
             "title": "Yfirsýn stjórnenda",
             "description": "Yfirsýn yfir starfsemi stofunnar.",
             "placeholder": "Staðfesta umfang"
           }
-        ]
+        ],
+        "journeyRole": "reception",
+        "journeyLink": "Fylgdu móttökunni í gegnum eina heimsókn"
       },
       {
         "id": "clinicians",
         "label": "Læknar og sálfræðingar",
         "features": [
           {
+            "id": "notes",
             "icon": "file",
             "title": "Klínísk skráning með sniðmátum",
             "description": "Sniðmát og snjallar aðgerðir sem stytta skráningu."
           },
           {
+            "id": "orders",
             "icon": "pill",
             "title": "Lyfseðlar og beiðnir",
             "description": "Rafrænir lyfseðlar, rannsóknar- og myndgreiningarbeiðnir."
           },
           {
+            "id": "shortcuts",
             "icon": "keyboard",
             "title": "Lyklaborðsflýtileiðir",
             "description": "Færri smellir og minni músanotkun.",
             "placeholder": "Staðfesta flýtileiðir"
           },
           {
+            "id": "questionnaires",
             "icon": "clipboard",
             "title": "Spurningalistar fyrir heimsókn",
             "description": "Svör sjúklings bíða í sjúkraskránni þegar viðtalið hefst."
           },
           {
+            "id": "messages",
             "icon": "messages",
             "title": "Samskipti við fagfólk",
             "description": "Samskipti við annað heilbrigðisstarfsfólk úr kerfinu."
           },
           {
+            "id": "focus",
             "icon": "layout",
             "title": "Hreint viðmót",
             "description": "Hannað til að trufla ekki: aðeins það sem þarf í viðtalinu."
           }
-        ]
+        ],
+        "journeyRole": "clinician",
+        "journeyLink": "Fylgdu lækninum í gegnum eina heimsókn"
       },
       {
         "id": "patients",
         "label": "Sjúklingar",
         "features": [
           {
+            "id": "booking",
             "icon": "calendar",
             "title": "Bóka tíma á netinu",
             "description": "Hjá þeim stofum sem bjóða netbókun í gegnum Leviosa."
           },
           {
+            "id": "portal",
             "icon": "user",
             "title": "Mínar síður",
             "description": "Tímar, skilaboð, reikningar, skjöl og rafrænar undirskriftir."
           },
           {
+            "id": "eid",
             "icon": "key",
             "title": "Rafræn skilríki",
             "description": "Innskráning með rafrænum skilríkjum."
@@ -164,9 +182,29 @@
         "cta": {
           "label": "Nánar fyrir sjúklinga",
           "to": "/patients"
-        }
+        },
+        "journeyRole": "patient",
+        "journeyLink": "Fylgdu sjúklingnum í gegnum eina heimsókn"
       }
-    ]
+    ],
+    "screens": {
+      "front": {
+        "title": "Móttaka",
+        "today": "Í dag",
+        "practitioners": ["Ari", "Sóley", "Kári"],
+        "bookedOnline": "Bókað á netinu",
+        "reminderSent": "Áminning send",
+        "overview": "Þessi vika"
+      },
+      "consult": {
+        "title": "Viðtal",
+        "shortcuts": "Flýtileiðir"
+      },
+      "portal": {
+        "title": "Mínar síður",
+        "eid": "Innskráning með rafrænum skilríkjum"
+      }
+    }
   },
   "journey": {
     "titleStart": "Ein heimsókn, frá bókun til ",
@@ -184,7 +222,6 @@
       "patient": "Sjúklingar"
     },
     "rolesLabel": "Fyrir",
-    "railLabel": "Skref heimsóknar",
     "loop": {
       "text": "Og næsta heimsókn hefst aftur á bókun.",
       "link": "Aftur á byrjun"
@@ -374,28 +411,59 @@
     }
   },
   "integrations": {
-    "eyebrow": "Tengingar",
     "title": "Tengt við íslenska heilbrigðiskerfið",
-    "description": "Kerfið talar við þær opinberu þjónustur sem stofan notar á hverjum degi.",
+    "description": "Reikningar, upplýsingar um sjúklinga, innskráning og lyfseðlar fara beint á milli stofunnar og opinberra stofnana, svo ekkert þarf að slá inn tvisvar.",
+    "columns": {
+      "clinic": "Á stofunni",
+      "service": "Opinber þjónusta"
+    },
+    "hub": "Leviosa",
+    "sends": "Sent",
+    "returns": "Til baka",
     "items": [
       {
-        "title": "Sjúkratryggingar Íslands",
-        "description": "Rafræn reikningsskil"
+        "id": "si",
+        "role": "Móttaka",
+        "action": "Lýkur við reikninginn",
+        "out": "Reikningur",
+        "back": "",
+        "name": "Sjúkratryggingar Íslands",
+        "description": "Reikningar til Sjúkratrygginga sendir rafrænt, beint úr kerfinu."
       },
       {
-        "title": "Þjóðskrá",
-        "description": "Upplýsingar um sjúklinga"
+        "id": "registry",
+        "role": "Móttaka",
+        "action": "Slær inn kennitölu sjúklings",
+        "out": "Kennitala",
+        "back": "Upplýsingar um sjúkling",
+        "name": "Þjóðskrá",
+        "description": "Upplýsingar um sjúklinga koma úr Þjóðskrá, svo móttakan þarf ekki að slá þær inn."
       },
       {
-        "title": "Rafræn skilríki",
-        "description": "Innskráning starfsfólks og sjúklinga"
+        "id": "eid",
+        "role": "Starfsfólk og sjúklingar",
+        "action": "Skrá sig inn",
+        "out": "Innskráning",
+        "back": "Staðfest auðkenni",
+        "name": "Rafræn skilríki",
+        "description": "Starfsfólk og sjúklingar skrá sig inn með rafrænum skilríkjum."
       },
       {
-        "title": "Heilbrigðisþjónusta ríkisins",
-        "description": "Lyfseðlar og beiðnir",
+        "id": "health",
+        "role": "Læknir",
+        "action": "Skrifar lyfseðil eða beiðni",
+        "out": "Lyfseðill eða beiðni",
+        "back": "",
+        "name": "Heilbrigðisþjónusta ríkisins",
+        "description": "Rafrænir lyfseðlar, rannsóknar- og myndgreiningarbeiðnir.",
         "placeholder": "Tilgreina kerfi"
       }
-    ]
+    ],
+    "more": {
+      "text": "Vantar tengingu sem er ekki á listanum?",
+      "link": "Spurðu okkur í kynningu",
+      "to": "/book-demo"
+    }
   },
   "cta": {
     "titleStart": "Tilbúin að bæta ",

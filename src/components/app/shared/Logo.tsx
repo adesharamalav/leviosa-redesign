@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { BLOB_CLIP_PATH, BLOB_EASES, BLOB_FRAMES, LOGO_VIEWBOX, WORDMARK_PATHS } from './logoPaths'
 
 const linkClass = 'inline-flex shrink-0 items-center'
-const sizeClass = 'h-[34px] w-auto sm:h-[41px]'
+const sizeClass = 'h-[34px] w-auto sm:h-[40px] lg:h-[46px]'
 
 // The live loop: 8 s, a keyframe every second, each morph with the live file's cubic-bezier easing
 const LOOP = {
@@ -65,6 +65,9 @@ export function Logo({
         alt=""
         width={135}
         height={41}
+        // The white logo is the footer's, always below the fold
+        loading={inverse ? 'lazy' : undefined}
+        decoding="async"
         className={sizeClass}
       />
     </Link>
